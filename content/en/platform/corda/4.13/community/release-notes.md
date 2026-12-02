@@ -55,7 +55,7 @@ As a developer or node operator, you should upgrade to the [latest released vers
 
 This table shows the updates in dependency versions for Corda Open Source 4.13.5. Dependencies with unchanged versions are omitted.
 
-| Dependency | Name | 4.13.4-1 Open Source | 4.13.5 Open Source |
+| Dependency | Name | 4.13.4 Open Source | 4.13.5 Open Source |
 | ---------- | ---- | ------------------ | ------------------ |
 | org.apache.activemq:artemis-\* | Artemis | 2.55.0 | 2.57.0 |
 | org.bouncycastle:\*-lts8on | Bouncy Castle | 2.73.12 | 2.73.13 |
@@ -66,9 +66,13 @@ This table shows the updates in dependency versions for Corda Open Source 4.13.5
 | io.projectreactor.netty:reactor-netty-http | Reactor Netty | 1.2.18 | 1.3.7 |
 | io.micrometer:micrometer-core | Micrometer | 1.16.6 | 1.17.1 |
 
-## Corda Open Source Edition 4.13.4-1 release notes
+## Corda Open Source Edition 4.13.4 release notes
 
-Corda Open Source Edition 4.13.4-1 is a patch release of Corda Open Source Edition focused on resolving issues and upgrading dependencies to address security updates.
+{{< note >}}
+Corda Open Source Edition 4.13.4 is no longer available for download. Use [Corda Open Source Edition 4.13.5](#corda-open-source-edition-4135-release-notes) or later, which includes all the fixes and dependency upgrades in 4.13.4.
+{{< /note >}}
+
+Corda Open Source Edition 4.13.4 is a patch release of Corda Open Source Edition focused on resolving issues and upgrading dependencies to address security updates.
 
 ### Upgrade recommendation
 
@@ -89,9 +93,9 @@ As a developer or node operator, you should upgrade to the [latest released vers
 
 ### Third-party components upgrade
 
-This table shows the updates in dependency versions for Corda Open Source 4.13.4-1. Dependencies with unchanged versions are omitted.
+This table shows the updates in dependency versions for Corda Open Source 4.13.4. Dependencies with unchanged versions are omitted.
 
-| Dependency | Name | 4.13.3 Open Source | 4.13.4-1 Open Source |
+| Dependency | Name | 4.13.3 Open Source | 4.13.4 Open Source |
 | ---------- | ---- | ------------------ | ------------------ |
 | org.apache.activemq:artemis-\* | Artemis | 2.52.0 | 2.55.0 |
 | org.bouncycastle:\*-lts8on | Bouncy Castle | 2.73.9 | 2.73.12 |
