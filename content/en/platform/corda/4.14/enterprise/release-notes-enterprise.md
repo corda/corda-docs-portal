@@ -17,6 +17,53 @@ weight: 10
 
 # Corda Enterprise Edition 4.14 release notes
 
+## Corda Enterprise Edition 4.14.5 release notes
+
+Corda Enterprise Edition 4.14.5 is a patch release of Corda Enterprise Edition focused on resolving issues and upgrading dependencies to address security updates.
+
+### Upgrade recommendation
+
+{{< important >}}
+The Corda platform version is 161, the same as in 4.14.4. If you are upgrading from 4.14.3 or earlier, the platform version changes from 160 to 161, so you must drain the node of all flows before you upgrade. For details, see the upgrade recommendation in the Corda Enterprise Edition 4.14.4 release notes below.
+{{< /important >}}
+
+As a developer or node operator, you should upgrade to the [latest released version of Corda]({{< relref "_index.md" >}}) as soon as possible. The latest Corda Enterprise release notes are on this page, and for the latest upgrade guide, refer to [Upgrading a CorDapp or node]({{< relref "upgrading-index.md" >}}).
+
+### Fixed issues
+
+* Fixed the JDK vulnerability CVE-2026-114938 in the Corda Enterprise Docker images. The vulnerability is in the JDK's HotSpot compiler and affects JDK 17.0.6 and later on x86-64 processors that support AVX-512 VBMI. The images previously used JDK 17.0.19 (Ubuntu and Alpine images). They now use JDK 17.0.21.1, which fixes it. If you run Corda on your own JDK 17 installation, upgrade it to 17.0.21.1 or later.
+* The Network Builder tool built its node and notary images on a Corda image that used JDK 17.0.18. It now uses an image with JDK 17.0.21.1, which fixes CVE-2026-114938.
+* Fixed an issue where flows restored from a checkpoint, for example after a node restart or a retry by the flow hospital, failed with an `IndexOutOfBoundsException` when OpenTelemetry was enabled with `spanStartEndEventsEnabled` set to `true`.
+* Fixed an issue where a flow restored from a checkpoint failed with a `NullPointerException`, and was kept in the flow hospital instead of resuming, if a telemetry component was enabled on the node after the checkpoint was written.
+* Fixed an issue where node registration with a Utimaco HSM failed with the error `B90C0103` when using newer Utimaco CryptoServer JCE drivers, which report a key that does not exist in this way. The bundled Utimaco CryptoServer JCE provider is upgraded to version 6.3.0. The Utimaco configuration also has a new optional `additionalHosts` setting, which lists further addresses of the same HSM, or of other HSMs in the same cluster. When it is set, the driver reconnects automatically after an HSM restart or a network interruption. Use this setting with 6.x drivers.
+* Artemis's built-in message duplicate detection, which had been turned off since Corda Enterprise Edition 4.13, is turned back on, as in Corda Enterprise Edition 4.12 and Corda Open Source Edition. The node's own de-duplication of messages was not affected.
+* The Transaction Validator Utility now verifies transactions created before Corda 4, and transactions that spend their outputs, in the same way as a node. Previously, these transactions failed verification with an `UninitializedPropertyAccessException`.
+* The Transaction Validator Utility now stops at the first transaction if the node's network parameters file is missing, as a node does at startup, instead of carrying on and reporting every remaining transaction as failed.
+* Fixed an issue where the Transaction Validator Utility could fail to create its error zip file with a `ZipException: duplicate entry`, and error files could be lost. A failed zip no longer leaves a partial `.zip` file behind, and each failure's stack trace is now written to its `.txt` file once instead of three times.
+* The Transaction Validator Utility's `--readers` help and its missing-index error message now recommend that you drop the `node_transactions` index used for parallel reading once you have finished using the utility, because the node does not use it.
+* The following vulnerabilities have been addressed: the High severity JDK vulnerability in the Docker images, and the Critical vulnerabilities in dependencies. Other high, medium and low severity CVEs have also been addressed but are not listed here.
+
+| Vulnerability   | Severity | Component           | Fixed in     |
+|-----------------|----------|---------------------|--------------|
+| CVE-2026-114938 | High     | JDK (Docker images) | 17.0.21.1    |
+| CVE-2026-110879 | Critical | Jackson             | 2.21.8       |
+| CVE-2026-116539 | Critical | TCNative            | 2.0.84.Final |
+
+### Third-party components upgrade
+
+This table shows the updates in dependency versions for Corda Enterprise Edition 4.14.5. Dependencies with unchanged versions are omitted.
+
+| Dependency | Name | 4.14.4 Enterprise | 4.14.5 Enterprise |
+| ---------- | ---- | ----------------- | ----------------- |
+| org.ow2.asm:asm | ASM | 9.5 | 9.11 |
+| com.google.guava:guava | Guava | 33.1.0-jre | 33.7.2-jre |
+| com.fasterxml.jackson.\* | Jackson | 2.21.7 | 2.21.8 |
+| org.eclipse.jetty.ee10:jetty-ee10-\* | Jetty | 12.0.38 | 12.0.39 |
+| org.objenesis:objenesis | Objenesis | 3.3 (transitive) | 3.6 |
+| io.opentelemetry:\* | OpenTelemetry | 1.63.0 | 1.67.0 |
+| io.netty:netty-tcnative-\* | TCNative | 2.0.74.Final | 2.0.84.Final |
+| Utimaco CryptoServer JCE provider | Utimaco JCE | 1.65 | 6.3.0 |
+
 ## Corda Enterprise Edition 4.14.4 release notes
 
 Corda Enterprise Edition 4.14.4 is a patch release of Corda Enterprise Edition focused on resolving issues and upgrading dependencies to address security updates.
