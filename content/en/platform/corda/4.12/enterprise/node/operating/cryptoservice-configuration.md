@@ -120,6 +120,9 @@ the login password, or, if logging in with a key file, the password for the key 
 * **keyFile**:
 (optional) key file for file-based log in.
 
+* **additionalHosts**:
+(optional) list of further addresses of the same HSM, or of other HSMs in the same cluster, all using `port`. For example, the IP address of the HSM next to its host name in `host`. Each address must be different from `host` and from the other entries, ignoring case, and must not be blank. When `additionalHosts` is set, the Utimaco driver reconnects automatically after an HSM restart or a network interruption, with both older and 6.x drivers. When it is not set, older drivers still reconnect automatically, but with 6.x drivers you must restart the node after it loses the connection to the HSM. Available from Corda Enterprise 4.12.14.
+
 Example configuration file:
 
 ```kotlin
@@ -135,6 +138,14 @@ keyGenMechanism: 4
 authThreshold: 1
 username: user
 password: "my-password"
+```
+
+Example of `host` and `additionalHosts` for automatic reconnection with 6.x drivers:
+
+```kotlin
+host: "hsm.example.com"
+additionalHosts: ["10.0.0.5"]
+port: 3001
 ```
 
 In addition to the configuration, the node needs to access binaries provided by Utimaco. The `CryptoServerJCE.jar` for release 4.21.1, which can be obtained from Utimaco, needs to be placed in the node’s `drivers` folder.
@@ -372,46 +383,3 @@ Module protection type is used for key generation and nCipherKM KeyStore instanc
 {{< note >}}
 The communication with the HSM is achieved via a daemon middleware process (called hardserver). If that process is restarted, the node also needs to be restarted to be able to communicate with the HSM. This can be done automatically by monitoring either that process or the node’s logs for CryptoService exceptions coming from operations with the HSM.
 {{< /note >}}
-
-## AWS CloudHSM
-
-Corda Enterprise nodes can be configured to generate keys in [AWS CloudHSM](https://aws.amazon.com/cloudhsm/) using [AWS CloudHSM Software Library for Java](https://docs.aws.amazon.com/cloudhsm/latest/userguide/java-library.html).
-
-{{< note >}}
-See [Install and Use the AWS CloudHSM Software Library for Java](https://docs.aws.amazon.com/cloudhsm/latest/userguide/java-library-install.html) for the list of supported operating systems.
-{{< /note >}}
-
-In the ``node.conf``, the ``cryptoServiceName`` needs to be set to "AWS_CLOUD", and ``cryptoServiceConf`` should contain the path to a configuration file, the content of which is explained further down.
-
-```text
-cryptoServiceName : "AWS_CLOUD"
-cryptoServiceConf : "aws_cloud.conf"
-```
-
-The configuration file for AWS CloudHSM has the following fields:
-
-{{< table >}}
-|key|value|
-|---|-----|
-|username| the name of CU user in HSM|
-|password| the password for CU user|
-|partition| HSM ID|
-{{< /table >}}
-
-Example configuration file:
-
-
-```text
-username:  "my-username"
-password:  "my-password"
-partition: "hsm-w4b6nnfio7z"
-```
-
-
-In addition to the configuration, the following steps are required:
-
-1. `cloudhsm-3.1.2.jar` from AWS CloudHSM Software Library for Java needs to be placed in the node’s `drivers` folder.
-2. Corda must be running with the system property `java.library.path` pointing to the directory that contains the AWS CloudHSM JCA provider binaries (e.g. ``libcaviumjca.so`` for Linux). For example:
-```text
-java -Djava.library.path=/opt/cloudhsm/lib -jar corda.jar
-```

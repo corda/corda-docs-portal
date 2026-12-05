@@ -23,10 +23,6 @@ All dates refer to the end of the month indicated.
 
 ## Corda 4
 
-{{< note >}}
-The highest released version of Corda 4 Enterprise Edition at any point in time will be supported, including maintenance, until at least 31st December 2029 or until superseded by a higher version number of Corda 4 Enterprise Edition, at which point the dates in the table take precedence.
-{{< /note >}}
-
 {{< snippet "corda-4/end-of-life-corda4.md" >}}
 
 ## CENM

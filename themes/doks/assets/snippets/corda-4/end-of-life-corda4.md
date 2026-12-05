@@ -33,6 +33,4 @@ table th:nth-of-type(5) {
 | **Corda Enterprise Edition 4.12**     | 06/2024         | 06/2026            | 06/2027         | 06/2027        |
 | **Corda Enterprise Edition 4.13**     | 12/2025         | 12/2027            | 12/2028         | 12/2028        |
 | **Corda Enterprise Edition 4.14**     | 03/2026         | 03/2028            | 03/2029         | 03/2029        |
-| **Corda Enterprise Edition 4.15\*\*** | 12/2026**       | 12/2028**          | 12/2029**       | 12/2029**      |
-
-** Not released yet. Future releases as indicative only.
+| **Corda Enterprise Edition 4.15**     | 12/2026         | 12/2028            | 12/2029         | 12/2029        |
