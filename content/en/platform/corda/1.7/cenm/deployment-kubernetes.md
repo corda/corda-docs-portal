@@ -116,7 +116,7 @@ The deployment steps are given below:
 4. Download the Docker image with CENM [Command-Line Interface (CLI) tool]({{< relref "cenm-cli-tool.md" >}}) so you can manage CENM services:
 
    ```bash
-     docker pull corda/enterprise-cenm-cli:1.7.0-zulu-openjdk17.0.15
+     docker pull corda/enterprise-cenm-cli:1.7.3-zulu-openjdk17.0.21.1
    ```
 
 #### Part 2: Set up the Kubernetes cluster
@@ -215,7 +215,7 @@ Use the CENM [Command Line Interface (CLI) Tool]({{< relref "cenm-cli-tool.md" >
 To start the CENM CLI Tool, run Docker command starting a Docker container with the tool:
 
   ```bash
-  docker run  -it --env ACCEPT_LICENSE=Y --name=cenm-cli corda/enterprise-cenm-cli:1.7.0-zulu-openjdk17.0.15
+  docker run  -it --env ACCEPT_LICENSE=Y --name=cenm-cli corda/enterprise-cenm-cli:1.7.3-zulu-openjdk17.0.21.1
   ```
 
 The welcome message will appear:
@@ -537,14 +537,19 @@ database:
 In this example, `<HOST>` is a placeholder for the host name of the server, `<PORT>` is a placeholder for the port number the server is listening on (typically `5432` for PostgreSQL),
 `<DATABASE>` is a placeholder for the database name, and `<USER>` and `<PASSWORD>` are placeholders for the access credentials of the database user.
 
-### Memory asllocation
+### Memory allocation
 
-Default memory settings used should be adequate for most deployments, but may need to be increased for
-networks with large numbers of nodes (over a thousand). The `cordaJarMx` value for each Helm chart
-(in `values.yaml`) is passed to the JVM as the `-Xmx` value, and is specified in GB. Each Pod requests
-memory sufficient for this value, with a limit 2GB higher than the value.
+The default memory settings should be adequate for most deployments, but may need to be increased for
+networks with large numbers of nodes (over a thousand). Each Helm chart sets the memory request and limit of its Pod
+under `resources` in its `values.yaml`: 2Gi for the Auth, Gateway and Notary charts, and 1Gi for the Identity Manager,
+Network Map, Signing Service, Zone Service and PKI Tool charts.
 
-All services except the Notary use 1GB of RAM as their default `cordaJarMx`, while Notary defaults to 3GB.
+The Signing Service and PKI Tool charts pass `signerJar.xmx` and `pkiJar.xmx` (default `768M`) to the JVM as the
+`-Xmx` value. Keep it below the memory limit, to leave room for non-heap memory.
+
+The Notary chart's `cordaJarMx` (in GB, default `1`) only sets the heap size for the Notary's initial registration.
+The running Notary takes its heap size from the defaults of the Corda JAR, which you can override with
+`custom.jvmArgs` in `notary.conf`.
 
 ## Manual bootstrap
 
