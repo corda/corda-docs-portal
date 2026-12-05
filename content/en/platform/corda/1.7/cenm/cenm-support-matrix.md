@@ -55,6 +55,8 @@ CENM currently supports the following databases:
 
 Corda Enterprise Network Manager 1.7 has been tested and verified to work with **Oracle JDK 17.0.19** and **Azul Zulu Enterprise 17.0.19**. For the Azure deployment downloadable, go to [Azul Systems](https://www.azul.com/downloads/azure-only/zulu/).
 
+The CENM 1.7.3 Docker images use **Azul Zulu 17.0.21.1**. If you run CENM on your own JDK 17 installation, use JDK 17.0.21.1 or later, which fixes the Java4Shell vulnerability, CVE-2026-114938. For details, see the [CENM 1.7.3 release notes]({{< relref "release-notes.md#corda-enterprise-network-manager-173-release-notes" >}}).
+
 Other distributions of the [OpenJDK](https://openjdk.java.net/) are not officially supported, but should be compatible with Corda Enterprise Network Manager 1.7.
 
 {{< warning >}}

@@ -37,12 +37,8 @@ To install using Docker:
 
 2. Use the command line to download the Docker image with CENM CLI:
 
-{{< note >}}
-Note the `.0`.
-{{< /note >}}
-
 ```bash
-  docker pull corda/enterprise-cenm-cli:1.7.0-zulu-openjdk17.0.15
+  docker pull corda/enterprise-cenm-cli:1.7.3-zulu-openjdk17.0.21.1
 ```
 
 You have installed the Docker image with CENM CLI tool.
