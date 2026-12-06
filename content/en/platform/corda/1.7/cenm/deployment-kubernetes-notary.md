@@ -35,7 +35,7 @@ helm install cenm-notary notary --set notaryPublicIP=X.X.X.X --set prefix=cenm -
 | ----------------------------- | -------------------------------------------------------- | --------------------- |
 | `bashDebug`                   | Display additional information while running bash scripts (useful while investigating issues) | `false` |
 | `dockerImage.name`            | URL to Notary Docker image                     | `corda/enterprise-notary` |
-| `dockerImage.tag`             | Docker image Tag | `4.12.5-zulu-openjdk17.0.15` |
+| `dockerImage.tag`             | Docker image Tag | `4.12.14-zulu-openjdk17.0.21.1` |
 | `dockerImage.pullPolicy`      | Image pull policy. Ref.: https://kubernetes.io/docs/concepts/containers/images/#updating-images | `Always` |
 | `volumeSizeNotaryBin`         | Volume size for the `bin/` directory                     | `2Gi` |
 | `volumeSizeNotaryEtc`         | Volume size for the `etc/` directory                     | `10Mi` |
@@ -44,7 +44,7 @@ helm install cenm-notary notary --set notaryPublicIP=X.X.X.X --set prefix=cenm -
 | `volumeSizeNotaryLogs`        | Volume size for the `notary/` directory                  | `10Gi` |
 | `volumeSizeNotaryH2`          | Volume size for the `h2/` directory                      | `1Mi` |
 | `p2pPort`                     | P2P port used to communicate with Corda nodes            | `10002` |
-| `cordaJarMx`                  | Initial value for memory allocation (GB)                 | `3` |
+| `cordaJarMx`                  | Heap size (GB) for the Notary's initial registration. The running Notary uses the defaults of the Corda JAR | `1` |
 | `devMode`                     | Flag to run the Notary in development mode               | `false` |
 | `sshdPort`                    | SSH port for Notary                                      | `2222` |
 | `jarPath`                     | Path to a folder which contains Notary JAR files      | `bin` |
