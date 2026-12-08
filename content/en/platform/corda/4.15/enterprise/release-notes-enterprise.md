@@ -105,7 +105,7 @@ For the full list, see [Third-party components upgrade](#third-party-components-
 
 ### Fixed issues
 
-* Fixed an issue where node registration with a Utimaco HSM failed with `CryptoServer Error B90C0103` when newer Utimaco JCE drivers were used. The bundled Utimaco JCE provider is upgraded to version 6.3.0. The new optional `additionalHosts` setting in the Utimaco configuration takes further addresses of the HSM, so that the driver reconnects on its own after an HSM restart or a network break.
+* Fixed an issue where node registration with a Utimaco HSM failed with `CryptoServer Error B90C0103` when newer Utimaco JCE drivers were used. Corda Enterprise is now compiled and tested against version 6.3.0 of the Utimaco CryptoServer JCE provider. Corda does not include the provider: as before, obtain `CryptoServerJCE.jar` from Utimaco and place it in the node's `drivers` folder. The new optional `additionalHosts` setting in the Utimaco configuration takes further addresses of the HSM, so that the driver reconnects on its own after an HSM restart or a network break.
 * Fixed an issue where the Transaction Validator Utility failed to verify transactions created before Corda 4, which have no network parameters hash, and transactions that spend their outputs, with `UninitializedPropertyAccessException`. The utility now handles them as the node does. It also no longer fails to write its error zip with `ZipException: duplicate entry`, no longer prints each stack trace three times, and no longer leaves a partial zip behind.
 * Fixed an issue where the Transaction Validator Utility did not stop when the node's network parameters file was missing or unreadable, and went on to fail the remaining transactions. It now stops at the first such error.
 * Artemis's built-in message duplicate detection, which had been turned off since Corda Enterprise 4.13, is turned back on, as in Corda Enterprise 4.12 and Corda Open Source. The node's own de-duplication of messages was not affected.
@@ -178,4 +178,3 @@ This table shows the updates in dependency versions for Corda Enterprise Edition
 | org.apache.sshd:sshd-\* | Apache SSHD | 2.13.2 | 2.20.0 |
 | org.apache.tika:tika-core | Apache Tika | 3.2.3 (transitive) | 3.3.2 |
 | com.typesafe:config | Typesafe Config | 1.3.4 | 1.4.9 |
-| Utimaco CryptoServer JCE provider | Utimaco JCE | Bundled earlier version | 6.3.0 |

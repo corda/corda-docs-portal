@@ -35,7 +35,7 @@ As a developer or node operator, you should upgrade to the [latest released vers
 * The Network Builder tool built its node and notary images on a Corda image that used JDK 17.0.18. It now uses an image with JDK 17.0.21.1, which fixes CVE-2026-114938.
 * Fixed an issue where flows restored from a checkpoint, for example after a node restart or a retry by the flow hospital, failed with an `IndexOutOfBoundsException` when OpenTelemetry was enabled with `spanStartEndEventsEnabled` set to `true`.
 * Fixed an issue where a flow restored from a checkpoint failed with a `NullPointerException`, and was kept in the flow hospital instead of resuming, if a telemetry component was enabled on the node after the checkpoint was written.
-* Fixed an issue where node registration with a Utimaco HSM failed with the error `B90C0103` when using newer Utimaco CryptoServer JCE drivers, which report a key that does not exist in this way. The bundled Utimaco CryptoServer JCE provider is upgraded to version 6.3.0. The Utimaco configuration also has a new optional `additionalHosts` setting, which lists further addresses of the same HSM, or of other HSMs in the same cluster. When it is set, the driver reconnects automatically after an HSM restart or a network interruption. Use this setting with 6.x drivers.
+* Fixed an issue where node registration with a Utimaco HSM failed with the error `B90C0103` when using newer Utimaco CryptoServer JCE drivers, which report a key that does not exist in this way. Corda Enterprise is now compiled and tested against version 6.3.0 of the Utimaco CryptoServer JCE provider. Corda does not include the provider: as before, obtain `CryptoServerJCE.jar` from Utimaco and place it in the node's `drivers` folder. The Utimaco configuration also has a new optional `additionalHosts` setting, which lists further addresses of the same HSM, or of other HSMs in the same cluster. When it is set, the driver reconnects automatically after an HSM restart or a network interruption. Use this setting with 6.x drivers.
 * Artemis's built-in message duplicate detection, which had been turned off since Corda Enterprise Edition 4.13, is turned back on, as in Corda Enterprise Edition 4.12 and Corda Open Source Edition. The node's own de-duplication of messages was not affected.
 * The Transaction Validator Utility now verifies transactions created before Corda 4, and transactions that spend their outputs, in the same way as a node. Previously, these transactions failed verification with an `UninitializedPropertyAccessException`.
 * The Transaction Validator Utility now stops at the first transaction if the node's network parameters file is missing, as a node does at startup, instead of carrying on and reporting every remaining transaction as failed.
@@ -62,7 +62,6 @@ This table shows the updates in dependency versions for Corda Enterprise Edition
 | org.objenesis:objenesis | Objenesis | 3.3 (transitive) | 3.6 |
 | io.opentelemetry:\* | OpenTelemetry | 1.63.0 | 1.67.0 |
 | io.netty:netty-tcnative-\* | TCNative | 2.0.74.Final | 2.0.84.Final |
-| Utimaco CryptoServer JCE provider | Utimaco JCE | 1.65 | 6.3.0 |
 
 ## Corda Enterprise Edition 4.13.5 release notes
 
