@@ -19,6 +19,46 @@ tags:
 
 # Corda Open Source Edition 4.14 release notes
 
+## Corda Open Source Edition 4.14.5 release notes
+
+Corda Open Source Edition 4.14.5 is a patch release of Corda Open Source Edition focused on resolving issues and upgrading dependencies to address security updates.
+
+### Upgrade recommendation
+
+{{< important >}}
+The Corda platform version is 161, the same as in 4.14.4. If you are upgrading from 4.14.3 or earlier, the platform version changes from 160 to 161, so you must drain the node of all flows before you upgrade. For details, see the upgrade recommendation in the Corda Open Source Edition 4.14.4 release notes below.
+{{< /important >}}
+
+As a developer or node operator, you should upgrade to the [latest released version of Corda]({{< relref "_index.md" >}}) as soon as possible. The latest Corda Open Source release notes are on this page, and for the latest upgrade guide, refer to [Upgrading CorDapps to newer platform versions]({{< relref "app-upgrade-notes.md" >}}) and [Upgrading your node]({{< relref "node-upgrade-notes.md" >}}).
+
+### Fixed issues
+
+* Fixed the JDK vulnerability CVE-2026-114938 in the Corda Docker images. The vulnerability is in the JDK's HotSpot compiler and affects JDK 17.0.6 and later on x86-64 processors that support AVX-512 VBMI. The images previously used JDK 17.0.19 (Ubuntu image). They now use JDK 17.0.21.1, which fixes it. If you run Corda on your own JDK 17 installation, upgrade it to 17.0.21.1 or later.
+* The Network Builder tool built its node and notary images on a Corda image that used JDK 17.0.18. It now uses an image with JDK 17.0.21.1, which fixes CVE-2026-114938.
+* Fixed an issue where flows restored from a checkpoint, for example after a node restart or a retry by the flow hospital, failed with an `IndexOutOfBoundsException` when OpenTelemetry was enabled with `spanStartEndEventsEnabled` set to `true`.
+* Fixed an issue where a flow restored from a checkpoint failed with a `NullPointerException`, and was kept in the flow hospital instead of resuming, if a telemetry component was enabled on the node after the checkpoint was written.
+* The following vulnerabilities have been addressed: the High severity JDK vulnerability in the Docker images, and the Critical vulnerabilities in dependencies. Other high, medium and low severity CVEs have also been addressed but are not listed here.
+
+| Vulnerability   | Severity | Component           | Fixed in     |
+|-----------------|----------|---------------------|--------------|
+| CVE-2026-114938 | High     | JDK (Docker images) | 17.0.21.1    |
+| CVE-2026-110879 | Critical | Jackson             | 2.21.8       |
+| CVE-2026-116539 | Critical | TCNative            | 2.0.84.Final |
+
+### Third-party components upgrade
+
+This table shows the updates in dependency versions for Corda Open Source 4.14.5. Dependencies with unchanged versions are omitted.
+
+| Dependency | Name | 4.14.4 Open Source | 4.14.5 Open Source |
+| ---------- | ---- | ------------------ | ------------------ |
+| org.ow2.asm:asm | ASM | 9.5 | 9.11 |
+| com.google.guava:guava | Guava | 33.1.0-jre | 33.7.2-jre |
+| com.fasterxml.jackson.\* | Jackson | 2.21.7 | 2.21.8 |
+| org.eclipse.jetty.ee10:jetty-ee10-\* | Jetty | 12.0.38 | 12.0.39 |
+| org.objenesis:objenesis | Objenesis | 3.3 (transitive) | 3.6 |
+| io.opentelemetry:\* | OpenTelemetry | 1.63.0 | 1.67.0 |
+| io.netty:netty-tcnative-\* | TCNative | 2.0.74.Final | 2.0.84.Final |
+
 ## Corda Open Source Edition 4.14.4 release notes
 
 Corda Open Source Edition 4.14.4 is a patch release of Corda Open Source Edition focused on resolving issues and upgrading dependencies to address security updates.
