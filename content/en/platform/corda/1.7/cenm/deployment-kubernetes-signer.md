@@ -54,14 +54,14 @@ The name needs to be a valid X500 name and commas need to be escaped by a backsl
 | -------------------------------------------- | -------------------------------------------------------- | --------------------- |
 | `bashDebug`                                  | Display additional information while running bash scripts (useful while investigating issues) | `false` |
 | `signerImage.repository`                     | URL to Signing Service Docker image repository           | `corda/enterprise-signer` |
-| `signerImage.tag`                            | Docker image Tag | `1.6-zulu-openjdk8u392` |
+| `signerImage.tag`                            | Docker image Tag | `1.7.3-zulu-openjdk17.0.21.1` |
 | `signerImage.pullPolicy`                     | Image pull policy. Ref.: https://kubernetes.io/docs/concepts/containers/images/#updating-images | `Always` |
 | `dockerImageCli.repository`                  | URL to CLI image repository | `corda/enterprise-cenm-cli` |
-| `dockerImageCli.tag`                         | Docker image tag | `1.6-zulu-openjdk8u392` |
+| `dockerImageCli.tag`                         | Docker image tag | `1.7.3-zulu-openjdk17.0.21.1` |
 | `dockerImageCli.pullPolicy`                  | Image pull policy. Ref.: https://kubernetes.io/docs/concepts/containers/images/#updating-images | `Always` |
 | `volumeSizeSignerEtc`                        | Volume size for the `etc/` directory | `1Mi` |
 | `volumeSizeSignerLogs`                       | Volume size for the `logs/` directory | `10Gi` |
-| `signerJar.xmx`                              | Value for java -Xmx memory settings | `1G` |
+| `signerJar.xmx`                              | Value for java -Xmx memory settings. Keep it below the memory limit of the Pod | `768M` |
 | `signerJar.path`                             | The directory where the Signing Service JAR file is stored | `bin` |
 | `signerJar.configPath`                       | The directory where the Signing Service configuration is stored | `etc` |
 | `signerJar.configFile`                       | The file name of the Signing Service configuration file  | `signer.conf` |

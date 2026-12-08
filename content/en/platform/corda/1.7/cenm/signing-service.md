@@ -626,6 +626,13 @@ Only relevant if mode is `CARD_READER`. Specifies the connection string to the c
 Default value: “:cs2:auto:USB0”.
 
 
+* **additionalHosts**:
+*(Optional, from CENM 1.7.3)* Part of the `keyStore` configuration, next to `host` and `port`. A list of further
+addresses of the same HSM, or of other HSMs in the same cluster, all using the same `port`. Each address must be
+different from `host` and from the others. When it is set, the Utimaco driver reconnects automatically after an HSM
+restart or a network interruption. Use it with Utimaco CryptoServer JCE 6.x drivers, for example by listing the IP
+address of the HSM next to its host name: `additionalHosts = ["10.0.0.5"]`. When it is not set, CENM connects to
+`host` as in earlier releases. Older Utimaco drivers then reconnect automatically, but 6.x drivers do not.
 
 
 

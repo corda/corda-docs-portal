@@ -118,14 +118,14 @@ The Docker images used for the Kubernetes deployment are listed below for refere
 {{< table >}}
 | Service           | Image name                                                          |
 |-------------------|---------------------------------------------------------------------|
-| Identity Manager  | `corda/enterprise-identitymanager:1.7.2-zulu-openjdk-alpine17.0.17`  |
-| Network Map       | `corda/enterprise-networkmap:1.7.2-zulu-openjdk-alpine17.0.17`       |
-| Signing           | `corda/enterprise-signer:1.7.2-zulu-openjdk-alpine17.0.17`           |
-| Zone              | `corda/enterprise-zone:1.7.2-zulu-openjdk-alpine17.0.17`             |
-| Auth              | `corda/enterprise-auth:1.7.2-zulu-openjdk-alpine17.0.17`             |
-| Gateway           | `corda/enterprise-gateway:1.7.2-zulu-openjdk-alpine17.0.17`          |
-| PKI Tool          | `corda/enterprise-pkitool:1.7.2-zulu-openjdk-alpine17.0.17`          |
-| Notary            | `corda/enterprise-notary:4.13-zulu-openjdk-alpine17.0.17`           |
+| Identity Manager  | `corda/enterprise-identitymanager:1.7.3-zulu-openjdk-alpine17.0.21.1`  |
+| Network Map       | `corda/enterprise-networkmap:1.7.3-zulu-openjdk-alpine17.0.21.1`       |
+| Signing           | `corda/enterprise-signer:1.7.3-zulu-openjdk-alpine17.0.21.1`           |
+| Zone              | `corda/enterprise-zone:1.7.3-zulu-openjdk-alpine17.0.21.1`             |
+| Auth              | `corda/enterprise-auth:1.7.3-zulu-openjdk-alpine17.0.21.1`             |
+| Gateway           | `corda/enterprise-gateway:1.7.3-zulu-openjdk-alpine17.0.21.1`          |
+| PKI Tool          | `corda/enterprise-pkitool:1.7.3-zulu-openjdk-alpine17.0.21.1`          |
+| Notary            | `corda/enterprise-notary:4.12.14-zulu-openjdk-alpine17.0.21.1`           |
 {{< /table >}}
 
 

@@ -19,7 +19,7 @@ The operating systems supported in Corda Enterprise Network Manager are a subset
 
 Production use of Corda Enterprise Network Manager 1.3+ is only supported on Linux OS; see details below.
 
-For information about supported operating systems for Corda Enterprise, see {{< cordalatestrelref "enterprise/platform-support-matrix.md" "Corda Enterprise 4.12 platform support" >}} or check the relevant support documentation for [previous versions of Corda Enterprise]({{< relref "../../_index.md" >}}).
+For information about supported operating systems for Corda Enterprise, see {{< cordalatestrelref "enterprise/platform-support-matrix.md" "Corda Enterprise platform support" >}} or check the relevant support documentation for [previous versions of Corda Enterprise]({{< relref "../../_index.md" >}}).
 
 ## Hardware security modules (HSMs)
 
@@ -55,11 +55,13 @@ CENM currently supports the following databases:
 
 Corda Enterprise Network Manager 1.7 has been tested and verified to work with **Oracle JDK 17.0.19** and **Azul Zulu Enterprise 17.0.19**. For the Azure deployment downloadable, go to [Azul Systems](https://www.azul.com/downloads/azure-only/zulu/).
 
+The CENM 1.7.3 Docker images use **Azul Zulu 17.0.21.1**. If you run CENM on your own JDK 17 installation, use JDK 17.0.21.1 or later, which fixes the Java4Shell vulnerability, CVE-2026-114938. For details, see the [CENM 1.7.3 release notes]({{< relref "release-notes.md#corda-enterprise-network-manager-173-release-notes" >}}).
+
 Other distributions of the [OpenJDK](https://openjdk.java.net/) are not officially supported, but should be compatible with Corda Enterprise Network Manager 1.7.
 
 {{< warning >}}
 In accordance with the [Oracle Java SE Support Roadmap](https://www.oracle.com/technetwork/java/java-se-support-roadmap.html)
-which outlines the end of public updates of Java SE 8 for commercial use, please ensure you have the correct Java support contract in place
+which outlines the end of public updates of Java SE 17 for commercial use, please ensure you have the correct Java support contract in place
 for your deployment needs.
 
 {{< /warning >}}
