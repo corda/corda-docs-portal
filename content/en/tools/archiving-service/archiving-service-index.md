@@ -54,7 +54,7 @@ An attachment will be marked as archivable when:
 
 ### How the iterative model works
 
-The Archive Service keeps a small tracking record for every transaction in its own tables in the node database. The records are built up and evaluated by two steps that `process-all-pending` (and `list-items` and `create-snapshot`, which run it implicitly) alternate until nothing is left to do:
+The Archive Service keeps a small tracking record for every transaction in its own tables in the node database (see [Storage requirements](#storage-requirements) for their size). The records are built up and evaluated by two steps that `process-all-pending` (and `list-items` and `create-snapshot`, which run it implicitly) alternate until nothing is left to do:
 
 1. **Adding transactions.** New transactions are read from the node's transaction table in the order they were recorded, continuing from the last one processed. For each transaction the service records:
    * its *sources*: the transactions whose outputs it consumes as inputs or uses as reference states;
@@ -582,6 +582,91 @@ You need to restart the node in the following circumstances:
 * Before running import-snapshot, having run 'delete-snapshot' (archive schema has been deleted, and now the vault is to be restored from file archive).
 * After 'delete-vault' has been run using the '--record' option.
 * After 'restore-snapshot' has been run using the '--record' option.
+
+## Storage requirements
+
+The Archive Service keeps its tracking data in the node database, and an archiving job needs temporary space on top of that, in the database and on the node's file system. Plan for three things:
+
+* the [tracking tables](#tracking-tables), which are at their largest after the first `process-all-pending` run on an existing ledger: about 0.65 KB per transaction plus 0.4 KB per state consumed or referenced, so 1.5 KB for a transaction with two inputs;
+* the [temporary space of an archiving job](#space-used-by-an-archiving-job): the job's own records, the backup schema snapshot if one is configured, and the exported archive files;
+* the fact that [deleting does not shrink the database](#space-released-by-an-archiving-job) on its own: PostgreSQL keeps the freed space for reuse, and the large objects need `vacuumlo`.
+
+The figures in this section were measured on PostgreSQL 16 with the default 8 KB block size: the tracking tables on a model of one million transactions built and walked back by the service's own processing code, and the archiving job on a ledger of 18,400 transactions run through every step with a backup schema. They are sizes on disk including indexes. Treat them as estimates and leave a margin: the exact size depends on how full PostgreSQL leaves its pages and on when autovacuum runs.
+
+### Tracking tables
+
+The tracking tables hold only transaction and attachment identifiers, flags, counters and timestamps, so the size of a row does not depend on the size of the transaction it describes: it is the number of transactions, and the number of states they consume, that matter.
+
+| Table | One row per | Bytes per row |
+| --- | --- | --- |
+| `ITERATIVE_ARCHIVING_TRANSACTION` | Transaction | 410 |
+| `ITERATIVE_ARCHIVING_OUTPUT_COUNT` | Transaction that creates at least one state | 230 |
+| `ITERATIVE_ARCHIVING_SOURCE` | State consumed as an input or used as a reference state, per consuming transaction | 400 |
+| `ITERATIVE_ARCHIVING_REFERENCE_COUNT` | Transaction with an output used as a reference state | 250 |
+| `ITERATIVE_ARCHIVING_ATTACHMENT` | Non-contract attachment | 300 |
+| `ITERATIVE_ARCHIVING_ATTACHMENT_TO_TRANSACTION` | Use of a non-contract attachment by a transaction | 400 |
+
+On most ledgers, the first three tables are all that counts: contract attachments are not tracked, and reference states and other attachments are usually few. The measured model, in which each transaction consumed about two states, took 1.36 KB per transaction: 1.4 GB for one million transactions.
+
+`process-all-pending` records every transaction in the vault, archivable or not, so the tables reach this size at the end of the first run on an existing ledger, before the first archiving job has deleted anything. `delete-vault` removes the tracking rows of the transactions it deletes, so afterwards the tables hold rows only for the transactions that stay in the vault, and they grow again with the ledger.
+
+To estimate the size before the first run, count the transactions and the states in the vault:
+
+```sql
+SELECT count(*) FROM node_transactions WHERE status = 'V';   -- transactions
+SELECT count(*) FROM vault_states;                           -- states
+```
+
+The number of states is an estimate of the number of rows in `ITERATIVE_ARCHIVING_SOURCE`: every state adds one row when it is consumed, and one for every transaction that uses it as a reference state. It is too low on a node that holds many transactions it is not a participant of, received when resolving the back chain of a state: the vault records no states for those. In that case, scale the number of states by the number of rows in `node_transactions` divided by the number of distinct `transaction_id` values in `vault_states`.
+
+For example, a vault of 10 million transactions and 20 million states needs about 10,000,000 × 0.65 KB + 20,000,000 × 0.4 KB = 14.5 GB for the tracking tables.
+
+Three things add to this while the first run is in progress:
+
+* **Walkback.** Walking a transaction back updates its tracking row once or twice, and the updates change indexed columns, so each leaves a dead index entry behind until autovacuum removes it. In the test, where every transaction was walked back, `ITERATIVE_ARCHIVING_TRANSACTION` grew from 410 to 500 bytes per row with autovacuum at its default settings, and to 630 bytes per row with autovacuum switched off. That is 0.75 to 0.9 KB instead of 0.65 KB per transaction: 15 to 17 GB instead of 14.5 GB in the example. The other tables are hardly affected.
+* **Write-ahead log.** Adding a transaction wrote about 2 KB of write-ahead log and walking it back another 1.7 KB, with `full_page_writes` on. This matters where the log is archived or streamed to a replica: the first run on 10 million transactions generates about 37 GB of it.
+* **The transaction table index**, if `process-all-pending` creates it: about 113 bytes per transaction on `node_transactions`, kept or dropped after the run according to `transactionTableIndex`. See [Transaction table index](#transaction-table-index).
+
+### Space used by an archiving job
+
+An archiving job uses space in three places, all of it in proportion to the number of transactions in the job. Unlike the tracking tables, the last two depend on the size of your transactions and on the number of tables your CorDapps keep per state. The figures below are for the test ledger, whose transactions were 4.8 KB each when serialised, created two states on average, and occupied 10.8 KB each in the vault: 5.0 KB in the vault's tables and their indexes, and 5.8 KB in large objects.
+
+| Step | What it writes | Where | Size in the test |
+| --- | --- | --- | --- |
+| `create-snapshot` | `ARCHIVABLE_TX` and `ARCHIVABLE_ATT`: one row for each transaction and attachment in the job, with the participants of the manifest | Vault schema | 0.25 to 0.4 KB per transaction |
+| `create-snapshot`, with a [backup schema](#using-the-backup-schema) | A copy of every row the job will delete, from every [archived table](#additional-tables) including the tracking tables, with one index per table. Large objects are not copied; the copied rows refer to the same ones. | Backup schema | 4.6 KB per transaction, two thirds of the space the same rows and their indexes take in the vault schema |
+| `export-snapshot` | `transaction-<job>.zip`, `attachment-<job>.zip` and the manifest. Transactions are stored compressed, but they consist largely of keys, hashes and signatures and compress little. | The exporter's directory on the node's file system, by default the node's working directory | 4.4 KB per transaction, 91% of the serialised size; 0.16 KB per transaction for the manifest |
+
+For the backup schema, plan for as much free space in the database as the rows to be archived occupy now. `create-snapshot`, `delete-vault` and `delete-snapshot` each wrote about 4.7 KB of write-ahead log per transaction in the test, as each of them writes or deletes all of those rows. For the export, `list-items` and `create-snapshot` print the approximate size of the archivable transactions and attachments, which is their serialised size: make sure the exporter's directory has that much free space.
+
+`delete-snapshot` drops the tables of the backup schema, which returns their space to the operating system at once. The rows in `ARCHIVABLE_TX` and `ARCHIVABLE_ATT` are not temporary: they are kept as the record of what each job archived, and only `restore-snapshot` and `import-snapshot` remove them. These two tables therefore grow by one row for every transaction and attachment archived, about 0.25 KB each.
+
+`restore-snapshot` and `import-snapshot` put back what was deleted, so they need the space the restored transactions occupied in the vault, including, for an import, their large objects and their tracking rows.
+
+### Space released by an archiving job
+
+`delete-vault` deletes rows, and on PostgreSQL deleting rows does not make any file smaller. In the test, where the job archived the whole ledger, every table of the vault schema had exactly the size after `delete-vault` that it had before. What happens to the space depends on what held it:
+
+* **Tables, including the tracking tables.** Autovacuum marks the space of the deleted rows as free, and new transactions reuse it, so the database stops growing for a while instead of shrinking. Only free space at the very end of a table is given back to the operating system, and indexes are never shrunk: after a manual `VACUUM` in the test, the emptied tables were truncated but their indexes kept their full size. To return the space to the operating system, rewrite the tables with `VACUUM FULL`, which takes an exclusive lock on each table and needs free space for the new copy while it runs. For the tracking tables, do this while no Archive Service command is running; rewriting them after the first run's walkback brought them from between 1.46 KB (default autovacuum) and 1.59 KB (no autovacuum) down to 1.16 KB per transaction in the test.
+* **Large objects.** The serialised transactions and the attachments, which are more than half of what a transaction occupies, stay in `pg_largeobject` until `vacuumlo` removes them. See [Reclaiming vault storage on PostgreSQL](#reclaiming-vault-storage-on-postgresql).
+
+### Checking the actual usage
+
+The following query lists the space used by the tables of the Archive Service in the vault schema, here `corda`:
+
+```sql
+SELECT c.relname AS table_name,
+       pg_size_pretty(pg_table_size(c.oid)) AS table_size,
+       pg_size_pretty(pg_indexes_size(c.oid)) AS index_size,
+       pg_size_pretty(pg_total_relation_size(c.oid)) AS total_size
+FROM pg_class c
+WHERE c.relnamespace = 'corda'::regnamespace
+  AND c.relkind = 'r'
+  AND (c.relname LIKE 'iterative_archiving%' OR c.relname LIKE 'archivable%' OR c.relname LIKE 'archiving_job%')
+ORDER BY pg_total_relation_size(c.oid) DESC;
+```
+
+Run it with the name of the backup schema and without the last condition to see the size of a snapshot, and use `pg_total_relation_size('pg_largeobject')` for the large objects.
 
 ## Reclaiming vault storage on PostgreSQL
 
