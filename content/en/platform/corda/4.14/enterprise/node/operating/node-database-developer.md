@@ -273,7 +273,7 @@ Replace the placeholders *<database_server>* and *<my_database>* with appropriat
 The `database.schema` is the database schema name assigned to the user.
 You need  *administrative* permissions in order to run the `run-migration-scripts` sub-command to initialise or migrate the database schema.
 
-The Microsoft SQL JDBC driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=56615),
+The Microsoft SQL JDBC driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file *mssql-jdbc-6.4.0.jre8.jar* (as the archive comes with two JARs) to the `drivers` directory.
 
 #### SQL Server
@@ -302,7 +302,7 @@ By default the connection to the database is not SSL, for securing JDBC connecti
 You can only run the  `run-migration-scripts` sub-command to initialise or migrate the database schema when using *administrative* permissions.
 The `database.schema` is the database schema name assigned to the user.
 
-Microsoft JDBC 6.2 driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=56615),
+Microsoft JDBC 6.2 driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file `mssql-jdbc-6.4.0.jre8.jar` to the `drivers` folder, as the archive comes with two JARs.
 
 Ensure JDBC connection properties match the SQL Server setup, especially when trying to reuse the Azure provided SQL JDBC URL
