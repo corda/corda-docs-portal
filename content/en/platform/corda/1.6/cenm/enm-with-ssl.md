@@ -415,11 +415,6 @@ hsmLibraries = [
   {
     type = AZURE_MSAL_KEY_VAULT_HSM
     jars = ["/path/to/akvLibraries.jar"]
-  },
-  {
-      type = AMAZON_CLOUD_HSM
-      jars = ["/opt/cloudhsm/java/cloudhsm-3.2.1.jar"]
-      sharedLibDir = "/opt/cloudhsm/lib"
   }
 ]
 
@@ -544,19 +539,6 @@ signingKeys = {
             keyStoreAlias = "example-alias"
             clientId = "12345-abcde-54321"
             tenantId = "54321-abcde-12345" # New parameter to use with MSAL authentication library
-        }
-    },
-    "ExampleAwsCloudHsmSigningKey" = {
-        alias = "example-parameter-key-alias"
-        type = AMAZON_CLOUD_HSM
-        credentialsAmazon {
-            partition = "example-partition"
-            userName = "example-user"
-            password = "example-password"
-        }
-        localCertificateStore = {
-            file = "exampleCertificateStore.jks"
-            password = "password"
         }
     }
 }

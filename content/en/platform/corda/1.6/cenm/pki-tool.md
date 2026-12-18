@@ -50,7 +50,7 @@ For more information about X.500 name constraints, see {{< cordalatestrelref "en
 
 * Allows a user to define their desired certificate hierarchy via a configuration file.
 * Ability to generate private and public key pairs along with accompanying X509 certificates for all entities.
-* Supports local key and certificate generation as well as HSM integration for Utimaco, Gemalto, Securosys, Azure Key Vault and AWS CloudHSM.
+* Supports local key and certificate generation as well as HSM integration for Utimaco, Gemalto, Securosys and Azure Key Vault.
 * Supports ‘additive’ mode, allowing a user to use existing keys to generate key pairs and certificates for entities further down the chain.
 * Certificate Revocation List (CRL) file generation.
 
@@ -395,7 +395,7 @@ hsmLibraries = [
 ]
 ```
 
-Some HSMs (e.g. Gemalto Luna, AWS CloudHSM) also require shared libraries to be provided. An example configuration block for this is:
+Some HSMs (e.g. Gemalto Luna) also require shared libraries to be provided. An example configuration block for this is:
 
 ```guess
 hsmLibraries = [
@@ -1301,89 +1301,6 @@ keyStores = {
             keyStoreAlias = "example-alias"
             clientId = "01234567-89ab-cdef-0123-456789abcdef"
         }
-    }
-}
-
-certificatesStores = {
-    "network-truststore" = {
-        file = "./trust-stores/network-trust-store.jks"
-    },
-    "certificate-store" = {
-        file = "./trust-stores/certificate-store.jks"
-    }
-}
-
-certificates = {
-    "cordatlscrlsigner" = {
-        isSelfSigned = true
-        subject = "CN=Test TLS Signer Certificate, OU=HQ, O=HoldCo LLC, L=New York, C=US"
-        includeIn = ["network-truststore", "certificate-store"]
-        crl = {
-            crlDistributionUrl = "http://127.0.0.1/certificate-revocation-list/tls"
-            file = "./crl-files/tls.crl"
-            indirectIssuer = true
-            issuer = "CN=Test TLS Signer Certificate, OU=HQ, O=HoldCo LLC, L=New York, C=US"
-        }
-    },
-    "cordarootca" = {
-        isSelfSigned = true
-        subject = "CN=Test Foundation Service Root Certificate, OU=HQ, O=HoldCo LLC, L=New York, C=US"
-        includeIn = ["network-truststore", "certificate-store"]
-        crl = {
-            crlDistributionUrl = "http://127.0.0.1/certificate-revocation-list/root"
-            file = "./crl-files/root.crl"
-        }
-    },
-    "cordasubordinateca" = {
-        signedBy = "cordarootca"
-        subject = "CN=Test Subordinate CA Certificate, OU=HQ, O=HoldCo LLC, L=New York, C=US"
-        includeIn = ["certificate-store"]
-        crl = {
-            crlDistributionUrl = "http://127.0.0.1/certificate-revocation-list/subordinate"
-            file = "./crl-files/subordinate.crl"
-        }
-    },
-    "cordaidentitymanagerca" = {
-        signedBy = "cordasubordinateca"
-        subject = "CN=Test Identity Manager Service Certificate, OU=HQ, O=HoldCo LLC, L=New York, C=US"
-        includeIn = ["certificate-store"]
-        role = DOORMAN_CA
-    },
-    "cordanetworkmap" = {
-        signedBy = "cordasubordinateca"
-        issuesCertificates = false
-        subject = "CN=Test Network Map Service Certificate, OU=HQ, O=HoldCo LLC, L=New York, C=US"
-        includeIn = ["certificate-store"]
-        role = NETWORK_MAP
-    }
-}
-```
-
-
-#### AWS CloudHSM Configuration
-
-```docker
-hsmLibraries = [{
-    type = AMAZON_CLOUD_HSM
-    jars = ["/opt/cloudhsm/java/cloudhsm-3.2.1.jar"]
-    sharedLibDir = "/opt/cloudhsm/lib"
-}]
-
-defaultPassword = "password"
-defaultKeyStores = ["example-hsm-key-store"]
-
-keyStores = {
-    "example-hsm-key-store" = {
-        type = AMAZON_CLOUD_HSM
-        credentialsAmazon = {
-    		partition = "<partition>"
-    		userName = "<user>"
-    		password = "<password>"
-    	}
-    	localCertificateStore = {
-    		file = "./new-certificate-store.jks"
-    		password = "password"
-    	}
     }
 }
 

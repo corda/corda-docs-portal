@@ -20,6 +20,47 @@ tags:
 
 # Corda Open Source Edition 4.12 release notes
 
+## Corda Open Source Edition 4.12.15 release notes
+
+Corda Open Source Edition 4.12.15 is a patch release of Corda Open Source Edition focused on resolving issues and upgrading dependencies to address security updates.
+
+### Upgrade recommendation
+
+{{< important >}}
+The Corda platform version is 141, the same as in 4.12.13 and 4.12.14. If you are upgrading from 4.12.12-1 or earlier, the platform version changes from 140 to 141, so you must drain the node of all flows before you upgrade. For details, see the upgrade recommendation in the Corda Open Source Edition 4.12.13 release notes below.
+{{< /important >}}
+
+As a developer or node operator, you should upgrade to the [latest released version of Corda]({{< relref "../community/_index.md" >}}) as soon as possible. The latest Corda Open Source release notes are on this page, and for the latest upgrade guide, refer to [Corda Open Source Edition 4.11 to 4.12 upgrade guide]({{< relref "comm-upgrade-guide.md" >}}).
+
+The steps from this guide only work for direct upgrades from Corda 4.11 to 4.12. If you have any nodes on versions 4.10 or below, you must upgrade them to 4.11 first. To do that, consult the relevant release upgrade documentation.
+
+### Fixed issues
+
+* The Corda Network Builder now builds its node and notary images from the Corda 4.12.14 Docker image, which runs on JDK 17.0.21.1. It previously used the Corda 4.12.11 image, whose JDK has the vulnerability CVE-2026-114938.
+* The following High severity vulnerabilities in dependencies have been addressed. Medium and low severity CVEs have also been addressed but are not listed here.
+
+| Vulnerability   | Severity | Component   | Fixed in      |
+|-----------------|----------|-------------|---------------|
+| CVE-2026-142440 | High     | Netty       | 4.1.139.Final |
+| CVE-2026-142443 | High     | Netty       | 4.1.139.Final |
+| CVE-2026-142444 | High     | Netty       | 4.1.139.Final |
+| CVE-2026-142450 | High     | Netty       | 4.1.139.Final |
+| CVE-2026-142456 | High     | Netty       | 4.1.139.Final |
+| CVE-2026-145564 | High     | ClassGraph  | 4.8.201       |
+| CVE-2026-148633 | High     | FastInfoset | 2.1.2         |
+
+### Third-party components upgrade
+
+This table shows the updates in dependency versions for Corda Open Source 4.12.15. Dependencies with unchanged versions are omitted.
+
+| Dependency | Name | 4.12.14 Open Source | 4.12.15 Open Source |
+| ---------- | ---- | ------------------- | ------------------- |
+| org.ow2.asm:asm | ASM | 9.11 | 9.11.1 |
+| io.github.classgraph:classgraph | ClassGraph | 4.8.135 | 4.8.201 |
+| com.sun.xml.fastinfoset:FastInfoset | FastInfoset | 1.2.15 (transitive) | 2.1.2 |
+| io.netty:netty-\* | Netty | 4.1.138.Final | 4.1.139.Final |
+| org.objenesis:objenesis | Objenesis | 3.3 (transitive) | 3.6 |
+
 ## Corda Open Source Edition 4.12.14 release notes
 
 Corda Open Source Edition 4.12.14 is a patch release of Corda Open Source Edition focused on resolving issues and upgrading dependencies to address security updates.

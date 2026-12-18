@@ -28,7 +28,11 @@ Versions 1.2.1 and 1.2.3 of the Tokens SDK are compatible with **Corda release v
 
 Versions 1.2.4 and 1.2.5 of the Tokens SDK are compatible with **Corda release version 4.8** and higher.
 
-Versions 1.3 to 1.3.5 of the Tokens SDK are built for **Corda release version 4.12** and higher (minimum platform version 140) and need JDK 17. Version 1.3.5 also runs on **Corda 4.15**, which moves the node to Hibernate 7; see [Changes in Tokens SDK 1.3.5](#changes-in-tokens-sdk-135).
+Versions 1.3 to 1.3.6 of the Tokens SDK are built for **Corda release version 4.12** and higher (minimum platform version 140) and need JDK 17. Versions 1.3.5 and 1.3.6 also run on **Corda 4.15**, which moves the node to Hibernate 7; see [Changes in Tokens SDK 1.3.5](#changes-in-tokens-sdk-135).
+
+## Changes in Tokens SDK 1.3.6
+
+Tokens SDK 1.3.6 (15 December 2026) is built against Corda 4.12.15 and contains security vulnerability updates. `tokens-workflows` no longer bundles the PostgreSQL JDBC driver, which had known vulnerabilities. The database migration that fills in the holder's key for tokens created before Tokens SDK 1.1 now reads PostgreSQL data through the standard JDBC API, using the driver in the node's `drivers` directory, which every PostgreSQL node already has. If your CorDapp's tests relied on the Tokens SDK to put the PostgreSQL driver on their classpath, declare the driver as a dependency yourself. Like 1.3.5, this release runs on Corda 4.12 to 4.14 and on 4.15.
 
 ## Changes in Tokens SDK 1.3.5
 
