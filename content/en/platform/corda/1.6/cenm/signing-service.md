@@ -37,7 +37,6 @@ The Signing Service supports the following HSMs (see [CENM support matrix]({{< r
 * Gemalto Luna.
 * Securosys PrimusX.
 * Azure Key Vault.
-* AWS CloudHSM.
 
 The verification and signing of data is done via the set of user configured signing tasks within the service, with each
 task being configured with:
@@ -161,7 +160,7 @@ hsmLibraries = [
 ]
 ```
 
-Some HSMs (e.g. Gemalto Luna, AWS CloudHSM) also require shared libraries to be provided. An example configuration block for this is:
+Some HSMs (e.g. Gemalto Luna) also require shared libraries to be provided. An example configuration block for this is:
 
 ```guess
 hsmLibraries = [
@@ -276,7 +275,7 @@ Signing keys that use a HSM require a certificate store to be defined also, cont
 entire certificate chain from the signing key back to the root. If a global certificate store is used containing all
 required certificates for different signing keys then repetition in the configuration can occur - hence a top level
 global certificate store can be configured that will be used by any signing key that does not have its own certificate
-store configured. Please note that the `globalCertificateStore` property will not be used in case of an AWS HSM.
+store configured.
 
 ```guess
 ...
@@ -464,7 +463,7 @@ List of configurations for any third party HSM libraries.
 
 
   * **type**:
-  The HSM type for the library (`UTIMACO_HSM`, `GEMALTO_HSM`, `SECUROSYS_HSM`, `AZURE_KEY_VAULT_HSM`, `AZURE_MSAL_KEY_VAULT_HSM` or `AMAZON_CLOUD_HSM`).
+  The HSM type for the library (`UTIMACO_HSM`, `GEMALTO_HSM`, `SECUROSYS_HSM`, `AZURE_KEY_VAULT_HSM` or `AZURE_MSAL_KEY_VAULT_HSM`).
 
 
   * **jars**:
@@ -711,58 +710,6 @@ do not contain their full certificate chains.
   Certificate store password.
 
 
-
-
-
-
-
-
-#### AWS CloudHSM Signing Key Example
-
-First of all AWS CloudHSM requires a UNIX client running on the machine. It will use that to connect to the HSM.
-For detailed documentation about setting up the client please visit Amazon’s
-[Getting Started with AWS CloudHSM](https://docs.aws.amazon.com/cloudhsm/latest/userguide/getting-started.html).
-After the client is installed the shared library should be under the folder `/opt/cloudhsm/lib` so this should be
-used when configuring the `hsmLibraries` property in the configuration. The JAR can be found under `/opt/cloudhsm/java/cloudhsm-<version>.jar`
-by default.
-
-
-* **alias**:
-Alias of the signing key within the HSM
-
-
-* **type**:
-The signing key type - `AMAZON_CLOUD_HSM` in this case
-
-
-* **credentialsAmazon**:
-The credentials for logging in to the HSM.
-
-
-* **partition**:
-Partition for the HSM. This can be found in the AWS console.
-
-
-* **userName**:
-An existing CU type user in the HSM.
-
-
-* **password**:
-Password for the given CU account.
-
-
-
-
-* **localCertificateStore**:
-must be used.
-* **file**:
-The location of the local certificate store. This will be created if it does not exist.
-The local certificate store should contain the entire certificate chain from the signing key back to the root,
-because currently `globalCertificateStore` property is not in effect for AWS HSM.
-
-
-* **password**:
-The password for the local certificate store
 
 
 
@@ -1020,11 +967,6 @@ hsmLibraries = [
   {
     type = AZURE_MSAL_KEY_VAULT_HSM
     jars = ["/path/to/akvLibraries.jar"]
-  },
-  {
-      type = AMAZON_CLOUD_HSM
-      jars = ["/opt/cloudhsm/java/cloudhsm-3.2.1.jar"]
-      sharedLibDir = "/opt/cloudhsm/lib"
   }
 ]
 
@@ -1149,19 +1091,6 @@ signingKeys = {
             keyStoreAlias = "example-alias"
             clientId = "12345-abcde-54321"
             tenantId = "54321-abcde-12345" # New parameter to use with MSAL authentication library
-        }
-    },
-    "ExampleAwsCloudHsmSigningKey" = {
-        alias = "example-parameter-key-alias"
-        type = AMAZON_CLOUD_HSM
-        credentialsAmazon {
-            partition = "example-partition"
-            userName = "example-user"
-            password = "example-password"
-        }
-        localCertificateStore = {
-            file = "exampleCertificateStore.jks"
-            password = "password"
         }
     }
 }

@@ -137,9 +137,8 @@ The Docker images used for the Kubernetes deployment are listed below for refere
 |-------------------------------|--------------------------|--------------------------|----------------------------|-----------------------------|
 | Utimaco SecurityServer Se Gen2| Firmware version 4.21.1  | Firmware version 4.21.1  | Firmware version 4.21.1    | Firmware version 4.21.1     |
 |                               | Driver version 4.21.1    | Driver version 4.21.1    | Driver version 4.21.1      | Driver version 4.21.1       |
-| Gemalto Luna (firmware)       | Firmware version 7.0.3   | Firmware version 7.0.3   | Firmware version 7.0.3     | Firmware version 7.0.3      |
-| Gemalto Luna driver with Corda 4.9.6 and earlier, 4.10, 4.10.1, 4.10.2  | Driver version 7.3 | Driver version 7.3 | Driver version 7.3 | Driver version 7.3 |
-| Gemalto Luna driver with Corda 4.9.7 and later versions of 4.9, 4.10.2 and later versions of 4.10, 4.11, plus 4.12 | Driver version 10.4.0 | Driver version 10.4.0 | Driver version 10.4.0 | Driver version 10.4.0 |
+| Thales Luna                   | Firmware version 7.3.3<hr>Client version 10.4.0 | Firmware version 7.3.3<hr>Client version 10.4.0 | Firmware version 7.3.3<hr>Client version 10.4.0 | Firmware version 7.3.3<hr>Client version 10.4.0 |
+|                               | Firmware version 7.8.5 (FIPS-approved mode)<hr>Client version 10.9.5 | Firmware version 7.8.5 (FIPS-approved mode)<hr>Client version 10.9.5 | Firmware version 7.8.5 (FIPS-approved mode)<hr>Client version 10.9.5 | Firmware version 7.8.5 (FIPS-approved mode)<hr>Client version 10.9.5 |
 | FutureX Vectera Plus          | Firmware version 6.1.5.8 | Firmware version 6.1.5.8 | Firmware version 6.1.5.8   | Firmware version 6.1.5.8    |
 |                               | PKCS#11 version 5.1      | PKCS#11 version 5.1      | PKCS#11 version 5.1        | PKCS#11 version 5.1         |
 |                               | FXJCA version 1.33       | FXJCA version 1.33       | FXJCA version 1.33         | FXJCA version 1.33          |

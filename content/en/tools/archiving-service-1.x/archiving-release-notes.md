@@ -33,6 +33,14 @@ If you deviate from the above compatibility guidelines, for example, using the A
 
 ## Corda Enterprise 4.12
 
+### Archive Service 1.2.6
+
+Archive Service 1.2.6 is a patch release focussed on resolving vulnerabilities. It is built against Corda Enterprise 4.12.15. Its CorDapp again declares a minimum platform version of 140, so it runs on every Corda Enterprise 4.12 node.
+
+### Archive Service 1.2.5
+
+Archive Service 1.2.5 is a patch release focussed on resolving vulnerabilities. Its CorDapp declares a minimum platform version of 141, so it only runs on Corda Enterprise 4.12.13 and later. For earlier 4.12 nodes, use Archive Service 1.2.6.
+
 ### Archive Service 1.2.4
 
 Archive Service 1.2.4 is a patch release focussed on resolving vulnerabilities.

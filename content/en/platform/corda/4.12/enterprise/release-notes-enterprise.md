@@ -17,6 +17,62 @@ weight: 10
 
 # Corda Enterprise Edition 4.12 release notes
 
+## Corda Enterprise Edition 4.12.15 release notes
+
+Corda Enterprise Edition 4.12.15 is a patch release of Corda Enterprise Edition focused on resolving issues and upgrading dependencies to address security updates.
+
+### Upgrade recommendation
+
+{{< important >}}
+The Corda platform version is 141, the same as in 4.12.13 and 4.12.14. If you are upgrading from 4.12.12-1 or earlier, the platform version changes from 140 to 141, so you must drain the node of all flows before you upgrade. For details, see the upgrade recommendation in the Corda Enterprise Edition 4.12.13 release notes below.
+{{< /important >}}
+
+{{< important >}}
+When upgrading a node to Corda 4.12, it is extremely important that you run the Transaction Validator Utility on your node database to verify that the transactions in the old node are compatible with 4.12 nodes.
+
+To ensure compatibility of the transactions, you must also run the Transaction Validator Utility on any older nodes that are not being upgraded and will likely interact with any upgraded nodes.
+
+For more information, see [Transaction Validator Utility]({{< relref "node/operating/tvu/_index.md" >}}).
+{{< /important >}}
+
+As a developer or node operator, you should upgrade to the [latest released version of Corda]({{< relref "../enterprise/_index.md" >}}) as soon as possible. The latest Corda Enterprise release notes are on this page, and for the latest upgrade guide, refer to [Corda Enterprise Edition 4.11 to 4.12 upgrade guide]({{< relref "upgrade-guide.md" >}}).
+
+The steps from this guide only work for direct upgrades from Corda 4.11 to 4.12. If you have any nodes on versions 4.10 or below, you must upgrade them to 4.11 first. To do that, consult the relevant release upgrade documentation.
+
+### Fixed issues
+
+* Fixed an issue where a node using a Thales Luna HSM kept using an HSM session that the HSM had dropped (`CKR_SESSION_HANDLE_INVALID`), so signing failed until the node was restarted. After a failed HSM operation, the node now reopens its Luna sessions and retries the operation once.
+* Fixed an issue where every operation on a Thales Luna HSM logged in to the HSM again and looked up the partition and key, which took several round trips to the HSM. With a remote HSM, each signature took several seconds, and a node with its TLS key on the HSM could not start because its TLS connections to its own Artemis broker timed out. The node now reuses the HSM session, partition and keys until it next logs in.
+* The Corda Network Builder now builds its node and notary images from the Corda Enterprise 4.12.14 Docker image, which runs on JDK 17.0.21.1. It previously used the Corda Enterprise 4.12.11 image, whose JDK has the vulnerability CVE-2026-114938.
+* The Health Survey Tool now includes TCNative 2.0.84.Final, which fixes the Critical vulnerability CVE-2026-116539. The node has used this version since Corda Enterprise 4.12.14.
+* The help for the Transaction Validator Utility's `--readers` option, and its error message when the index for parallel reading is missing, now advise you to drop the `node_transactions (status, timestamp, tx_id)` index once you have finished using the utility. The error message now also names all three columns of the index.
+* The following vulnerabilities have been addressed: the Critical vulnerability in the Health Survey Tool, and the High severity vulnerabilities in dependencies. Medium and low severity CVEs have also been addressed but are not listed here.
+
+| Vulnerability   | Severity | Component                     | Fixed in      |
+|-----------------|----------|-------------------------------|---------------|
+| CVE-2026-116539 | Critical | TCNative (Health Survey Tool) | 2.0.84.Final  |
+| CVE-2026-142440 | High     | Netty                         | 4.1.139.Final |
+| CVE-2026-142443 | High     | Netty                         | 4.1.139.Final |
+| CVE-2026-142444 | High     | Netty                         | 4.1.139.Final |
+| CVE-2026-142450 | High     | Netty                         | 4.1.139.Final |
+| CVE-2026-142456 | High     | Netty                         | 4.1.139.Final |
+| CVE-2026-145564 | High     | ClassGraph                    | 4.8.201       |
+| CVE-2026-148633 | High     | FastInfoset                   | 2.1.2         |
+| CVE-2026-54428  | High     | HttpCore5 H2                  | 5.4.4         |
+
+### Third-party components upgrade
+
+This table shows the updates in dependency versions for Corda Enterprise Edition 4.12.15. Dependencies with unchanged versions are omitted.
+
+| Dependency | Name | 4.12.14 Enterprise | 4.12.15 Enterprise |
+| ---------- | ---- | ------------------ | ------------------ |
+| org.ow2.asm:asm | ASM | 9.11 | 9.11.1 |
+| io.github.classgraph:classgraph | ClassGraph | 4.8.135 | 4.8.201 |
+| com.sun.xml.fastinfoset:FastInfoset | FastInfoset | 1.2.15 (transitive) | 2.1.2 |
+| org.apache.httpcomponents.core5:httpcore5-h2 | HttpCore5 H2 | 5.3.6 | 5.4.4 |
+| io.netty:netty-\* | Netty | 4.1.138.Final | 4.1.139.Final |
+| org.objenesis:objenesis | Objenesis | 3.3 (transitive) | 3.6 |
+
 ## Corda Enterprise Edition 4.12.14 release notes
 
 Corda Enterprise Edition 4.12.14 is a patch release of Corda Enterprise Edition focused on resolving issues and upgrading dependencies to address security updates.
