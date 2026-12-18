@@ -447,7 +447,7 @@ database = {
 Replace placeholders *\<database_server\>* and *\<my_database\>* with appropriate values (*\<my_database\>* is a user database).
 The `database.schema` is the database schema name assigned to the user.
 
-The Microsoft SQL JDBC driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+The Microsoft SQL JDBC driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file *mssql-jdbc-6.2.2.jre8.jar* (the archive comes with two JARs).
 [Common Configuration Steps paragraph](#4-database-configuration) explains the correct location for the driver JAR in the CENM service installation structure.
 
@@ -493,7 +493,7 @@ Replace placeholders *\<host\>* and *\<port\>* with appropriate values (the defa
 By default the connection to the database is not SSL. To secure the JDBC connection, refer to
 [Securing JDBC Driver Applications](https://docs.microsoft.com/en-us/sql/connect/jdbc/securing-jdbc-driver-applications?view=sql-server-2017).
 
-The Microsoft JDBC 6.2 driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+The Microsoft JDBC 6.2 driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file `mssql-jdbc-6.2.2.jre8.jar` (the archive comes with two JARs).
 [Common Configuration Steps](#db-setup-step-3-ref) explains the correct location for the driver JAR in the CENM service installation structure.
 

@@ -357,7 +357,7 @@ database = {
 Replace the placeholders *<database_server>* and *<my_database>* with appropriate values (*<my_database>* is a user database).
 The `database.schema` is the database schema name assigned to both administrative and restrictive users.
 
-The Microsoft SQL JDBC driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+The Microsoft SQL JDBC driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file *mssql-jdbc-6.2.2.jre8.jar* into the `drivers` directory.
 
 
@@ -382,7 +382,7 @@ database = {
 
 Replace placeholders *<host>*, *<port>* with appropriate values, the default SQL Server port is 1433.
 
-The Microsoft JDBC 6.2 driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+The Microsoft JDBC 6.2 driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file *mssql-jdbc-6.2.2.jre8.jar* into the `drivers` directory.
 
 
@@ -637,7 +637,7 @@ Do not change the default isolation for this database (*READ_COMMITTED*) as the 
 and performance using this level.
 The `database.schema` is the database schema name assigned to the user.
 
-The Microsoft SQL JDBC driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+The Microsoft SQL JDBC driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file *mssql-jdbc-6.2.2.jre8.jar* (the archive comes with two JARs).
 [Common Configuration Steps paragraph](#db-setup-step-3-ref) explains the correct location for the driver JAR in the node installation structure.
 
@@ -671,7 +671,7 @@ By default the connection to the database is not SSL. To secure the JDBC connect
 Do not change the default isolation for this database (*READ_COMMITTED*) as the Corda platform has been validated for functional correctness and performance using this level.
 The `database.schema` is the database schema name assigned to the user.
 
-The Microsoft JDBC 6.2 driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+The Microsoft JDBC 6.2 driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file `mssql-jdbc-6.2.2.jre8.jar` (the archive comes with two JARs).
 [Common Configuration Steps](#db-setup-step-3-ref) explains the correct location for the driver JAR in the node installation structure.
 
