@@ -20,7 +20,985 @@ Before you install the downloaded release packs, verify the integrity of each fi
 * ASC: https://download.corda.net/corda-open-source/4.12.15/corda-open-source-4.12.15.tar.asc
 * SHA-256 checksum: https://download.corda.net/corda-open-source/4.12.15/corda-open-source-4.12.15.tar.sha256
 
-<INSERT 4.12.15 CHECKSUMS>
+* corda-4.12.15.jar (108 Mb / 113560068 bytes)
+  * `55b027d8eaad5919995437944c36617169f366e6` (sha1)
+  * `36812f976ecd99b69d99d8e166de64d3350fa77b46f70f607d17f55c959ab34f` (sha256)
+  * `fcacedfb0724bff1beca4e74234d2be5` (md5)
+
+* corda-4.12.15-javadoc.jar (80 Kb / 82271 bytes)
+  * `261e6728d778f5d8889dbfcf6d0722b93af08e67` (sha1)
+  * `186bdb638553014d3607bcca5d1ed222d868a9408c1e3d2812ec5ce59b734337` (sha256)
+  * `042b4720e156176979f6c9318e58a016` (md5)
+
+* corda-4.12.15.pom (897 bytes / 897 bytes)
+  * `dff0ee18599eaf3f29aa7375efb6ddaa5926c760` (sha1)
+  * `44a4f949e5720705eccb411978c226f466833e4441c10805141d0050dae6675f` (sha256)
+  * `cd5e347a0ff93c6ae4a524a51c905ae6` (md5)
+
+* corda-4.12.15-sources.jar (4 Kb / 4502 bytes)
+  * `b3941d9cca1327bf4dd5cfd19c4d3bc0feecedc3` (sha1)
+  * `b99afa42cba5cd563283ab74a5fd36624283b63f0a03f0d50b8653cd16ff8a6b` (sha256)
+  * `cf8d48aa09f15a94782703e93fe4d3d4` (md5)
+
+* corda-common-configuration-parsing-4.12.15.jar (272 Kb / 278878 bytes)
+  * `56f934eba75610bfb51266e6f68e88e55d0d09ea` (sha1)
+  * `95fbe5dbac457e776dc339d7cbeb0a3758cb6df07fcbb87809f7ea2230527d7f` (sha256)
+  * `facee93932edb1352fa854a837f5d8b7` (md5)
+
+* corda-common-configuration-parsing-4.12.15-javadoc.jar (441 bytes / 441 bytes)
+  * `ed6d5d63924ad12df9693003f248a0dfd2e77000` (sha1)
+  * `915b3b4c15f75681a8967071f01a2448f454bf4c98a9e493b7aa0ca8e4de7c49` (sha256)
+  * `051ddcbc0b893ce503aa4c2bbadfb833` (md5)
+
+* corda-common-configuration-parsing-4.12.15.pom (2 Kb / 2088 bytes)
+  * `8d9d524a7734818363c61d4ab0fc3b0691c1d065` (sha1)
+  * `82b3dcf3323b892043dab01d8013fe318c91aa6c7342b56a43766aba048fa6e0` (sha256)
+  * `c59310b3112f1dd33b417a24d94a8577` (md5)
+
+* corda-common-configuration-parsing-4.12.15-sources.jar (14 Kb / 14405 bytes)
+  * `ac2383e70827dcafffef1b515a54705f510fe2b5` (sha1)
+  * `b2c0924469f7194d57e150b129c1bf259972bd87f355386dd95de43ecb97b26e` (sha256)
+  * `2a3005efb0f511e7ff2775ec4717152c` (md5)
+
+* corda-common-logging-4.12.15.jar (50 Kb / 51486 bytes)
+  * `51283517333361e8a19f48820f1ccedec8dbfb3b` (sha1)
+  * `9cad740947a7c9d3fe6833778d9670750dbbcacc67e8736ea42d3bd015f51683` (sha256)
+  * `38e06002810428bdb776d183c991a860` (md5)
+
+* corda-common-logging-4.12.15-javadoc.jar (434 bytes / 434 bytes)
+  * `d0f64c62c5a5bad461180a10f3afdbbbb4479038` (sha1)
+  * `3048c7cc72f5ab6874962e6a200f52fc6846e9a1b74f611c76c2c8e5209ba183` (sha256)
+  * `15ecf1ad0df68ca0c52fa21ab72c17f2` (md5)
+
+* corda-common-logging-4.12.15.pom (2 Kb / 2222 bytes)
+  * `161bb0040706f0d2995e7761dcd5242ef99a9e87` (sha1)
+  * `2c3c6c2bdbd53bef6512a4bd9927827a1ff65e33233a32799063eaa97fd5573f` (sha256)
+  * `9afb3d5acc5375e10d4b43f74f67a31c` (md5)
+
+* corda-common-logging-4.12.15-sources.jar (18 Kb / 18486 bytes)
+  * `d4b8dea2c6d88ca74ad30df7f9ee4ec98117f324` (sha1)
+  * `91396bbe00041e12c5bedd85f9f8c81c4ac1a1ff2076afcb6e202348cc440bb6` (sha256)
+  * `902c8d9808679558431c2016cc09b74a` (md5)
+
+* corda-common-validation-4.12.15.jar (12 Kb / 12907 bytes)
+  * `6fa2ae03a935bbecd85110385ca4ce3c2b3474fd` (sha1)
+  * `146655bf3a6cf49d0d639b59534aea8eea6fb3bae61947a1c8f2fe81f0c483bd` (sha256)
+  * `71bfac746a1d3d845cb429e97c8beab9` (md5)
+
+* corda-common-validation-4.12.15-javadoc.jar (434 bytes / 434 bytes)
+  * `ea49722161e79477b9410f8b0a2377fa0361fcf3` (sha1)
+  * `5a0d3849a0bc40c386efa6694a0c645bb2062e2048d7d8e6ef1f85f769149138` (sha256)
+  * `2196dd55ad7f5f48987f09e8a523c15b` (md5)
+
+* corda-common-validation-4.12.15.pom (1 Kb / 1697 bytes)
+  * `a5d6119e53a85c79899b606b9311f4e941d833fd` (sha1)
+  * `84165e6fc6fd9a34af402add6540224556374c294d8dc0f1551b0ef19d8b8a0f` (sha256)
+  * `deb348812abf29c6d18e0d420550ade1` (md5)
+
+* corda-common-validation-4.12.15-sources.jar (2 Kb / 2993 bytes)
+  * `af2f500f0e540ccab7890970650b323986bde974` (sha1)
+  * `bf550cea90394976906360010149afd9127994c668f607742564c2ec80363c70` (sha256)
+  * `730bbc1d9bf43ff2ea15e2f50a656111` (md5)
+
+* corda-confidential-identities-4.12.15.jar (32 Kb / 33275 bytes)
+  * `0cc5f3f56f595ea8e7881180f5809e811d262a67` (sha1)
+  * `c03a4d3013abbcef5a6d70e47235d19efd58e8622f978f5ded2dd073ed898bbe` (sha256)
+  * `837fc4cc72d139dc364d87c774bfa7bf` (md5)
+
+* corda-confidential-identities-4.12.15-javadoc.jar (435 bytes / 435 bytes)
+  * `a79ec98c4c32963a8be4eaa7e22b5d675066b0f0` (sha1)
+  * `f3a07e3165c8cd7b6b2b3bd06a660227940773d71ec2efd5ec9c02cd4a8061cb` (sha256)
+  * `11a4c8c9f03f7eb91044003fe7153011` (md5)
+
+* corda-confidential-identities-4.12.15.pom (954 bytes / 954 bytes)
+  * `ff7c506b17c1c4dd5402c2963785e98a2dfff952` (sha1)
+  * `b85d5ec53fc7804074e90fd62f60743190d5853bac1cb2c26e06c0489cf98b9e` (sha256)
+  * `ba59aa9fda6e8cb85b6085936d754143` (md5)
+
+* corda-confidential-identities-4.12.15-sources.jar (5 Kb / 5234 bytes)
+  * `02d3aa8b3d869de736ac57fd2a0d40cab712ca2b` (sha1)
+  * `7738b49af63da05fcb40d6dcc922282a8ce64ead936e586053f6bdea3d0c81ae` (sha256)
+  * `779734efffeef330cc50a10b101943f2` (md5)
+
+* corda-core-4.12.15.jar (1 Mb / 1987433 bytes)
+  * `5dde56ee55e57a8762f05d60c94d57df835e7d44` (sha1)
+  * `46d328887cfca9f99ca9f3ad2463a32834513d9554e73cfc630deb303ed18953` (sha256)
+  * `a1f55d2ded0e325ec92cd39f2b446250` (md5)
+
+* corda-core-4.12.15-javadoc.jar (92 Kb / 94795 bytes)
+  * `bdce248bbc440139e8905e6e132b4d3976ac0ff3` (sha1)
+  * `053f8eedcba726a8ec5e658b262f861920c2ad64717ec5573061bc7c1983b99a` (sha256)
+  * `38b48f7170c49a3e29d1892b31a3b6f1` (md5)
+
+* corda-core-4.12.15.pom (3 Kb / 3831 bytes)
+  * `76765eb53c90c02d87b52b1623bc9803c84931b8` (sha1)
+  * `a17f6b50b8dfbb34e2956df82bcd2950391fb614aa1b51097641d8a6971b4720` (sha256)
+  * `0ef2818aaf622448999efadb28c2db8e` (md5)
+
+* corda-core-4.12.15-sources.jar (427 Kb / 437851 bytes)
+  * `2176f5cc7131f479d9647ead9c8dc7b5d2a99270` (sha1)
+  * `03755be999674bcba2c0bb2c477fa9ef798dead914d187125d1135d246db4d41` (sha256)
+  * `faa9cafe6c24c07971ce554e92b5ccb5` (md5)
+
+* corda-core-test-utils-4.12.15.jar (255 Kb / 261225 bytes)
+  * `156383e45067cfd52ce2c571ebca7d915ff2d8f4` (sha1)
+  * `3e02b8813c0a6c8223c04604bbfa115f8de97c861eae063967bfdd37f9906097` (sha256)
+  * `017bb273367425d9be03549befc25200` (md5)
+
+* corda-core-test-utils-4.12.15-javadoc.jar (433 bytes / 433 bytes)
+  * `031f5aaec4384ba00f576e23133542b3f202a79e` (sha1)
+  * `d9fe83404da2b0c9c7506bcf98632706e852c397e95db0f60e8e969f6809025b` (sha256)
+  * `2e5941d636074b78658f4db033ca44b8` (md5)
+
+* corda-core-test-utils-4.12.15.pom (4 Kb / 4879 bytes)
+  * `459a926761c52836b5d217112202700e44c8636e` (sha1)
+  * `ca33f6d32c509b4236b457a1b3ae071e786c4e12ad3dc16dff95eb4d8da4dd88` (sha256)
+  * `3455e47ca606db8d618795c2f6e27e93` (md5)
+
+* corda-core-test-utils-4.12.15-sources.jar (35 Kb / 35868 bytes)
+  * `46fc205cc93fba527b5cc3aef6e9db87f2ccca80` (sha1)
+  * `43b5460f1c9940c31abf7573e1c907d98792c651e48622fcdd08459fcfeb1902` (sha256)
+  * `00760efcec3d1ac98bfbf1b173dc3ec3` (md5)
+
+* corda-finance-contracts-4.12.15.jar (184 Kb / 189126 bytes)
+  * `04e158d28ba569b453f95406ebc3379676d8a6ad` (sha1)
+  * `c789f384b45a8b2f98d414c16d7c2578f1802796a41a0de827d12e5da24e1e13` (sha256)
+  * `4b2319f8fc0c99aedc95099abb6c484c` (md5)
+
+* corda-finance-contracts-4.12.15-javadoc.jar (98 Kb / 101221 bytes)
+  * `33446f16b02b259261307238b4b54e66662a3ce0` (sha1)
+  * `33a56355446385a23b6a6c7bf407b38d3e890b02a5ae81fdd7d7386d02ec0ca9` (sha256)
+  * `6785dc278da69706b0fb6d6bec89331a` (md5)
+
+* corda-finance-contracts-4.12.15.pom (924 bytes / 924 bytes)
+  * `c1540516367ff25e21ef65bdd517dc53468dd276` (sha1)
+  * `81b11f805cc3b6e6605ef90447d375b9b4507c2c163c2e027077709f35b6dac8` (sha256)
+  * `10797678798fc4d3eee4ae777c7113f4` (md5)
+
+* corda-finance-contracts-4.12.15-sources.jar (33 Kb / 34331 bytes)
+  * `65a764a9d8273c6401fd62d4f13e7241960a85fd` (sha1)
+  * `50b3597ed534c05678f8567a4e3d2f55382799a42d024257c148ee19ffe4018c` (sha256)
+  * `6433a4a6e45f8253dd4ae384ca9bb6bd` (md5)
+
+* corda-finance-workflows-4.12.15.jar (191 Kb / 196508 bytes)
+  * `a8f8146bc7f369e4093a670723d529b1fa90a16a` (sha1)
+  * `2008e9a47f69f19c4e06c314a9f6115fbd06c5363cfc61c060935c23953545bf` (sha256)
+  * `762bd7050ec3b1871f0cb23e64905a1d` (md5)
+
+* corda-finance-workflows-4.12.15-javadoc.jar (432 bytes / 432 bytes)
+  * `9e27186c2e916575d8f96888a6343b51eab0bab5` (sha1)
+  * `3a7000b25ab1442057859a9b97ae8c2a233598c2d22e94fbaf7b5f201996a98f` (sha256)
+  * `65f4ddc9c09c0a84f4fc88b4756b790f` (md5)
+
+* corda-finance-workflows-4.12.15.pom (920 bytes / 920 bytes)
+  * `a3db1850afea7b5435905f50779a7502e59a0529` (sha1)
+  * `19d91afe50dbd23158063ce3707da5fe240543e670c12c502adcdd7efb700a08` (sha256)
+  * `feb255c9160c161434da617b70c2be18` (md5)
+
+* corda-finance-workflows-4.12.15-sources.jar (39 Kb / 40693 bytes)
+  * `07cb1ed08bf7d91613898f75eb68f742066e1e3b` (sha1)
+  * `0056c3f9cd22ebcd5bc16161a7fcea9954d208f5855de2170bf7e50bea079a47` (sha256)
+  * `1d5e3232ca7db9ad70b398db7d356a84` (md5)
+
+* corda-jackson-4.12.15.jar (170 Kb / 174771 bytes)
+  * `dfd6de2d1de0f10ae4a9584634d985b973f4f73b` (sha1)
+  * `c7a9b0fd8ac49d59a5600ae85c6a65e3fb05dba3565ebfa8c1fd94d39c3fb15b` (sha256)
+  * `1593f20fb61980309f39c279bd9df737` (md5)
+
+* corda-jackson-4.12.15-javadoc.jar (431 bytes / 431 bytes)
+  * `d6ea2a55ec402933c16f75081f576fc6fa637771` (sha1)
+  * `22028d6bab8a55bf0beabd3ee1c692abf5f88748931a1bf406b688914c52922e` (sha256)
+  * `8988c7b988c2e9a85d78938a60263576` (md5)
+
+* corda-jackson-4.12.15.pom (3 Kb / 3704 bytes)
+  * `0bf39ec41dbd8a49f212fea48b59e25c97219e55` (sha1)
+  * `89456ea6e13f8330dc07f3faba142e130b912b6b3e7f7801f72952e00258234e` (sha256)
+  * `40a1159527dea07b190f6066b7bed16f` (md5)
+
+* corda-jackson-4.12.15-sources.jar (17 Kb / 17710 bytes)
+  * `551ae9f33e3aec872f56a56f505878cd8ca79494` (sha1)
+  * `eb9ead6f461b1b2c2f2009d3098e35e131296a201e3de1cecd2141becd7e7a2f` (sha256)
+  * `6a6589a25c48270d02949fe20b62c7af` (md5)
+
+* corda-jfx-4.12.15.jar (220 Kb / 225404 bytes)
+  * `6adb6fb210abe1786b1cd694d249f740af8ecdeb` (sha1)
+  * `c0ca80f406009742b4944b4a5831b669b715a3f130279d7ca002bbecf68b264a` (sha256)
+  * `df04c6c3432d284077eaf2dd217213cb` (md5)
+
+* corda-jfx-4.12.15-javadoc.jar (96 Kb / 98441 bytes)
+  * `59916c27314156b8300349c5f8f2a597f727e9bd` (sha1)
+  * `5b47557ab797c9f5e4e1c0151c794b7407a12e80e0db57d0d30ccf4a66a39e6d` (sha256)
+  * `89bad2af02ec12d9edc9cd228ddd6d38` (md5)
+
+* corda-jfx-4.12.15.pom (4 Kb / 4869 bytes)
+  * `3e7ea27cfdcd147da303c3236d9681cae74335d2` (sha1)
+  * `fb9f2309fa5bd572f087adab7684fd129d48afe91e707ce08376e1aed1f9d4e5` (sha256)
+  * `badb1d15610d02e36a32be55be33d700` (md5)
+
+* corda-jfx-4.12.15-sources.jar (32 Kb / 33511 bytes)
+  * `78cab430517c9619118bbb90a5b1d2f79ffeaaef` (sha1)
+  * `e226c700ec8f453c2cb8522159d2fc2d0ae85d07315e371229f4f4504953d0bb` (sha256)
+  * `b446a9cea3629af049002802ed07ac24` (md5)
+
+* corda-mock-4.12.15.jar (78 Kb / 80258 bytes)
+  * `8f9b7e2f318e104f595a92ba9dd3a4c4b750272c` (sha1)
+  * `ddb26e99f231a3295d68ecda7cf3c19a5edbd45bedc6de8030c5eeb05ff05b64` (sha256)
+  * `c4e0f534730c5da5519671ee25fd280e` (md5)
+
+* corda-mock-4.12.15-javadoc.jar (428 bytes / 428 bytes)
+  * `c6c2bc496fd25ea2033a1a60a7da8efaaa2d3cac` (sha1)
+  * `935b9a487de027669c85fe3eda077db119b850cc0d168ad84fea1509cbce5563` (sha256)
+  * `870748ac29db333d0fd0115e5c75fcc7` (md5)
+
+* corda-mock-4.12.15.pom (2 Kb / 2212 bytes)
+  * `a18df465433f63baf6cf6868aca8cdb38a2b01e3` (sha1)
+  * `a0bcdde3f7b41946957febd30141107e79d863c0eb335e3554acc021c88c053f` (sha256)
+  * `82e3ac1250f33e0c59d584f3e8c9aeab` (md5)
+
+* corda-mock-4.12.15-sources.jar (5 Kb / 5695 bytes)
+  * `fcca17b92e109ecebe08de86852411c54fae8bd4` (sha1)
+  * `b5862b5c6965e44cb7b343ecde3271e9348976f0e6a613d8f9b64823d79a1e51` (sha256)
+  * `82a2a20344ceb5c1a7fd61e72d5dae25` (md5)
+
+* corda-node-4.12.15.jar (38 Mb / 39952015 bytes)
+  * `706c82d6084fdef1a596312be80b52257d5ea2ca` (sha1)
+  * `cd54be1f9d9fdb5160c9f1519fab840a546be8e81628419375340a4fbad4fa68` (sha256)
+  * `801a569ed97a124fc3af2382b48620e2` (md5)
+
+* corda-node-4.12.15-javadoc.jar (427 bytes / 427 bytes)
+  * `82531e7e0ae557d00b6e87db815fe2671b316075` (sha1)
+  * `08d6387a21befc1214ce136df076263d9b3052360f5ab84a4966c1917ea3b638` (sha256)
+  * `eea4e45ab81a18236bd54b8bbd4fac9a` (md5)
+
+* corda-node-4.12.15.pom (13 Kb / 14308 bytes)
+  * `00c00fb2ee563997a876944c7b41cfa987958260` (sha1)
+  * `fe8f39e939dec5f420f0421889629fe66c4475cd26094460a227c1c1d02fd0e1` (sha256)
+  * `18eaea1bc0652ce3f460a8af32214ad4` (md5)
+
+* corda-node-4.12.15-sources.jar (523 Kb / 536128 bytes)
+  * `665fe460ef7bb16c640e30027aeb005a01657afa` (sha1)
+  * `e9f33bbb7951fe1b1c2f35a5bb4d85d1d58c5943bd9e8b289d5837482ab662b5` (sha256)
+  * `382d37fccb19367f7ca25456dbdf0a82` (md5)
+
+* corda-node-api-4.12.15.jar (1 Mb / 1230905 bytes)
+  * `719abc3c44e7c08e1988d6f054976add26c5018e` (sha1)
+  * `75dd564944f9a7cfbcf72a86cbaaac1675c858742690199bd10f9ee8946d26ea` (sha256)
+  * `d44e2fb78ee7512e7635d59b7c7afcd9` (md5)
+
+* corda-node-api-4.12.15-javadoc.jar (429 bytes / 429 bytes)
+  * `768f845da2d48c2003bf3a68d861026d6c6879a5` (sha1)
+  * `529ac23c996bff66c9e6639004e7fa4755bcce1af26a9978d12d2f27858ed1b0` (sha256)
+  * `dc30ed108c40f43ef886c967ddae6dbe` (md5)
+
+* corda-node-api-4.12.15.pom (8 Kb / 8206 bytes)
+  * `ea405ed23da81ff81ffa4972e2f4962b591ec617` (sha1)
+  * `0b869929b6698ae640c8eb606229e22e0a0b56cb0d91d5a240dfca129b58b2c0` (sha256)
+  * `af3d3bdc1308e5a71d2c2d1a9e1b9f6d` (md5)
+
+* corda-node-api-4.12.15-sources.jar (202 Kb / 207663 bytes)
+  * `d7bf99a7098ad3a90ae6f81d6fe769be400b0ea4` (sha1)
+  * `e1caf5abf4f54c76af7a7908b84c0c5a871b8c8cc2b2e2f57b607ce6f2f679f2` (sha256)
+  * `200ef60dc0716385fcb19f182b001818` (md5)
+
+* corda-node-driver-4.12.15.jar (690 Kb / 707519 bytes)
+  * `71b039ade2b5322b75422a930ade2d760abe1c9d` (sha1)
+  * `3e0a6e2dcc525dee06270e840614e314d61a58a27ecef96dcb610da32a4bcaa1` (sha256)
+  * `dd3f86e6c77b4a1a7dc5bb6a641e5f7b` (md5)
+
+* corda-node-driver-4.12.15-javadoc.jar (431 bytes / 431 bytes)
+  * `3a6a4af9bac472c6772ce8d71675c64e57e21f31` (sha1)
+  * `b66d6d95b9e5f9b7fac1b002b401ef82f5d7bf6f7473c2cca1c7a07cdd768856` (sha256)
+  * `5adcfd4568097e141ba1f71482718fbd` (md5)
+
+* corda-node-driver-4.12.15.pom (9 Kb / 9868 bytes)
+  * `c85ccdc65e839ae002b909009df138d648c6ab9c` (sha1)
+  * `5feb975959eca0935c764e0de430cda62e5af0fb54e0d348f6cd9d6caef16223` (sha256)
+  * `95fef61228ff539c089b49f00559784e` (md5)
+
+* corda-node-driver-4.12.15-sources.jar (104 Kb / 106918 bytes)
+  * `c6ebd277af07cefc8f25bc2220671e182a5f6695` (sha1)
+  * `adfdb3254c84445ab3f7c304d8369f6ab3ab43bd8c5641aec53a75585fee29b9` (sha256)
+  * `f85b03f535f1eedb1d94d285913ae243` (md5)
+
+* corda-opentelemetry-4.12.15.jar (3 Kb / 3312 bytes)
+  * `3d89b1291d1f78e87e92f77737999a19b8e9b3f7` (sha1)
+  * `316dfe8283f1a9090489620e93e49df9ff97aa095a5c91e9305099cae7fef800` (sha256)
+  * `c0346b4536768b11dfabad339993da8a` (md5)
+
+* corda-opentelemetry-4.12.15-javadoc.jar (433 bytes / 433 bytes)
+  * `abcb39460364d5fc3471de7d58b23cae7bf631cd` (sha1)
+  * `ac1de281e047194fda9f1560ee07f5aadf0c9eebe47f873128954ecb07efffef` (sha256)
+  * `6bd7ad9d68e1c093cedcf3d11bfcf928` (md5)
+
+* corda-opentelemetry-4.12.15.pom (2 Kb / 2507 bytes)
+  * `44ec6bf71700eb15034c3c5768a60dfc8806d846` (sha1)
+  * `0fc5d11bb8467064a75b66166fb84243204488205dd1912d8005a7b8dd46896d` (sha256)
+  * `0fa1c9c8c5287feb87df6a594e8eb25c` (md5)
+
+* corda-opentelemetry-4.12.15-sources.jar (1 Kb / 1505 bytes)
+  * `db6a7f8d5057a4c54b756f613ad83e6b6fe8d59a` (sha1)
+  * `22f15a70eaa130d0897bb91450baf21a4db1d7e75690aa192bfe39808184d5e6` (sha256)
+  * `0d2b210147da4c18cbcb580df8f50c1c` (md5)
+
+* corda-opentelemetry-driver-4.12.15.jar (4 Mb / 4351135 bytes)
+  * `79b5421cf65483a399ebb5d8f0281c3ac4040224` (sha1)
+  * `c4a3fdca159e063a054d87639d485ba03e6017b0a641806910984e0b43776f0c` (sha256)
+  * `a7bad3976106995f3deb33a0977a2f4c` (md5)
+
+* corda-opentelemetry-driver-4.12.15-javadoc.jar (438 bytes / 438 bytes)
+  * `b1a1ac46ad5bcbdef026313862bc06316e28b3b8` (sha1)
+  * `08b6daa81d5e751d03dc257e96a4375bb6f43245ec1c3c7bf489b4c0e1325d5f` (sha256)
+  * `277e5d2d5be1e8651939bcbaf8d5a638` (md5)
+
+* corda-opentelemetry-driver-4.12.15.pom (926 bytes / 926 bytes)
+  * `edd24863611586b76ac81fb60ad849e4a014d32d` (sha1)
+  * `e84074cc5000552dd53fc368b3594c394fb20f3686d3bb65d41d627d2098b9af` (sha256)
+  * `4aeb157e9ba34e36610c0a273d326fc2` (md5)
+
+* corda-opentelemetry-driver-4.12.15-sources.jar (438 bytes / 438 bytes)
+  * `ff2dc16bc48c567e4745b8b4c93d1a5031edd8fe` (sha1)
+  * `deacc3842c372a5d3d806922ef6f58edbf1a51b2c473519c8b5fb5e5832503b2` (sha256)
+  * `2d07e2b93193ab16df08dfaed77fd967` (md5)
+
+* cordapp-5.0.18.jar (55 Kb / 56335 bytes)
+  * `ed102ca84c5da8b25b6fdeedf9c496fc8ee100bd` (sha1)
+  * `92163ec95e1f16f0e20b5b2dd38e24c042c701037ec4ae34089cad24f40044f4` (sha256)
+  * `4a59ef0c96feccefe737ceb51bc239d1` (md5)
+
+* cordapp-5.0.18-javadoc.jar (343 Kb / 351801 bytes)
+  * `7e404a47feb75a801b2f5f6aee7d683db8a89710` (sha1)
+  * `fc4faf615282f62e322c12938efb4b4541bbf2aa2006deb4a808a23292ad7391` (sha256)
+  * `79ede3b03d5d1e17fa0a14cfc9a9a536` (md5)
+
+* cordapp-5.0.18.pom (979 bytes / 979 bytes)
+  * `34e93fc9461c0d38133386c0049880e4d217b27c` (sha1)
+  * `7501c33621115c55777857c2c4225aef53d96f11cce212ec70a453f93628ca69` (sha256)
+  * `e7b4e140157f9110705f25c52c36d38a` (md5)
+
+* cordapp-5.0.20.jar (55 Kb / 56335 bytes)
+  * `c8803aced310281839f338a686a900c27c17de49` (sha1)
+  * `5297183c5caea50819443f0d14e87393d8cb8f2ad3ed60fc2f0ad764f1e22053` (sha256)
+  * `7e0cc74a72aa4cd9a66eb3e3012a855c` (md5)
+
+* cordapp-5.0.20-javadoc.jar (343 Kb / 351805 bytes)
+  * `6661df9bc2a24f9d6ef632a4a21a31cada25781a` (sha1)
+  * `e78c65b9e8fc2cf4c3fe59048cee0e3629fc2088ea5f5b51f545afbb20354f27` (sha256)
+  * `b17dddeb38330797e7d46ed6beb7797e` (md5)
+
+* cordapp-5.0.20.pom (979 bytes / 979 bytes)
+  * `2bac4f9428a4056e18c57166cf67516efe336144` (sha1)
+  * `7d545cc1ba066dadb34ab6b7ca60d00af6cbf73d1a25936b7965ef4e40b7aa43` (sha256)
+  * `00be820b6486c09aa7b6d4e9c338747f` (md5)
+
+* cordapp-5.0.21.jar (55 Kb / 56335 bytes)
+  * `cdbad7a3980f6e00f2778455b42dbb34c2351d4e` (sha1)
+  * `6b3fc4e290ad735e9b1ca2ce749a9bfa2ae9f47cc23f380be5d4a61a7a022053` (sha256)
+  * `3c50de59f7a7165a5edb8903bc861c94` (md5)
+
+* cordapp-5.0.21-javadoc.jar (343 Kb / 351805 bytes)
+  * `9d54661cf967c6b917fa4451963761784acb1a6b` (sha1)
+  * `37f10945aff49b01a72518ed0294ad1891c833803667177ac4b1d0282b546238` (sha256)
+  * `aa10c8df765014832672696c955b5f27` (md5)
+
+* cordapp-5.0.21.pom (979 bytes / 979 bytes)
+  * `e54afad0fd5e1bb01f230ce671b53d6c257430f2` (sha1)
+  * `478a5802b390a70a5d5797930e42e72d31e671cb8b3bda5985f2a0ff7b75841f` (sha256)
+  * `8ee2d68a5d14cab00213aa889401e5ea` (md5)
+
+* cordapp-5.1.1.jar (77 Kb / 78952 bytes)
+  * `326a74a94984404f26b5a5216a1c732c90db5fb4` (sha1)
+  * `b03220cb0cbad459f0b8d31c8091ba32a6c46cd3f0d1b3e07d44ccecd4aa3733` (sha256)
+  * `38b4cb4832fa704c1506949b928552ec` (md5)
+
+* cordapp-5.1.1-javadoc.jar (379 Kb / 388127 bytes)
+  * `1cf71155c59cbb214582721b379473c22469b985` (sha1)
+  * `dcf7f0f533dbe7bbceb99f100cd38652b2c24fc0b503e2520feb02813028121f` (sha256)
+  * `7e94950daf380db9d3928152e238d3a4` (md5)
+
+* cordapp-5.1.1.pom (979 bytes / 979 bytes)
+  * `7e4b55d725b219905d1b96530faabd96b1bee40d` (sha1)
+  * `ee87abe7fa0799ba791ff0a43df8238ef7d6b507370da97d03225c1ecf4debcb` (sha256)
+  * `ef9a4a746abb10905d470080aff2e990` (md5)
+
+* cordapp-5.1.3.jar (77 Kb / 78952 bytes)
+  * `4d28a52ca2e32f199f3c66c377366b2e074e92db` (sha1)
+  * `3ecb39827c2718dfabaad21b046bfb2ff8c0aa5558bcec1c5168b1acbb48dbdf` (sha256)
+  * `371b0918b94634fed83d6a58e92d7886` (md5)
+
+* cordapp-5.1.3-javadoc.jar (379 Kb / 388289 bytes)
+  * `1f1028a33909f8704e10fb2c2c112c0defe6f15b` (sha1)
+  * `e8b9ed82cac631f21aaaee52dc3d26b6dc7dabe7a5960fe2c07cfe4528439991` (sha256)
+  * `27dc5a029c45ef6bd6debcc5a9682cdd` (md5)
+
+* cordapp-5.1.3.pom (979 bytes / 979 bytes)
+  * `2ad2304f3a186595c3fe475a2cb0c357cfeb4c21` (sha1)
+  * `38862841792273778fc1644a1c05d066a1991fff0fc7729b6d2c006897817254` (sha256)
+  * `4d7ae59690bf4363d83719d1751dc45c` (md5)
+
+* corda-rpc-4.12.15.jar (149 Kb / 153080 bytes)
+  * `7b3c0f3f2f836dc61680a0576cfe96133840f4e2` (sha1)
+  * `d8eebaba000835ec2a8dec9ba37fa9a85b6df80c0bee3618e320ab641fc824cf` (sha256)
+  * `bbc21cc3346b1c193d2b077a10a6e7ed` (md5)
+
+* corda-rpc-4.12.15-javadoc.jar (428 bytes / 428 bytes)
+  * `9b4ed870d3ca006817e079703cabb94cef400428` (sha1)
+  * `84ad435079f2ed92289a1038f601591c8fb8495b7701d6ba35592b3dee142ef4` (sha256)
+  * `e2a5dcedc96fe74d8a93284962bcb9d7` (md5)
+
+* corda-rpc-4.12.15.pom (3 Kb / 3287 bytes)
+  * `cccc5572f7452799d320e764f83c8211c0f6c8bc` (sha1)
+  * `89e339e8d89aa56b731157b2459d4d69fae5c9d05fa41fcdf3377939a54c7331` (sha256)
+  * `48b6a6f11e5cd502017f7361c9e00f55` (md5)
+
+* corda-rpc-4.12.15-sources.jar (37 Kb / 38141 bytes)
+  * `005df9879c5834b53d5a1cb7c7f39abdfd9da258` (sha1)
+  * `87b0bc0d09de8e7c791e305ef6e0feaceb6749356f70975bc250b409b5c3bb0a` (sha256)
+  * `e52c02dd9b7c1d5349db8aef734a5496` (md5)
+
+* corda-serialization-4.12.15.jar (1 Mb / 1140464 bytes)
+  * `5e066666562c501be5316f1d7e641e43532a5880` (sha1)
+  * `f2f4d4eddd7056311a0581320d9c1dfeef5ac0af34460f465a2de19f11bcf5f8` (sha256)
+  * `6085458dd1c93b9bad671ec5db98de4a` (md5)
+
+* corda-serialization-4.12.15-javadoc.jar (433 bytes / 433 bytes)
+  * `a0354f9fa940f8f80d9b791253968986990a64cb` (sha1)
+  * `558d0e4bf95cc65cad09b8bcb4e42d631964d296a13cd8ade2ad09b967ac01d4` (sha256)
+  * `30c471915164e803a5dc096af3cca737` (md5)
+
+* corda-serialization-4.12.15.pom (3 Kb / 3464 bytes)
+  * `b511e87d27059b77463776722f69a6a52394f272` (sha1)
+  * `8091672339e1208130810c07b1c441a59fc3aaaecb1b92e7c76bc95ef025b2a9` (sha256)
+  * `6d55447c0d0855c6cbf450149e3637f4` (md5)
+
+* corda-serialization-4.12.15-sources.jar (156 Kb / 160220 bytes)
+  * `2fe18a5a355879c4ae6ca992c9c735364b39d9a1` (sha1)
+  * `b95e8ffe490769fe7aa88c003da72cbf70a95ddc41ce2d45668a34272d24259e` (sha256)
+  * `dcd9ebb1b21974b113e1d996cbf7f102` (md5)
+
+* corda-shell-4.12.15.jar (73 Mb / 77251930 bytes)
+  * `8dd163df8890bd4ec6d1c16f5df6377869ac34b2` (sha1)
+  * `57e8bf3bba6f79dc5c1c1da859e4c2a60a036e42a75fbf4786a2f95db3f91dcb` (sha256)
+  * `f10385f8e87307d76ff3ba237bd63e3d` (md5)
+
+* corda-shell-4.12.15-javadoc.jar (100 Kb / 102861 bytes)
+  * `ddf92374b7d0be2b18dad75eeeef8bc103c8f056` (sha1)
+  * `f52a07d2f4f9ef636b332c4c5ca8829d0711c798254686039240ee6c22ce576c` (sha256)
+  * `7d33dbeb627a695c67e08160d8e8e495` (md5)
+
+* corda-shell-4.12.15.pom (921 bytes / 921 bytes)
+  * `5e363c2e130e91f63e19225098855f6de689e34e` (sha1)
+  * `a7da39392383a4ea839ff868f8b984e49a5a119ef7da4bec1bde6d671287259f` (sha256)
+  * `d900180bf750a213b94ff104cd782086` (md5)
+
+* corda-shell-4.12.15-sources.jar (36 Kb / 37386 bytes)
+  * `0b47bb556f8ed17067792fd82fff9c14b796fce3` (sha1)
+  * `a786f3a0191b7158555da0f9e4b0835cd71d99f1cc08c4e70f6cd78203fc9b61` (sha256)
+  * `cb34cc8b07eeddc8fac7c2532381383c` (md5)
+
+* corda-standalone-shell-4.12.15.jar (73 Mb / 77273574 bytes)
+  * `9b9eae7984ae7632dbd6f38b0fb1c64803f7a22b` (sha1)
+  * `83750d6d78f71463cb03790ff6276def36593a6d4726c932333c85ed8fd45b37` (sha256)
+  * `057f52c5c98dc0ae4e40f38f587e28fd` (md5)
+
+* corda-standalone-shell-4.12.15-javadoc.jar (399 bytes / 399 bytes)
+  * `c8495bb2126210d55120e1cc7bfa943d7d13a7f0` (sha1)
+  * `ca14c654de366947e3af831455a98baad44684d5428af9b4dd81f341b288ebc7` (sha256)
+  * `e28fb6dfc737498ad869defb8da12fe0` (md5)
+
+* corda-standalone-shell-4.12.15.pom (954 bytes / 954 bytes)
+  * `180fcdf67efa8de48cacaf55cb895605a095d368` (sha1)
+  * `5d6865590aa1e0a14f7cd6cbe6fcdf590efa348c14981ab0cd61f22cd82ef61f` (sha256)
+  * `a30ce62d1311ea43fdf079fcd32e66ac` (md5)
+
+* corda-standalone-shell-4.12.15-sources.jar (399 bytes / 399 bytes)
+  * `e3f87cc29c07486b2849ecb12f35b2bed60ab45e` (sha1)
+  * `a14dbaa91b3cceaed776ee460eb4936980a5058e5c399131aaa9b9acc35951f4` (sha256)
+  * `c0ab667432436563f2fa4f48524ccdab` (md5)
+
+* corda-test-common-4.12.15.jar (11 Kb / 11647 bytes)
+  * `f0a455982dc89650d25f4bdd7aa2659407d4708c` (sha1)
+  * `ef96ad96f10fdb5827e50bbf489c40873d76c2f3d9f0861e60144323a89745f4` (sha256)
+  * `eea313ba7767351e52011db6827294f0` (md5)
+
+* corda-test-common-4.12.15-javadoc.jar (432 bytes / 432 bytes)
+  * `80b684e100135bab604488ee8d1fdab01f6af58d` (sha1)
+  * `1d166a925c7e76a94b6a715a842997b187a9363702af2e48c96e2fa70f31f110` (sha256)
+  * `e466fe7b635f4b2461facc0c79f3d921` (md5)
+
+* corda-test-common-4.12.15.pom (3 Kb / 3848 bytes)
+  * `05b59e431c0c1403ec32a61182077795234464b0` (sha1)
+  * `acaf24643c6907e6c8e610ebf0ae622071aa2bb23096af412f26b8803730e306` (sha256)
+  * `b8cb172befa7c06c8b51a43d22ef38c8` (md5)
+
+* corda-test-common-4.12.15-sources.jar (5 Kb / 5664 bytes)
+  * `f09daa52cfeb27a883ba44662e6f245e5afdb7f6` (sha1)
+  * `963564607a25048879cf192b9f4cbaf26ea62303c3f13022a04a45d474a8ae31` (sha256)
+  * `bd9c14f5f3c431b363c806ed9a556c56` (md5)
+
+* corda-test-db-4.12.15.jar (440 bytes / 440 bytes)
+  * `5dec61535aca30df8915c40447e241794f3d9b64` (sha1)
+  * `3ed4f0d3a97b5e9fcb39578c05a8ff7bc5438dd18034f6db507ecaa54b31e74a` (sha256)
+  * `d55c590c710d4e5ad50ff95c45e97b4f` (md5)
+
+* corda-test-db-4.12.15-javadoc.jar (430 bytes / 430 bytes)
+  * `be48d780c624223e19739b842746b08df3cbb79b` (sha1)
+  * `9616b8a65f098f1a00962117e62df6f2558f0658e0fb2d2821e36abc90c12182` (sha256)
+  * `18e1c9b27733bb09b2ee689453943330` (md5)
+
+* corda-test-db-4.12.15.pom (1 Kb / 1487 bytes)
+  * `0edf383fc173967021b9ec16659d16b2035dc3ce` (sha1)
+  * `f39d340c5052aebf00f2b654dcc205bdca48c608be6fcdf3b37615edacaab425` (sha256)
+  * `b204bea4a05e6c6991c4141451442654` (md5)
+
+* corda-test-db-4.12.15-sources.jar (430 bytes / 430 bytes)
+  * `be48d780c624223e19739b842746b08df3cbb79b` (sha1)
+  * `9616b8a65f098f1a00962117e62df6f2558f0658e0fb2d2821e36abc90c12182` (sha256)
+  * `18e1c9b27733bb09b2ee689453943330` (md5)
+
+* corda-testserver-4.12.15-ignore.jar (431 bytes / 431 bytes)
+  * `033fbdbd793c058cecaa9456e25ec5a8f611d4f4` (sha1)
+  * `898874b6f3554dc84b8469927fc23ca6d8c24509ee8fb24f4c105a34b20cff8b` (sha256)
+  * `da603862c4fb153219660914a3c0439e` (md5)
+
+* corda-testserver-4.12.15-javadoc.jar (431 bytes / 431 bytes)
+  * `634088f3c10167629adbc700b9c3d11652d64eaf` (sha1)
+  * `8edd681c29e28ca7231b2fdea7c2e5cf4dfc6fefcc6edfffd5497007312d21e8` (sha256)
+  * `3e8ae3451f8072f277fd07f3811cae4f` (md5)
+
+* corda-testserver-4.12.15.pom (1 Kb / 1277 bytes)
+  * `7630f826eeffe1a84b879e87547b605ee8f349ad` (sha1)
+  * `9941b1a02d9d6714e1872c38ee7f3e0844bd21b516c3d7d6337e5f2d980788a7` (sha256)
+  * `38dc39ca9ff5b85f0f6b4a475ee399d4` (md5)
+
+* corda-testserver-4.12.15-sources.jar (431 bytes / 431 bytes)
+  * `634088f3c10167629adbc700b9c3d11652d64eaf` (sha1)
+  * `8edd681c29e28ca7231b2fdea7c2e5cf4dfc6fefcc6edfffd5497007312d21e8` (sha256)
+  * `3e8ae3451f8072f277fd07f3811cae4f` (md5)
+
+* corda-testserver-impl-4.12.15.jar (91 Kb / 93200 bytes)
+  * `2c1f79342a51197e506446555b19843cb2be9b8c` (sha1)
+  * `335ee649d3c9716154c15e1e574f4c2e51a193dc8748c5723654de9e56457ebf` (sha256)
+  * `9011c5f476e95c504e2310c09a4e732a` (md5)
+
+* corda-testserver-impl-4.12.15-javadoc.jar (80 Kb / 82175 bytes)
+  * `de9c5b018dde1c5de09905595b85716028089369` (sha1)
+  * `01077b69def17470ee5f6a1111ef075411f46602809e2404e87ed394dc6944f4` (sha256)
+  * `5f1bc96aa0a2a0087fcaa43460de28ca` (md5)
+
+* corda-testserver-impl-4.12.15.pom (5 Kb / 5654 bytes)
+  * `24fee163d8ca2275e1bc47bfa1152c42eeece582` (sha1)
+  * `70359fb081e6c83f7632106cab73de442dd62c4c1abe28c8f471de3f27456b41` (sha256)
+  * `7f3064db8d2d58d15cf89ffa8f328137` (md5)
+
+* corda-testserver-impl-4.12.15-sources.jar (19 Kb / 19819 bytes)
+  * `f6e7099633ff41676efffd737a376186b3f711d4` (sha1)
+  * `0f85b60110337df668de1f1812001b58d4c70c7db4a844fe11148f56cac7885a` (sha256)
+  * `dc8d0a29ad96df9618bc67194ca85e77` (md5)
+
+* corda-test-utils-4.12.15.jar (196 Kb / 201310 bytes)
+  * `298b43578de1ca51999a9eba1bc2ddedc47a754b` (sha1)
+  * `262f7e3bb6aae854db92b95a47e27d92640f175636ebd82ad87ad6e3f2f12a16` (sha256)
+  * `e4600659f013a114860756e287e2ed29` (md5)
+
+* corda-test-utils-4.12.15-javadoc.jar (432 bytes / 432 bytes)
+  * `9e523dfcc2b0c14033d9e489fa0e6111d8431d94` (sha1)
+  * `941aa16e163f5e9fbc712e8e88aefc6e913736e8b47570365c221be3caaec641` (sha256)
+  * `952c807beddd1c36399f3b5db7de6d68` (md5)
+
+* corda-test-utils-4.12.15.pom (6 Kb / 6229 bytes)
+  * `9b9774de3ea149e7e0c23a746c612e9921d0746f` (sha1)
+  * `bb72d43f3da1d7f1a667eea30c9cec95a5e8dc56a16686845b38ffd558432487` (sha256)
+  * `2446ff3617e61642a06dabd69cb579fc` (md5)
+
+* corda-test-utils-4.12.15-sources.jar (36 Kb / 37459 bytes)
+  * `c948a9723ac298e25423fc9d39685ba6093e88c7` (sha1)
+  * `78feb08bd104f1e434cab6fc8a31bc92ed882599dc2041622458bc4ad78f01c1` (sha256)
+  * `cc9e4a91bdd1849293279af7a5c1a487` (md5)
+
+* corda-tools-blob-inspector-4.12.15.jar (47 Mb / 49430813 bytes)
+  * `19ab7ec9841f7592d40c22398bb491da5fef5032` (sha1)
+  * `0a9ee90783f0924ef60250d7f18a008f4c0291ebe94bc6ebef6a6d3d4ea7e536` (sha256)
+  * `731c8f365e92af3619172d2a2c5b92ff` (md5)
+
+* corda-tools-blob-inspector-4.12.15-javadoc.jar (434 bytes / 434 bytes)
+  * `96e5efaad194e9c99eac05baf847134dcd349b74` (sha1)
+  * `b03a361769ff67f1e1c069a8862dfc02a640417c7059ca37591002ca4dd66196` (sha256)
+  * `5a5da58edc668f6cb3bfe94dd2482238` (md5)
+
+* corda-tools-blob-inspector-4.12.15.pom (3 Kb / 3706 bytes)
+  * `ef7cbea68729c682d2cc79ad076c0bcaeaf13553` (sha1)
+  * `48ea7dcd07fe65f9ca7a60659a99baec4edb26952e5613cbbc488ce389c1f424` (sha256)
+  * `a5ae84b4a9c9d3f79b6cb56208ea1f84` (md5)
+
+* corda-tools-blob-inspector-4.12.15-sources.jar (3 Kb / 3428 bytes)
+  * `faa442afeaef7fd4b9252a5a67d42d2040b272cc` (sha1)
+  * `399c35f9dc5f6539be4b4cbc7a8f5dc60e269b4fc2a870259e5d0eaabf9894ea` (sha256)
+  * `021b00d6ef7755deacffd0ff332f4df1` (md5)
+
+* corda-tools-checkpoint-agent-4.12.15.jar (2 Mb / 2567366 bytes)
+  * `f0ab51fa2ee7c79a5f2e27341149863ac07f1513` (sha1)
+  * `828912bc30815ddb2996d72ad6549d6bb554bd64bd59da6e8bd814868c12a07e` (sha256)
+  * `dbb4c4a0eeee235d38d3b78c002f4a00` (md5)
+
+* corda-tools-checkpoint-agent-4.12.15-javadoc.jar (436 bytes / 436 bytes)
+  * `12424777fb5e8b1a7ce8a6e66234f05a4425148c` (sha1)
+  * `599ae2ee0c6cec579fab2954d9fd35c7e2a76798d5412e4b4cf9114e245a32ae` (sha256)
+  * `8d9b4ff786499f3249b8f99bef722b07` (md5)
+
+* corda-tools-checkpoint-agent-4.12.15.pom (1 Kb / 1712 bytes)
+  * `d45b1c7848e734086320a74623cfeda860a97f58` (sha1)
+  * `c84d504e8e84abdfbfc8c7087a0a0cd4e2173e092ace5292aa03a013afa71a1e` (sha256)
+  * `c6cbb6489578aad5be0b3d85526a21d1` (md5)
+
+* corda-tools-checkpoint-agent-4.12.15-sources.jar (5 Kb / 5830 bytes)
+  * `62f7077d230ee121fb0921793fc5e40a65257b33` (sha1)
+  * `091fbf84623f7291a5fd17ef3ce0217b8cc9657405bec4aa5fd39b327c729f43` (sha256)
+  * `e836ce9b8db1ca68a2c03de3e261c836` (md5)
+
+* corda-tools-cliutils-4.12.15.jar (45 Kb / 46353 bytes)
+  * `de298c158dbaa9a4a4108bba956d102ee280af27` (sha1)
+  * `81d083561ca4d6775965b7ac5a2a9de15222e1383fa198139aa26840be762b40` (sha256)
+  * `c01056a9e3d52c3286b1c023dd85e84e` (md5)
+
+* corda-tools-cliutils-4.12.15-javadoc.jar (431 bytes / 431 bytes)
+  * `b76efd1442e865d6647e4422f2cf74d6b80f33d7` (sha1)
+  * `bc3701feb9f936be22d576dbaf56da127806d032f99c2cf9545cd9907b04a773` (sha256)
+  * `087f37dab2954b8d1fcaeb2d33cdfd7a` (md5)
+
+* corda-tools-cliutils-4.12.15.pom (2 Kb / 2893 bytes)
+  * `0ed6ab677a114fef72c81836343783d5a0d242ee` (sha1)
+  * `4d05f5d6ce15d129749b7e9c8af382634190409b986a025b06cf1fc0934dcd99` (sha256)
+  * `c80ddc98043285bf10c1fca8778570a5` (md5)
+
+* corda-tools-cliutils-4.12.15-sources.jar (7 Kb / 7462 bytes)
+  * `82ac74a1255909ca6f1aaefaffaae7ffec8bc053` (sha1)
+  * `a3991e155c473edc96f6290611a255f15e384fca1e0f16cc054da01c90e964ef` (sha256)
+  * `dce1cfb403163145cab0955f9e84cac8` (md5)
+
+* corda-tools-explorer-4.12.15-ignore.jar (429 bytes / 429 bytes)
+  * `ba10da5956286c987361f23ecc30df81a95a59fe` (sha1)
+  * `abb9b6872fc7c4fb34c085e35a6b1efce362aa2e763353560f0c88c8c04dce7d` (sha256)
+  * `3bb44ac3fd98afdcff49a7d21530436d` (md5)
+
+* corda-tools-explorer-4.12.15-javadoc.jar (429 bytes / 429 bytes)
+  * `b4896bbdd1b0a775cb0c9a0fd7952d8f3c15da3f` (sha1)
+  * `e3063cfcfa76ec236953dd49b8d67cbfdaac548203160c8ea8d8759aebfffe9c` (sha256)
+  * `4159ee3149c8818cb0af2f2c4c588969` (md5)
+
+* corda-tools-explorer-4.12.15.pom (1 Kb / 1261 bytes)
+  * `09207f88089856b5096d3e132fca3b3b0cf0a912` (sha1)
+  * `7b70e55489f61eee7a6889266c6314e4dc9e5a8680abfccd3642a429434b5a44` (sha256)
+  * `fa649b2fc90c962850e3945890d761ab` (md5)
+
+* corda-tools-explorer-4.12.15-sources.jar (429 bytes / 429 bytes)
+  * `b4896bbdd1b0a775cb0c9a0fd7952d8f3c15da3f` (sha1)
+  * `e3063cfcfa76ec236953dd49b8d67cbfdaac548203160c8ea8d8759aebfffe9c` (sha256)
+  * `4159ee3149c8818cb0af2f2c4c588969` (md5)
+
+* corda-tools-network-bootstrapper-4.12.15.jar (170 Mb / 178982661 bytes)
+  * `e473e976b1ac75eac06eb5b7fff9cc90d217e642` (sha1)
+  * `1be9aa8c1c05ee261769dde6bd2e7937b04763495d9c90448105336a463b0c74` (sha256)
+  * `15e98e70aad4a71dc70780617e23981e` (md5)
+
+* corda-tools-network-bootstrapper-4.12.15-javadoc.jar (433 bytes / 433 bytes)
+  * `3bf1e6a430e954fa151e69063ef1befd0e123188` (sha1)
+  * `94b12a076eb68e157b913cfb2a9ac365daab063a881cfe56a591f8b70b46cd24` (sha256)
+  * `8da46b083ae9f775fcae765b2f2ba609` (md5)
+
+* corda-tools-network-bootstrapper-4.12.15.pom (3 Kb / 3146 bytes)
+  * `77a22daa044235d0c9dd3f36eb77ed4a3da0e3c2` (sha1)
+  * `cd317fd23451b6f67ff4ef12fcc8d8770d1845ab7f63d413715e3d5b47a476c1` (sha256)
+  * `0cfc0d84425c53c84be61713ec73b5eb` (md5)
+
+* corda-tools-network-bootstrapper-4.12.15-sources.jar (2 Kb / 2692 bytes)
+  * `c14a7bf63825d9b1c89c7a55c3089d23b20b6863` (sha1)
+  * `a2764c3ce6d135542e13f19d49428f18f67b9fd58489fca495db220d9e678dd8` (sha256)
+  * `e4fa4b41b20e72794e84061ee2c22867` (md5)
+
+* corda-tools-network-builder-4.12.15.pom (977 bytes / 977 bytes)
+  * `3d2c2e914e7f3d091f6aaa30159d7eded5d11bda` (sha1)
+  * `cde41aaa049d11ec3774b903812d5347dfaea79436391cb806c1ddd838ad5ebb` (sha256)
+  * `30e4733047beee09759a733bf8a881f6` (md5)
+
+* cordformation-5.0.18.jar (1 Mb / 1480582 bytes)
+  * `6a09420264e8c57908c830c5f94d44e24cc677f1` (sha1)
+  * `f7f46ddbeeb7227191c0b419e643d9ed6fe965132c41337860661b14a6abeca8` (sha256)
+  * `fa088af7c04990d7b08eb5c4fd88f853` (md5)
+
+* cordformation-5.0.18-javadoc.jar (507 Kb / 519723 bytes)
+  * `02a7e46c277ddc6cf285e99bf60c2e053b6c7ef2` (sha1)
+  * `84d18d196760c3f4115f695e1bf3e8730bbf3ae312e406a3eb693703d361fab6` (sha256)
+  * `ee10f8ef7b0699f1ac43366804c22157` (md5)
+
+* cordformation-5.0.18.pom (4 Kb / 4381 bytes)
+  * `e18ee1ca55a037eddc953bee2aa970e9e3a5442a` (sha1)
+  * `a823fec43065efdf53755b19120a6f65cd2de5959a35b507313ebdbb193ff058` (sha256)
+  * `600f42a49f2fdf9afd239c125462cb1f` (md5)
+
+* cordformation-5.0.20.jar (1 Mb / 1480582 bytes)
+  * `28a8a34a68657d4bbc4138c75c569f2ef2475867` (sha1)
+  * `2474050fce47aad075ee91dca78f948d55063cc964ce955dc467e9d805eb71fe` (sha256)
+  * `f5ff1d3789816d0ede99e588427fa1bd` (md5)
+
+* cordformation-5.0.20-javadoc.jar (507 Kb / 519660 bytes)
+  * `daca5e218b00508514bfe430faad7b38c96258fe` (sha1)
+  * `6de566900df16d194e329f632d728492b09499e81d412cf8e924e883c7de205d` (sha256)
+  * `e7d373b0ff9bf7540be34c825ae5fc0b` (md5)
+
+* cordformation-5.0.20.pom (4 Kb / 4381 bytes)
+  * `964ed6123c196c590bd1405a1f28126442eedd56` (sha1)
+  * `0cd175ba25a0fc5c657b821c62a2a7df67cd5f0f204869ecfb478bf5ef2c32d1` (sha256)
+  * `23ce4bec4430f026240db7c89bc9d8db` (md5)
+
+* cordformation-5.0.21.jar (1 Mb / 1480584 bytes)
+  * `3d31401fe2c5c5bd233a040619b058fa6209364b` (sha1)
+  * `a41d8f08f617bc7a3e24e8f92de65be25daafaef0372dcabd27023a8b753c03b` (sha256)
+  * `8b5739ea5ece63479392273d33511137` (md5)
+
+* cordformation-5.0.21-javadoc.jar (507 Kb / 519660 bytes)
+  * `524ea00ba5fd7201834b162d4d32710f9f4e9d93` (sha1)
+  * `e980d205862e62eeda0448d4aedc4c7fe3be008dd33cb487cb36ebc374f8ded5` (sha256)
+  * `2e18d6aaa5ea9393c99c5bccb6eb123e` (md5)
+
+* cordformation-5.0.21.pom (4 Kb / 4381 bytes)
+  * `b1f75b4cd295685bf9c37d79067869bdf6624dab` (sha1)
+  * `7a2477d3b8cbb71230d1a743de0d35553f760147560b3bca557a4764e9ea1f3f` (sha256)
+  * `4e1d8c16ef75e12be2249e3cd4158eb7` (md5)
+
+* cordformation-5.1.1.jar (1 Mb / 1790146 bytes)
+  * `309aa57aba297fd4a50e19e75d549ae065c5b1fe` (sha1)
+  * `cdfd032b48228bef4879c3947982c9754517e0be93bf317725587ffb85aef840` (sha256)
+  * `87003e02e4a808d0eca7a7ec368e9050` (md5)
+
+* cordformation-5.1.1-javadoc.jar (598 Kb / 612642 bytes)
+  * `951e449285740f72ac082e439f15313e1836468b` (sha1)
+  * `77d3f8baa300efe5e2f1a5001423cf5d07e3ad56ef84aad126529e60976f789a` (sha256)
+  * `06f55e75dcba55ac9a9acb415174c41d` (md5)
+
+* cordformation-5.1.1.pom (3 Kb / 4005 bytes)
+  * `3bee4211d9c12e71e4850c3c39c87bb5be0317ff` (sha1)
+  * `9ba4e6222c6de00739e7f9adec11f036aa572107f707901cde3aa864c2a1beaf` (sha256)
+  * `4931a396984ca2b53b7f0cecc1fa2f09` (md5)
+
+* cordformation-5.1.3.jar (1 Mb / 1790130 bytes)
+  * `bdd638245d2fb89e6d13193cc963135ed9be5891` (sha1)
+  * `458e49b8387cec10a2f651e986cae7cbbeaa2bce0e8b1350e2f93781cc595421` (sha256)
+  * `0871d38cd51fc71c7f7e78680096be96` (md5)
+
+* cordformation-5.1.3-javadoc.jar (598 Kb / 613078 bytes)
+  * `b6f8025ddcce4369376c7984290dd4f9d19395b7` (sha1)
+  * `c79ccbec859382fed05dd0183a5f2e07528fa2114fb44fb273150ec4f5f3bce3` (sha256)
+  * `e78d8fb87ce08543d05ff13addc89ec8` (md5)
+
+* cordformation-5.1.3.pom (3 Kb / 4005 bytes)
+  * `386fb55a3242b800b7e4a12fd8176d4467569b14` (sha1)
+  * `3bbee98376add18c8ff9d7216820f7b8c533b94f9111634445b7ee95fa87fd45` (sha256)
+  * `540be2b99fc238bfdfbb090671793948` (md5)
+
+* library-master-v1.1-beta-g6215ec8-87.jar (357 Kb / 365733 bytes)
+  * `f1b33486539b936c69cbb87f0452e416f4ae70e0` (sha1)
+  * `6ca9531c5f4cb5f0e2ee564dfbda8e25e4f36a19f1f07f9ff30148624a8383cb` (sha256)
+  * `bc9c9186c8aacdaca77fe6cbbd80dbeb` (md5)
+
+* library-master-v1.1-beta-g6215ec8-87.pom (423 bytes / 423 bytes)
+  * `c9787884f3b23556ca1e9bfda7c8dc5a9a47e048` (sha1)
+  * `297629e72496bd25e5fae6b60da88b869afe679075bd8623d39113c373d35d80` (sha256)
+  * `5f7a3fedb6073e32fca45a212aead7df` (md5)
+
+* quasar-core-0.9.0_r3.jar (1 Mb / 1381165 bytes)
+  * `2a7c1ced68f427a0409125d1062682da20053e95` (sha1)
+  * `aac0ebfd798aef970143111820677bdeae257e1fa85daf44fd9cc440da873bce` (sha256)
+  * `2f8c468e64a870d8d65ae2ce0f6c8f10` (md5)
+
+* quasar-core-0.9.0_r3-javadoc.jar (1 Mb / 1420438 bytes)
+  * `d99a18259773bddc252bbd97b327522ecdf4167d` (sha1)
+  * `056b3e669da5672a1d2980b437284acf6a0fdf182737d013a3e61039a0dd8533` (sha256)
+  * `eee0469857d6f65a6b2a9606c439d861` (md5)
+
+* quasar-core-0.9.0_r3.pom (2 Kb / 2673 bytes)
+  * `6210cc875426dabae1f33f52ffd1a291f363d929` (sha1)
+  * `8e5ce52785b7f024afbe7175296e5b1d2e58b9891918f50e2ef6d40db210fa94` (sha256)
+  * `2cd95cc888a5a7332d9f02aa6a8c0695` (md5)
+
+* quasar-core-0.9.1_r3.jar (1 Mb / 1384877 bytes)
+  * `2301ccdd8de04d04a3218419e87c4c7c9fab69b3` (sha1)
+  * `34a7557775a9e74baf89ad64c9c9ea6dc0e9ce6fbe1992e8e6ae8592c04e8051` (sha256)
+  * `feb043ddbf69407df8aa9c387a5c0462` (md5)
+
+* quasar-core-0.9.1_r3-javadoc.jar (1 Mb / 1423511 bytes)
+  * `7cb67be6f982bd653cb2a291ea5e4aabdddfb41d` (sha1)
+  * `7008a5a7de47bc53fec7bb6485f35724216ed3c26cdaabf70bbaf1de6d548196` (sha256)
+  * `9a2eefec0f3f20805ed71f100caa42ac` (md5)
+
+* quasar-core-0.9.1_r3.pom (2 Kb / 2673 bytes)
+  * `0292927d6793ddce72cb55f019dbee1d1933f9e8` (sha1)
+  * `a48635e2eed30296ee00802409e002a496fa15c5f55e8a22ae59359e1f89c884` (sha256)
+  * `759857098359d95e2f08ead62c479d31` (md5)
+
+* quasar-core-0.9.2_r3.jar (1 Mb / 1381166 bytes)
+  * `447df2768540e2ec688e854e14cce3158de398d3` (sha1)
+  * `5f13f5180f2aa8590861dd9a4ac3dced10c1acb380c1d96c8b35bc1615fa8ec0` (sha256)
+  * `3d6b15c0dd842c085553e691be4046bc` (md5)
+
+* quasar-core-0.9.2_r3-javadoc.jar (1 Mb / 1420384 bytes)
+  * `413660d84be64fc869f571f107d361c9950d3d00` (sha1)
+  * `c9f1e31ad990428758ba647fbd6844c80ab258d275925e08ecffc9b7efc649e2` (sha256)
+  * `95df5c510c13e707aea846bfa74bd4ff` (md5)
+
+* quasar-core-0.9.2_r3.pom (2 Kb / 2673 bytes)
+  * `c2bd5c238cc39f72adfa0b92ff1db32f2ac56946` (sha1)
+  * `7063a5850cf0e19e9ee64b7b3cff833353cad4dd5ffd844a6cb5f8e007dd3f5c` (sha256)
+  * `908ebaa028e7199ca8af812ce3b4af12` (md5)
+
+* quasar-core-0.9.3_r3.jar (1 Mb / 1381211 bytes)
+  * `91a95758ba212a3339b38bdccf6184d80bc0832d` (sha1)
+  * `5d7350f6d9e1fa766c0f7e7a6bda09889eab24f7b4c0e4086adda02c0ff27588` (sha256)
+  * `b03e361e6a9769ac4f72840088644875` (md5)
+
+* quasar-core-0.9.3_r3-javadoc.jar (1 Mb / 1420413 bytes)
+  * `47af7a34f8b792b0c303d1d6903afb3fb3bc977f` (sha1)
+  * `2721aac937f7375468ca4c3b2ffb5c674ad1aa632c09aec9352bc1bc35304ffe` (sha256)
+  * `a1d9204b4c8f58b445d47c14f326db3d` (md5)
+
+* quasar-core-0.9.3_r3.pom (2 Kb / 2673 bytes)
+  * `cf8fc5e279a5ac33baee329908e13d36c566e01e` (sha1)
+  * `9a035754a2f690938e81d61507fab6d08b2d60bc99105d762349510755d71960` (sha256)
+  * `0dc28f70fcef28871f18b9e202a94926` (md5)
+
+* quasar-osgi-annotations-0.9.0_r3.jar (4 Kb / 4105 bytes)
+  * `3f965289a2535e764f0f3af3793b2761b8439bf3` (sha1)
+  * `e68f29bd08592dddb35e44e8040019c15a8b6c0af3823cf015d990323519d467` (sha256)
+  * `8307f6db48bbce528cfc4912c8ca9361` (md5)
+
+* quasar-osgi-annotations-0.9.0_r3-javadoc.jar (123 Kb / 126279 bytes)
+  * `5238455900f8657829385411121bcd018ea2b170` (sha1)
+  * `29d4a973aea3f537b24374788445d4c2e07289ae688b54ef3c8b9c43a039a3d4` (sha256)
+  * `c37a5d585cec4c77c9ef657941b50024` (md5)
+
+* quasar-osgi-annotations-0.9.0_r3.pom (1 Kb / 1407 bytes)
+  * `7f49bf04b790bd71e9b572cf83b7647d72819efa` (sha1)
+  * `e01870e058e12c0edb8acc0d83d88a560cd93e63d85523c73a89a0079608ed66` (sha256)
+  * `1b61c811d9646475b23cd23dbe78dcc5` (md5)
+
+* quasar-osgi-annotations-0.9.1_r3.jar (4 Kb / 4105 bytes)
+  * `014f5821515e26a4b6111573606d90c445ec68cf` (sha1)
+  * `bb4ce0318219131d4312a5f1b2c0818f226078401e38eef5db1f815f07e8b47e` (sha256)
+  * `542fafe81a68eb8424a887d345de109a` (md5)
+
+* quasar-osgi-annotations-0.9.1_r3-javadoc.jar (123 Kb / 126279 bytes)
+  * `b2172f86d963e281d9f8d53212657575834d6e69` (sha1)
+  * `2fdbdd97a329f3b1a6379b1e12c6886bd51674d18e69cba0798bb74e073c3035` (sha256)
+  * `8abc22c418ba29c05957f158df3c787b` (md5)
+
+* quasar-osgi-annotations-0.9.1_r3.pom (1 Kb / 1407 bytes)
+  * `3a7701bd9ca4c0b70a513cd483c1bdf171491c2b` (sha1)
+  * `359aa95f16640194c1eeda86299c6acfc145556e657a8902f2cd7c30c49b1ee8` (sha256)
+  * `3e439888b9ae83e5f3148695c4b6f0fe` (md5)
+
+* quasar-osgi-annotations-0.9.2_r3.jar (4 Kb / 4104 bytes)
+  * `f51025ff7b893c18bbadc9ac9fa3879fd660f93a` (sha1)
+  * `a4d98405c87c05d22a427e400157b64823fb876a9cbc6c180565c92c092dba0d` (sha256)
+  * `0f745ecc9ce4455e093d098b7ee91d5b` (md5)
+
+* quasar-osgi-annotations-0.9.2_r3-javadoc.jar (123 Kb / 126282 bytes)
+  * `d109118a253b95aac05dbea172c6ebdf94fd4c8c` (sha1)
+  * `240388f7ec349e80cfc9ea1ee1b19458409dadb7f935ce7ea7d9aaeee1edbd52` (sha256)
+  * `0463812d211d7fc54e1b117e9e147485` (md5)
+
+* quasar-osgi-annotations-0.9.2_r3.pom (1 Kb / 1407 bytes)
+  * `27112da226317e50cb03f934038b3ce7a2e93de1` (sha1)
+  * `f5d1bfd5a5d90b6676e2f41a51a04cf8926552765119e8a5acb0336457bc1123` (sha256)
+  * `0fe2b03ee812824eca678bc5dc27feab` (md5)
+
+* quasar-osgi-annotations-0.9.3_r3.jar (4 Kb / 4104 bytes)
+  * `59ebbd06574514ddf05460e412d9b80fa8f619e5` (sha1)
+  * `b87e7c38aa8354066d729be0038f02738e3f4342bd5484da9a2133b161e3953f` (sha256)
+  * `b127ef2870c09900ae76731a722be5bc` (md5)
+
+* quasar-osgi-annotations-0.9.3_r3-javadoc.jar (123 Kb / 126281 bytes)
+  * `36292d702b010e1377c1acac73522da800538544` (sha1)
+  * `a3bad5b985478e702416d7759e2674a5b0c13900c538f04f2213b72a7513c921` (sha256)
+  * `a20d37216f8ca94fb72f1abb27f32f03` (md5)
+
+* quasar-osgi-annotations-0.9.3_r3.pom (1 Kb / 1407 bytes)
+  * `6c3cd906c3233b54ab750da98a488162ec2994db` (sha1)
+  * `393092f7d228000c3400e038dee3da23f2d18d4d4ccafbfe100f45ea3fdf81be` (sha256)
+  * `7f710ea1137906b729ff7d413c025648` (md5)
+
+* quasar-utils-5.0.18.jar (31 Kb / 32472 bytes)
+  * `65befb54d2f36516c6b2cba8199ec5f12aee2d83` (sha1)
+  * `3b66accb7284fdb13799135a2662db84108c0f224260c21e7db032f027c4c854` (sha256)
+  * `b696b7e80807cfe5864ca668e2aa53da` (md5)
+
+* quasar-utils-5.0.18-javadoc.jar (261 bytes / 261 bytes)
+  * `c6ac53184dcc374cf3db55a5ecbfbeb7edd837be` (sha1)
+  * `df150fddccbe8db2a246e1f7fa4d462a0be089e23bbea3ea11fb9044538a194e` (sha256)
+  * `184a6f43ea6f681ee65a92d18054f8a3` (md5)
+
+* quasar-utils-5.0.18.pom (1 Kb / 1029 bytes)
+  * `ba18efe50abee9e58fbb073ab7c1d7822d8a60e3` (sha1)
+  * `c9e1ca43bbf5e9b9de8621c54fa06219430c8920377e4b0246c612099fac76b1` (sha256)
+  * `706fa8277fead171ae90eca1418c3b71` (md5)
+
+* quasar-utils-5.0.20.jar (31 Kb / 32472 bytes)
+  * `38e6c9ec70ef6d53ebf90bc576eb466b4e38ee56` (sha1)
+  * `1f38241fa723895a8295b950c553827b9aff976b2bc270a5908c243d4b7c5249` (sha256)
+  * `50f67af899257a8ba0d9459f7aa2f41d` (md5)
+
+* quasar-utils-5.0.20-javadoc.jar (261 bytes / 261 bytes)
+  * `3e63298541a1e0d6a4634daf78fc8c7565ce4958` (sha1)
+  * `74310bf18c96d53ba466762b56bf5d83e3e90a829543221d72b39fa3d98ec32b` (sha256)
+  * `738ffd05f2dea4bd8fb47ec128c13714` (md5)
+
+* quasar-utils-5.0.20.pom (1 Kb / 1029 bytes)
+  * `f85792c2e9499eb57712defe59dcaf601a671631` (sha1)
+  * `9efbd81cd2169b8455e5665a3598520682a81dc1d7037b69a84b2d4158148c62` (sha256)
+  * `05d677092f7eb2169d64ebba92d25304` (md5)
+
+* quasar-utils-5.0.21.jar (31 Kb / 32472 bytes)
+  * `9e802fc897dbd647d651bf2ae9d2404ef45ac6bc` (sha1)
+  * `11a929f4344cd3fc648753cf89fe21c5095e5cad5d31cf33df7f01e8845e79a0` (sha256)
+  * `ba955641329f21a950c7335d752bd24a` (md5)
+
+* quasar-utils-5.0.21-javadoc.jar (261 bytes / 261 bytes)
+  * `f40aed6303b73285e85be690ee71eda9f74c75b4` (sha1)
+  * `a5be3a155685ab77ccd6b8a5d81a0df7e3986899748da5f1580b8f75cc49dd82` (sha256)
+  * `9520146882cb084038b6dc711b7318b5` (md5)
+
+* quasar-utils-5.0.21.pom (1 Kb / 1029 bytes)
+  * `ef14ae299da43a930bf72f6f915b12c4236d6818` (sha1)
+  * `7e0a5dde3bbbc8681ef4eae3928124956966c7bc885f64694b02d7c77267fb5d` (sha256)
+  * `0071868115b1103a5b0db78bfbeb811e` (md5)
+
+* quasar-utils-5.1.1.jar (31 Kb / 32307 bytes)
+  * `8bd2fda425ed0f49f13bc66f3bdd971c29127fc4` (sha1)
+  * `b28b5dc748b1add662cea0ee1e953837967003af6173107ec473308eb77893ef` (sha256)
+  * `8ad624cbfd6b9cbae90cf9e88ed2e6d9` (md5)
+
+* quasar-utils-5.1.1-javadoc.jar (261 bytes / 261 bytes)
+  * `714ee1621d42b843c5de8f83ab82ef6821b0fe7d` (sha1)
+  * `c6511c409ab40bb17194bee8adc4e365fefea56765f025b61684be8a44ac392f` (sha256)
+  * `218f273c441340779650bc7918e501c5` (md5)
+
+* quasar-utils-5.1.1.pom (1 Kb / 1029 bytes)
+  * `c24b2d08defcd9f263df6967ec8f45e655c811fa` (sha1)
+  * `881061e09c44fd0df936f5ec0cd4d1b73fb2e642b469dc9656787324699ff7a9` (sha256)
+  * `24924975cfc3a34310c850f249f5d1ba` (md5)
+
+* quasar-utils-5.1.3.jar (31 Kb / 32307 bytes)
+  * `93248fa0c96914a2c2ca54a6de3e130e024e834f` (sha1)
+  * `7f08b8d8065818d0675a3b758b0cce93445ad774ecc3d959b0df586ea993bbc4` (sha256)
+  * `a1cf750748a36f3bdac65bedb5cac22d` (md5)
+
+* quasar-utils-5.1.3-javadoc.jar (261 bytes / 261 bytes)
+  * `4c3d9ae11fa1e891d476a7d16b6d54cb5d98725a` (sha1)
+  * `ead433b3c47f448967ab54cc2961b0c76617d503bedb8f9e40c0fef9e01b1639` (sha256)
+  * `3fc9e5bae50f0546f4899332c3ee01eb` (md5)
+
+* quasar-utils-5.1.3.pom (1 Kb / 1029 bytes)
+  * `92c48cacf679c99f07d4cc922bb0c57b3dbdfdfc` (sha1)
+  * `6976fb0fc7bb143d029a625e4a6c476cde39ea7f55e0bbe6956121492aff255d` (sha256)
+  * `1a470c745bac6c1becc6a36386474339` (md5)
 
 ## Release packs and checksums for Corda Open Source Edition 4.12.14
 
