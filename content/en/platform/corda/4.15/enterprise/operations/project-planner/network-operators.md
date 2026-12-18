@@ -58,7 +58,7 @@ All Corda nodes have a database. A range of third-party databases are supported 
 |Vendor|CPU Architecture|Versions|JDBC Driver|
 |-------------------------------|------------------|------------------|------------------------|
 |Microsoft|x86-64|Azure SQL, SQL Server 2022|Microsoft JDBC Driver 13.6.2|
-|Oracle|x86-64|19c, 23ai (23.4), 26ai|Oracle JDBC 8 or 11 (23.26.4)|
+|Oracle|x86-64|19c, 23ai (23.4), 26ai|Oracle JDBC 8, 11 or 17 (23.26.4)|
 |PostgreSQL|x86-64|15.x, 16.x, 17.x, 18.x, 19.x|PostgreSQL JDBC Driver 42.7.14|
 
 {{< /table >}}

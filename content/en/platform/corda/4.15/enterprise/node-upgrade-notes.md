@@ -176,7 +176,7 @@ myLegalName = <node_legal_name>
 1. Complete the template by replacing the placeholders `<host>`, `<port>`, `<sid>`, `<user>`, `<password>`, `<schema>`, and `<node_legal_name>`' with appropriate values:
    - `<schema>` is the database schema namespace. For a basic setup, the schema name equals `<user>`.
    - `myLegalName` is mandatory. However, it is only used in Step 3.4. For this step you can replace `<node_legal_name>` with any valid dummy name, for example, `O=Dummy,L=London,C=GB`.
-2. Copy the Oracle JDBC driver `ojdbc8.jar` or `ojdbc11.jar` from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
+2. Copy the Oracle JDBC driver `ojdbc8.jar`, `ojdbc11.jar` or `ojdbc17.jar` from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
 
 
 #### PostgreSQL: template file and JDBC driver

@@ -157,7 +157,7 @@ Replace the placeholder values *<host>*, *<port>* and *<sid>* with appropriate v
 For a basic Oracle installation, the default *<sid>* value is *xe*.
 If the user was created with *administrative* permissions the schema name `database.schema` equal to the user name (*my_user*).
 
-Copy the Oracle JDBC driver *ojdbc8.jar* or *ojdbc11.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
+Copy the Oracle JDBC driver *ojdbc8.jar*, *ojdbc11.jar* or *ojdbc17.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
 
 
 

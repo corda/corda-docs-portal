@@ -454,7 +454,7 @@ database = {
 Replace the placeholders *<host>*, *<port>* and *<sid>* with appropriate values.
 For a basic Oracle installation, the default *<sid>* value is *xe*.
 
-Copy the Oracle JDBC driver *ojdbc8.jar* or *ojdbc11.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
+Copy the Oracle JDBC driver *ojdbc8.jar*, *ojdbc11.jar* or *ojdbc17.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
 
 
 
@@ -788,7 +788,7 @@ Set the `database.schema` value to *my_admin_user*.
 The Corda node doesn’t guarantee to prefix all SQL queries with the schema namespace.
 The additional configuration entry `connectionInitSql` sets the current schema to the admin user (*my_user*) on connection to the database.
 
-Place the Oracle JDBC driver *ojdbc8.jar* or *ojdbc11.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai in the node directory `drivers`.
+Place the Oracle JDBC driver *ojdbc8.jar*, *ojdbc11.jar* or *ojdbc17.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai in the node directory `drivers`.
 
 Database schema name can be set in JDBC URL string; for example, currentSchema=my_schema.
 

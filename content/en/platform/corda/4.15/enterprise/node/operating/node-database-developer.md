@@ -335,7 +335,7 @@ If the user was created with *administrative* permissions the schema name `datab
 
 When the database user has *administrative* permissions they can run the `run-migration-scripts` sub-command to initialise or migrate the database schema - this is not possible when using *restricted* permissions.
 
-Copy the Oracle JDBC driver *ojdbc8.jar* or *ojdbc11.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai to the node directory `drivers`.
+Copy the Oracle JDBC driver *ojdbc8.jar*, *ojdbc11.jar* or *ojdbc17.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai to the node directory `drivers`.
 
 
 
