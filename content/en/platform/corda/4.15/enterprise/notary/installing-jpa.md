@@ -279,7 +279,8 @@ Additionally, the same user has to have access to the key in PKCS8 format used t
 ### Configuring the JDBC driver
 
 The PostgresSQL driver should be used when attempting to connect the JPA notary to CockroachDB. The JPA notary
-service has been tested with driver version 42.7.14. This JAR file should be placed in the `drivers` folder.
+service has been tested with driver version 42.7.15. This driver version requires CockroachDB 24.3.38, 25.4.22, 26.2.13, or
+later: earlier patch releases reject its catalog queries and the notary does not start. This JAR file should be placed in the `drivers` folder.
 
 
 ### Example Connection string

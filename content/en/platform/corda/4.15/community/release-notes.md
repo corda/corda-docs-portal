@@ -89,7 +89,7 @@ For more information, see [Image security]({{< relref "docker-image.md#image-sec
 * **HikariCP 7.1.0** replaces HikariCP 5.1.0 for the node's database connection pool.
 * **Liquibase 4.33.0** replaces Liquibase 4.20.0. On a database that is already at 4.14, the database migration runs no changesets, but Liquibase stores changeset checksums in a new format, so it logs `Upgrading checksum for Changeset ...` once per existing changeset. Liquibase's analytics are disabled.
 * **H2 2.4.240** replaces H2 2.2.224 for development nodes. Existing H2 database files open without conversion. H2 2.5.x is deliberately not used, because it can lose committed data when the JVM exits without closing the database.
-* **Databases and JDBC drivers.** PostgreSQL 14 is no longer in the platform support matrix, which lists PostgreSQL JDBC Driver 42.7.14. See the [platform support matrix]({{< relref "release-platform-support-matrix.md" >}}).
+* **Databases and JDBC drivers.** PostgreSQL 14 is no longer in the platform support matrix, which lists PostgreSQL JDBC Driver 42.7.15. See the [platform support matrix]({{< relref "release-platform-support-matrix.md" >}}).
 * **Jetty 12.1.14** replaces Jetty 12.0.38, and **Jackson 2.22.4** replaces Jackson 2.21.7.
 * **Artemis 2.57.0, Netty 4.1.139.Final and Quasar 0.9.3_r3** are used, as in Corda 4.14.4 apart from a Netty patch release.
 
