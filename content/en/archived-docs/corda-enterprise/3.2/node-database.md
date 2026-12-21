@@ -115,7 +115,7 @@ Note that:
 * The `database.schema` property is optional
 * The minimum transaction isolation level `database.transactionIsolationLevel` is *READ_COMMITTED*
 * Ensure that the Microsoft JDBC driver JAR is copied to the `./drivers` subdirectory or if applicable specify a path in the `jarDirs` property,
-the driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+the driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file `mssql-jdbc-6.2.2.jre8.jar` as the archive comes with two JAR versions
 
 To delete existing data from the database, run the following SQL:

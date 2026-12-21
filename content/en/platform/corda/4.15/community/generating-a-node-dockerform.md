@@ -76,7 +76,7 @@ You can configure `Dockerform` to use a standalone database to test with non-H2 
 
    ```groovy
    ext {
-       postgresql_version     = '42.7.14'
+       postgresql_version     = '42.7.15'
        postgres_image_version = '16'
        dbUser                 = 'myuser'
        dbPassword             = 'mypassword'

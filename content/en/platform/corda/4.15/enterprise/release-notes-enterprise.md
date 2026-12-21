@@ -91,7 +91,7 @@ For more information, see [Image security]({{< relref "docker-image.md#image-sec
 * **HikariCP 7.1.0** replaces HikariCP 5.1.0 for the node's database connection pool.
 * **Liquibase 4.33.0** replaces Liquibase 4.20.0. It records the checksums of the changesets it applies in a new format and leaves the checksums of the changesets the database already has as they are, so the changelog table holds both formats after the upgrade. Liquibase's analytics are disabled.
 * **H2 2.4.240** replaces H2 2.2.224 for development nodes. Existing H2 database files open without conversion. H2 2.5.x is deliberately not used, because it can lose committed data when the JVM exits without closing the database.
-* **Databases and JDBC drivers.** PostgreSQL 14, and CockroachDB 23.2 for the standalone JPA notary, are no longer in the platform support matrix. The matrix lists newer JDBC drivers: Microsoft JDBC Driver 13.6.2, Oracle JDBC 23.26.4 and PostgreSQL JDBC Driver 42.7.14. See the [platform support matrix]({{< relref "platform-support-matrix.md" >}}).
+* **Databases and JDBC drivers.** PostgreSQL 14, and CockroachDB 23.2 for the standalone JPA notary, are no longer in the platform support matrix. The matrix lists newer JDBC drivers: Microsoft JDBC Driver 13.6.3, Oracle JDBC 23.26.4 and PostgreSQL JDBC Driver 42.7.15. See the [platform support matrix]({{< relref "platform-support-matrix.md" >}}).
 * **Jetty 12.1.14** replaces Jetty 12.0.38, and **Jackson 2.22.4** replaces Jackson 2.21.7.
 * **Artemis 2.57.0, Netty 4.1.139.Final and Quasar 0.9.3_r3** are used, as in Corda 4.14.4 apart from a Netty patch release.
 * **Metrics collector and log tracer.** The metrics collector moves to Drools 7.74.1, and the log tracer moves to Jaeger 1.8.1.

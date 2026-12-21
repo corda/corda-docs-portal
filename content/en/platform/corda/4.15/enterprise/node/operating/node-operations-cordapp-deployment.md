@@ -104,8 +104,8 @@ database = {
 Replace placeholders *<database_server>* and *<my_database>* with appropriate values (*<my_database>* is a user database).
 The `database.schema` is the database schema name assigned to both administrative and restrictive users.
 
-The Microsoft JDBC Driver for SQL Server (version 13.6.2 or later) can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server).
-Extract the archive, and copy the single file *mssql-jdbc-13.6.2.jre11.jar* into the `drivers` directory.
+The Microsoft JDBC Driver for SQL Server (version 13.6.3 or later) can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server).
+Extract the archive, and copy the single file *mssql-jdbc-13.6.3.jre11.jar* into the `drivers` directory.
 
 
 
@@ -130,8 +130,8 @@ database = {
 
 Replace placeholders *<host>* and *<port>* with appropriate values. The default SQL Server port is 1433.
 
-Download the Microsoft JDBC Driver for SQL Server, version 13.6.2 or later, from the [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server) or Maven Central.
-Extract the archive, and copy the single file *mssql-jdbc-13.6.2.jre11.jar* into the `drivers` directory.
+Download the Microsoft JDBC Driver for SQL Server, version 13.6.3 or later, from the [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server) or Maven Central.
+Extract the archive, and copy the single file *mssql-jdbc-13.6.3.jre11.jar* into the `drivers` directory.
 
 
 
@@ -157,7 +157,7 @@ Replace the placeholder values *<host>*, *<port>* and *<sid>* with appropriate v
 For a basic Oracle installation, the default *<sid>* value is *xe*.
 If the user was created with *administrative* permissions the schema name `database.schema` equal to the user name (*my_user*).
 
-Copy the Oracle JDBC driver *ojdbc8.jar* or *ojdbc11.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
+Copy the Oracle JDBC driver *ojdbc8.jar*, *ojdbc11.jar* or *ojdbc17.jar* from the Oracle JDBC 23.26.4 release (or later) for Oracle 19c, 23ai or 26ai into the `drivers` directory.
 
 
 
@@ -183,7 +183,7 @@ Replace placeholders *<host>*, *<port>* and *<database>* with appropriate values
 The `database.schema` is the database schema name assigned to the user.
 The value of `database.schema` is automatically wrapped in double quotes to preserve case-sensitivity.
 
-Copy the PostgreSQL JDBC Driver *42.7.14* (or later, *JDBC 4.2*) into the `drivers` directory.
+Copy the PostgreSQL JDBC Driver *42.7.15* (or later, *JDBC 4.2*) into the `drivers` directory.
 
 
 ### Step 3: Extract DDL script using database management tool

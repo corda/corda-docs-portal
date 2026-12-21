@@ -281,7 +281,7 @@ Do not change the default isolation for this database (*READ_COMMITTED*) as the 
 The `database.schema` is the database schema name assigned to the user.
 `runMigration` value should be set to *true* when using *administrative* permissions only, otherwise set the value to *false*.
 
-Microsoft SQL JDBC driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+Microsoft SQL JDBC driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file *mssql-jdbc-6.2.2.jre8.jar* as the archive comes with two JARs.
 [Common Configuration Steps paragraph](#db-setup-step-3-ref) explains the correct location for the driver JAR in the node installation structure.
 
@@ -456,7 +456,7 @@ Do not change the default isolation for this database (*READ_COMMITTED*) as the 
 `runMigration` value should be set to *true* when using *administrative* permissions only, otherwise set the value to *false*.
 The `database.schema` is the database schema name assigned to the user.
 
-Microsoft JDBC 6.2 driver can be downloaded from [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=55539),
+Microsoft JDBC 6.2 driver can be downloaded from [Microsoft JDBC Driver for SQL Server download page](https://learn.microsoft.com/en-us/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server),
 extract the archive and copy the single file `mssql-jdbc-6.2.2.jre8.jar` as the archive comes with two JARs.
 [Common Configuration Steps paragraph](#db-setup-step-3-ref) explains the correct location for the driver JAR in the node installation structure.
 

@@ -80,13 +80,16 @@ The following database types are supported both in production and for developmen
 
 | Vendor     | CPU architecture | Versions                     | JDBC driver                   |
 |------------|------------------|------------------------------|-------------------------------|
-| Microsoft  | x86-64           | Azure SQL, SQL Server 2022   | Microsoft JDBC Driver 13.6.2  |
+| Microsoft  | x86-64           | Azure SQL, SQL Server 2022   | Microsoft JDBC Driver 13.6.3  |
 | Oracle     | x86-64           | 19c                          | Oracle JDBC 8 (23.26.4)       |
+| Oracle     | x86-64           | 19c                          | Oracle JDBC 17 (23.26.4)      |
 | Oracle     | x86-64           | 23ai (23.4)                  | Oracle JDBC 8 (23.26.4)       |
 | Oracle     | x86-64           | 23ai (23.4)                  | Oracle JDBC 11 (23.26.4)      |
+| Oracle     | x86-64           | 23ai (23.4)                  | Oracle JDBC 17 (23.26.4)      |
 | Oracle     | x86-64           | 26ai                         | Oracle JDBC 8 (23.26.4)       |
 | Oracle     | x86-64           | 26ai                         | Oracle JDBC 11 (23.26.4)      |
-| PostgreSQL | x86-64           | 15.x, 16.x, 17.x, 18.x       | PostgreSQL JDBC Driver 42.7.14 |
+| Oracle     | x86-64           | 26ai                         | Oracle JDBC 17 (23.26.4)      |
+| PostgreSQL | x86-64           | 15.x, 16.x, 17.x, 18.x, 19.x | PostgreSQL JDBC Driver 42.7.15 |
 
 {{< /table >}}
 
@@ -106,7 +109,7 @@ The following database types are supported both in production and for developmen
 
 |Vendor|CPU architecture|Versions|JDBC driver|
 |-------------------------------|------------------|------------------|--------------------|
-|CockroachDB|x86-64|24.3.x, 25.4.x, 26.2.x|PostgreSQL JDBC Driver 42.7.14|
+|CockroachDB|x86-64|24.3.x, 25.4.x, 26.2.x|PostgreSQL JDBC Driver 42.7.15 (requires CockroachDB 24.3.38, 25.4.22, 26.2.13, or later)|
 |Oracle RAC|x86-64|19c|Oracle JDBC 8 (23.26.4)|
 
 {{< /table >}}
