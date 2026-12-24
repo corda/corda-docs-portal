@@ -192,10 +192,37 @@ On a JDK whose TLS implementation has the group, the line begins `The Java TLS e
 Read the line as follows:
 
 * It says what the JVM offers, not what a connection uses. A connection uses the hybrid group only if the peer offers it as well. The JVM TLS implementation cannot report the group of a connection, so the handshake log lines end with `named group: unknown`, whatever the check answers. See [Checking the negotiated version](#checking-the-negotiated-version).
-* The check changes nothing and refuses nothing. The node has no option that requires the hybrid group.
+* The check changes nothing and refuses nothing. The node has no option of its own that requires the hybrid group. See [Requiring the hybrid group](#requiring-the-hybrid-group).
 * A node that is limited to TLS 1.2 logs that its JVM does not offer TLS 1.3, which the group needs.
 
-The check takes the JVM system property `jdk.tls.namedGroups` into account, which limits the groups that the JVM offers. The property is not a way to require the hybrid group for peers. It applies to every connection that uses the JVM TLS implementation, not only to connections with peers: for example, to the HTTPS connections to the network map service. If it names no group that the JDK has, no TLS connection can be made in that JVM at all, and the check logs a warning that begins `Could not check whether the Java TLS engine of this JVM`.
+The check takes the JVM system property `jdk.tls.namedGroups` into account, which limits the groups that the JVM offers. If the property names no group that the JDK has, no TLS connection can be made in that JVM at all, and the check logs a warning that begins `Could not check whether the Java TLS engine of this JVM`.
+
+
+### Requiring the hybrid group
+
+Corda has no option of its own that requires the hybrid group. For now, the way to require it is the JVM system property `jdk.tls.namedGroups`, set to the hybrid group alone:
+
+```
+-Djdk.tls.namedGroups=X25519MLKEM768
+```
+
+Set the property as a JVM argument of the node. See [Setting JVM arguments]({{< relref "running-a-node.md#setting-jvm-arguments" >}}). The JVM then offers and accepts no other key exchange group, so a connection uses the hybrid group or fails.
+
+{{< warning >}}
+The property is a setting of the JVM, not of Corda, and it is not limited to connections with peers:
+
+* Set it only on a JDK whose TLS implementation has the group: the start-up check must log that the JVM offers the hybrid group. The TLS implementation of Java 17 does not have the group. On a JDK without the group, the property stops every TLS connection of that JVM.
+* It applies to every TLS connection that the JVM makes or accepts. Besides the P2P connections, this includes the RPC port and the HTTPS connections to the network map service. Other TLS connections that are made in the JVM are affected in the same way, for example a database connection over TLS. Each of them fails unless the other side offers the hybrid group.
+* TLS 1.2 no longer works in that JVM, because the group exists in TLS 1.3 only. Peers of an earlier release and peers limited to TLS 1.2 are refused.
+
+Set the property only when every peer of the node, every notary it uses, and every other TLS server and client of that JVM offers the hybrid group.
+{{< /warning >}}
+
+Corda does not report this setting:
+
+* After a restart with the property, the line of the start-up check lists the hybrid group alone: `Named groups offered: [X25519MLKEM768]`.
+* The handshake log lines still end with `named group: unknown`.
+* A refused connection shows as a failed TLS handshake. No log line names the property.
 
 
 ## Security
