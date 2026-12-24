@@ -177,6 +177,27 @@ The cause is the same as before: the broker does not trust the client's certific
 Peer-to-peer bridge connections are not affected. They still report a rejected certificate as a failed handshake and back off as before.
 
 
+## Hybrid key exchange
+
+The TLS 1.3 key exchange group `X25519MLKEM768` is a hybrid group: it combines X25519 with the post-quantum algorithm ML-KEM-768. A node uses the TLS implementation of its JVM, so its connections offer the key exchange groups of the JDK that runs it. Corda does not choose these groups. The TLS implementation of Java 17 does not have the hybrid group, so the connections of a node use a classical group.
+
+The node checks at start-up whether the TLS implementation of its JVM offers the hybrid group, and logs the answer. The JDK vendor, the JDK version and the list of groups in this example vary:
+
+```
+The Java TLS engine of this JVM (Amazon.com Inc. 17.0.3) does not offer the hybrid named group X25519MLKEM768. No connection on this engine can use the group. Named groups offered: [x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192].
+```
+
+On a JDK whose TLS implementation has the group, the line begins `The Java TLS engine of this JVM (...) offers the hybrid named group X25519MLKEM768 with TLSv1.3`.
+
+Read the line as follows:
+
+* It says what the JVM offers, not what a connection uses. A connection uses the hybrid group only if the peer offers it as well. The JVM TLS implementation cannot report the group of a connection, so the handshake log lines end with `named group: unknown`, whatever the check answers. See [Checking the negotiated version](#checking-the-negotiated-version).
+* The check changes nothing and refuses nothing. The node has no option that requires the hybrid group.
+* A node that is limited to TLS 1.2 logs that its JVM does not offer TLS 1.3, which the group needs.
+
+The check takes the JVM system property `jdk.tls.namedGroups` into account, which limits the groups that the JVM offers. The property is not a way to require the hybrid group for peers. It applies to every connection that uses the JVM TLS implementation, not only to connections with peers: for example, to the HTTPS connections to the network map service. If it names no group that the JDK has, no TLS connection can be made in that JVM at all, and the check logs a warning that begins `Could not check whether the Java TLS engine of this JVM`.
+
+
 ## Security
 
 Clients attempting to connect to the node’s broker fall in one of four groups:

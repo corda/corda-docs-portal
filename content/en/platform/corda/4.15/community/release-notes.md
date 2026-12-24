@@ -84,6 +84,8 @@ The new node configuration option `tlsVersions` sets the allowed versions. Its d
 
 For more information, see [TLS protocol versions]({{< relref "messaging.md#tls-protocol-versions" >}}).
 
+The handshake log lines of the node now end with the key exchange group of the connection, which is `unknown` because the TLS implementation of Java 17 cannot report it. The node also logs at start-up whether the TLS implementation of its JVM offers the hybrid key exchange group `X25519MLKEM768`. The TLS implementation of Java 17 does not have the group, so the line says that it is not offered. The check changes nothing. For more information, see [Hybrid key exchange]({{< relref "messaging.md#hybrid-key-exchange" >}}).
+
 #### Docker image hardening
 
 The Corda Open Source Docker images have been hardened. They use digest-pinned base images with a JDK that fixes CVE-2026-114938, run as the non-root `corda` user with the UID and GID `1000:1000`, keep the Corda binaries read-only, declare their data folders as volumes, and have a health check. Their default behaviour is unchanged, so existing deployments and scripts keep working. If `rpcSettings.address` does not use the default port `10201`, set `CORDA_HEALTHCHECK_PORT`, or the container is reported as unhealthy.

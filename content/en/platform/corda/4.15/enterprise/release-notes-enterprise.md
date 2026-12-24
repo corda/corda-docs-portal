@@ -95,6 +95,8 @@ A node with `useOpenSsl = true` offers the hybrid key exchange group `X25519MLKE
 
 The handshake log lines of the node now end with the key exchange group of the connection. The new node configuration option `requireHybridKeyExchange` makes a node refuse every P2P connection that would not use the hybrid group. Its default is `false`.
 
+A node and a Corda Firewall now log at start-up whether the TLS implementation of their JVM offers the hybrid group. The TLS implementation of Java 17 does not have the group, so the line says that it is not offered. The check changes nothing.
+
 For more information, see [Hybrid key exchange]({{< relref "messaging.md#hybrid-key-exchange" >}}).
 
 #### Docker image hardening

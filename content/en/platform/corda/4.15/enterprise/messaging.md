@@ -235,6 +235,8 @@ The following do not use the hybrid group:
 * The RPC port, which always uses the JVM TLS implementation.
 * A node whose TLS versions are limited to TLS 1.2. The group exists in TLS 1.3 only.
 
+The node and the firewall log at start-up whether the JVM TLS implementation offers the group. See [Checking the JVM TLS implementation](#checking-the-jvm-tls-implementation).
+
 
 ### Checking the key exchange group
 
@@ -245,6 +247,28 @@ Handshake completed with subject: O=Bank B, L=New York, C=US, requested server n
 ```
 
 With a peer that does not offer the hybrid group, the line of a node with `useOpenSsl = true` ends with a classical group, for example `named group: X25519`. A node that uses the JVM TLS implementation writes `named group: unknown`, because that implementation cannot report the group.
+
+
+### Checking the JVM TLS implementation
+
+Connections that use the JVM TLS implementation offer the key exchange groups of the JDK that runs the node or the firewall. Corda does not choose these groups. The connections are the P2P connections of a node with `useOpenSsl = false`, the RPC port of every node, and the connections of the Corda Firewall. The TLS implementation of Java 17 does not have the hybrid group.
+
+A node and a Corda Firewall check at start-up whether the TLS implementation of their JVM offers the hybrid group, and log the answer. The JDK vendor, the JDK version and the list of groups in this example vary:
+
+```
+The Java TLS engine of this JVM (Amazon.com Inc. 17.0.3) does not offer the hybrid named group X25519MLKEM768. No connection on this engine can use the group. Named groups offered: [x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192].
+```
+
+On a JDK whose TLS implementation has the group, the line begins `The Java TLS engine of this JVM (...) offers the hybrid named group X25519MLKEM768 with TLSv1.3`.
+
+Read the line as follows:
+
+* It says what the JVM offers, not what a connection uses. A connection uses the hybrid group only if the peer offers it as well. The JVM TLS implementation cannot report the group of a connection, so the handshake log lines of these connections end with `named group: unknown`, whatever the check answers.
+* The check changes nothing and refuses nothing. [`requireHybridKeyExchange`](#requiring-the-hybrid-group) applies to connections on the OpenSSL implementation only, and the JVM TLS implementation has no such option.
+* A node with `useOpenSsl = true` logs the line as well. For that node it describes the RPC port, not the P2P connections.
+* A node or a firewall that is limited to TLS 1.2 logs that its JVM does not offer TLS 1.3, which the group needs.
+
+The check takes the JVM system property `jdk.tls.namedGroups` into account, which limits the groups that the JVM offers. The property is not a way to require the hybrid group for peers. It applies to every connection that uses the JVM TLS implementation, not only to connections with peers: for example, to the HTTPS connections to the network map service. If it names no group that the JDK has, no TLS connection can be made in that JVM at all, and the check logs a warning that begins `Could not check whether the Java TLS engine of this JVM`.
 
 
 ### Size of the first handshake message
