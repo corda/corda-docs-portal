@@ -149,16 +149,16 @@ TLS connections of this node are limited to [TLSv1.2] by 'tlsVersions'. The defa
 
 ### Checking the negotiated version
 
-The bridge log line for each P2P connection ends with the protocol and the cipher suite:
+The bridge log line for each P2P connection ends with the protocol, the cipher suite and the named group, which is the key exchange group of the connection. The named group is always `unknown`, because the TLS implementation of Java 17 cannot report it:
 
 ```
-Handshake completed with subject: O=Bank B, L=New York, C=US, requested server name: ..., protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384.
+Handshake completed with subject: O=Bank B, L=New York, C=US, requested server name: ..., protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384, named group: unknown.
 ```
 
 The node's embedded Artemis broker logs each inbound handshake. The time and the address in this example vary:
 
 ```
-SSL handshake completed in 12ms with /10.0.0.5:51234, protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384
+SSL handshake completed in 12ms with /10.0.0.5:51234, protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384, named group: unknown
 ```
 
 The broker writes this line at TRACE level, or at INFO level when the node is started with the system property `-Dnet.corda.node.services.messaging.nettyLogHandshake=true`.
