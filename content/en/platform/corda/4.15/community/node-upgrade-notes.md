@@ -80,6 +80,18 @@ Remove any `transactionIsolationLevel`, `initialiseSchema`, or `initialiseAppSch
 
 Corda Open Source Edition 4.15 uses Hibernate 7, which reads the `jakarta.persistence` annotations rather than the `javax.persistence` annotations that CorDapps built for Corda 4.14 or earlier contain. You do not need to replace such CorDapps: the node converts their classes as it loads them, and the jar, its hash and its signature are unchanged. The node refuses to start if a CorDapp uses a Hibernate 5 annotation, class or member that Hibernate 7 no longer has, and its error message lists every affected class. Before you upgrade production, start a 4.15 test node with your CorDapps in its `cordapps` directory and run their flows: the start-up check reports every CorDapp that must be rebuilt for 4.15, and Hibernate 7's behaviour changes apply to converted CorDapps as to rebuilt ones. See [Running CorDapps built for Corda 4.14 or earlier]({{< relref "hibernate-7-upgrade.md#running-cordapps-built-for-corda-414-or-earlier" >}}).
 
+### TLS 1.3
+
+A Corda 4.15 node allows TLS 1.3 alongside TLS 1.2. You do not need to change the configuration. The node uses TLS 1.3 with peers that have been upgraded to 4.15 and TLS 1.2 with peers that have not, so you can upgrade the nodes of a network in any order.
+
+To restore the behaviour of earlier releases, add the following to the node configuration and restart the node:
+
+```
+tlsVersions = ["TLSv1.2"]
+```
+
+See [TLS protocol versions]({{< relref "messaging.md#tls-protocol-versions" >}}).
+
 ## Step 7: Start the node with `run-migration-scripts` subcommand
 
 Start the node with the `run-migration-scripts` sub-command with `--core-schemas` and `--app-schemas`.

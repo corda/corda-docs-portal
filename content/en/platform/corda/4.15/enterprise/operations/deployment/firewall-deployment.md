@@ -97,7 +97,7 @@ In this mode the `outboundConfig` and `inboundConfig` configuration sections of 
 the `bridgeInnerConfig` and `floatOuterConfig` sections should not be present.
 - **BridgeInner:** Runs this instance of the `corda-firewall.jar` as the trusted portion of the peer-to-peer firewall float.
 Specifically, this process runs the complete outbound message processing. For the inbound path it operates only the filtering and durable storing portions of the message processing.
-The process expects to connect through a firewall to a matched `FloatOuter` instance running in the DMZ as the actual `TLS 1.2/AMQP 1.0` termination point.
+The process expects to connect through a firewall to a matched `FloatOuter` instance running in the DMZ as the actual `TLS/AMQP 1.0` termination point.
 - **FloatOuter:** This instance of the `corda-firewall.jar` runs as a protocol break proxy for inbound message path. The process
 will initialise a `TLS` control port and await connection from the `BridgeInner`. Once the control connection is successful the `BridgeInner` will securely provision
 the `TLS` socket server key and certificates into the `FloatOuter`. The process will then start listening for inbound connection from peer nodes.

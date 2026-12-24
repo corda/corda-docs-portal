@@ -672,6 +672,8 @@ To remove the warning, enable TLS for RPC as described above.
 
 From Corda Open Source Edition 4.15, a TLS transport of the node that is missing its key store or trust store fails, instead of falling back to a connection without TLS. P2P connections always use mutual TLS.
 
+When RPC TLS is enabled, the RPC port allows TLS 1.3 and TLS 1.2. The node configuration option `tlsVersions` limits the versions that the RPC port allows. RPC clients have no option of their own: a 4.15 `CordaRPCClient` offers both versions and the node's RPC port decides, and an RPC client from an earlier release connects with TLS 1.2. See [TLS protocol versions]({{< relref "messaging.md#tls-protocol-versions" >}}).
+
 ## Whitelisting classes with the Corda node
 
 CorDapps must whitelist any classes used over RPC with Corda’s serialization framework, unless they are whitelisted by

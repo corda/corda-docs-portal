@@ -101,7 +101,7 @@ for configuring the network ports (based upon settings in `node.conf`)
 and the service configures the security settings of the `ArtemisMQ`
 middleware and acts to form bridges between node mailbox queues based
 upon connection details advertised by the `NetworkMapCache`. The
-`ArtemisMQ` broker is configured to use TLS1.2 with a custom
+`ArtemisMQ` broker is configured to use TLS 1.3 and TLS 1.2 with a custom
 `TrustStore` containing a Corda root certificate and a `KeyStore`
 with a certificate and key signed by a chain back to this root
 certificate. These keystores typically reside in the `certificates`

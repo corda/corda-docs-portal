@@ -79,7 +79,7 @@ The bridge is the internal component of the firewall. It initiates all connectio
 
 ## Node communication protocols
 
-Nodes communicate with other nodes using asynchronous AMQP/TLS 1.2 protocols. HTTP communication is used for the initial registration of a node on a network, and for sharing the node address locations via the network map. JDBC is used for communications between the node and the vault.
+Nodes communicate with other nodes using asynchronous AMQP/TLS protocols (TLS 1.3, or TLS 1.2 with peers that do not support it). HTTP communication is used for the initial registration of a node on a network, and for sharing the node address locations via the network map. JDBC is used for communications between the node and the vault.
 
 Nodes communicate with client applications using RPC calls.
 
@@ -98,9 +98,9 @@ The diagram highlights that:
 
 1. CorDapps are the functional aspect of Corda that define the operations of a business network for a given use case.
 2. Corda nodes store states in a database (the Vault) using JDBC.
-3. Corda nodes communicate in peer-to-peer fashion using AMQP/TLS 1.2.
-4. The Corda firewall is an optional reverse proxy extension of the Corda node intended to reside in the DMZ, enabling secure AMQP/TLS 1.2 interaction with peer Corda nodes.
-5. Client applications interact with Corda nodes using RPC/TLS 1.2.
+3. Corda nodes communicate in peer-to-peer fashion using AMQP/TLS (TLS 1.3, or TLS 1.2 with peers that do not support it).
+4. The Corda firewall is an optional reverse proxy extension of the Corda node intended to reside in the DMZ, enabling secure AMQP/TLS interaction with peer Corda nodes.
+5. Client applications interact with Corda nodes using RPC/TLS (TLS 1.3 or TLS 1.2).
 6. Administrators interact with Corda nodes over SSH.
 7. Corda nodes attain an identity certificate via a doorman service using HTTPS.
 8. Corda nodes learn about other trusted Corda nodes and their addresses via a network map service using HTTPS.

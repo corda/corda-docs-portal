@@ -73,7 +73,7 @@ or the `messagingServerAddress` if that is defined and `messagingServerExternal`
 Optionally if there are multiple Artemis broker address (such as for hot-cold node deployment) then additional hosts and ports may be included in a list.
 
 ### artemisSSLConfiguration
-The default behaviour is that the outgoing `TLS 1.2/AMQP 1.0` connections present certificate details from (`<workspace>/<certificatesDirectory>/sslkeystore.jks`)
+The default behaviour is that the outgoing `TLS/AMQP 1.0` connections present certificate details from (`<workspace>/<certificatesDirectory>/sslkeystore.jks`)
 and validate against (`<workspace>/<certificatesDirectory>/truststore.jks`), using the passwords defined in the root configuration. However, distinct keystores may be configured in this field. It contains the following fields:
 
 * **keyStorePassword**:
@@ -87,10 +87,10 @@ Optional configuration field to lock the private keys within the keystore. If it
 The password for TLS truststore.
 
 * **sslKeystore**:
-The path to the keystore file to use in outgoing `TLS 1.2/AMQP 1.0` connections.
+The path to the keystore file to use in outgoing `TLS/AMQP 1.0` connections.
 
 * **trustStoreFile**:
-The path to the truststore file to use in outgoing `TLS 1.2/AMQP 1.0` connections.
+The path to the truststore file to use in outgoing `TLS/AMQP 1.0` connections.
 
 ### proxyConfig
 This field is optionally present if outgoing peer connections should go via a SOCKS4, SOCKS5, or HTTP CONNECT tunnelling proxy. It contains the following fields:
@@ -114,7 +114,7 @@ optionally, specify a timeout in milliseconds if the proxy is unusually slow to 
 This field is used to configure the properties of the listening port. It is required for `SenderReceiver` and `FloatOuter` modes and must be absent for `BridgeInner` mode. It contains the `listeningAddress` field.
 
 ### listeningAddress
-The host and port to bind to as `TLS 1.2/AMQP 1.0` listener. This may be a specific network interface on multi-homed machines.
+The host and port to bind to as `TLS/AMQP 1.0` listener. This may be a specific network interface on multi-homed machines.
 
 It may also differ from the externally exposed public `p2pAddress` of the port if the firewalls, or load balancers transparently reroute the traffic.
 
@@ -319,3 +319,10 @@ If this option is missing, local file system will be used to store private keys 
 ## bridgeConnectionTTLSeconds
 Time interval from establishing the Bridge AMQP client connection, the bridge to float tunnel connection and the float inbound connection after which the connection will be restarted, seconds.
 Used to refresh TLS symmetric sessions keys and ensure that CRL revocations are up to date. Disabled if set to 0. Default value is 0.
+
+## tlsVersions
+An optional list of the TLS versions that the firewall allows on all of its TLS connections: to and from peers, to the Artemis broker, and the tunnel between the bridge and the float. The allowed values are `"TLSv1.3"` and `"TLSv1.2"`. The list must not be empty or repeat a value, and the firewall rejects any other value when it starts. The default is `["TLSv1.3", "TLSv1.2"]`.
+
+The bridge and the float each have their own `firewall.conf`, so to limit both, set this option in both files. A firewall whose TLS key store contains an RSA key or an ECDSA P-384 key does not offer TLS 1.3 and stays on TLS 1.2, and it refuses to start if only `"TLSv1.3"` is allowed.
+
+See [TLS protocol versions]({{< relref "../messaging.md#tls-protocol-versions" >}}).

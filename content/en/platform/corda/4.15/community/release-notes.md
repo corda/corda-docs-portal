@@ -22,7 +22,7 @@ tags:
 
 ## Corda Open Source Edition 4.15 release notes
 
-The Corda Open Source Edition 4.15 release upgrades the node's object-relational mapper to Hibernate ORM 7, adds support for verifying transactions signed with a rotated key, and upgrades third-party components.
+The Corda Open Source Edition 4.15 release upgrades the node's object-relational mapper to Hibernate ORM 7, adds support for verifying transactions signed with a rotated key, allows TLS 1.3 alongside TLS 1.2, and upgrades third-party components.
 
 ### Upgrade recommendation
 
@@ -75,6 +75,14 @@ For more information, see [Node administration]({{< relref "node-administration.
 The node now prints a warning at start-up when its RPC port accepts connections without TLS, because RPC usernames and passwords are then sent over the network in clear text. The node's TLS transports were hardened at the same time: a TLS transport that is missing its key store or trust store now fails instead of falling back to plain text, and P2P connections always use mutual TLS.
 
 For more information, see [Configuring wire security]({{< relref "clientrpc.md#configuring-wire-security" >}}).
+
+#### TLS 1.3
+
+A Corda 4.15 node allows TLS 1.3 alongside TLS 1.2 on its P2P connections, on its connections to its Artemis broker, and on its RPC port when RPC TLS is enabled. Earlier releases used TLS 1.2 only. The version is negotiated for each connection: two 4.15 nodes use TLS 1.3, and a 4.15 node and a node of an earlier release use TLS 1.2. You can therefore upgrade the nodes of a network in any order, and you do not need to change the configuration.
+
+The new node configuration option `tlsVersions` sets the allowed versions. Its default is `["TLSv1.3", "TLSv1.2"]`, and `tlsVersions = ["TLSv1.2"]` restores the behaviour of earlier releases. With TLS 1.3, a client whose certificate an Artemis broker rejects fails with a time-out after about 30 seconds, instead of failing immediately.
+
+For more information, see [TLS protocol versions]({{< relref "messaging.md#tls-protocol-versions" >}}).
 
 #### Docker image hardening
 

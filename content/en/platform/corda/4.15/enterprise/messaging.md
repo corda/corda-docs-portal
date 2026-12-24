@@ -12,7 +12,7 @@ weight: 1400
 
 # Networking and messaging
 
-Corda uses AMQP/1.0 over TLS/1.2 between nodes which is currently implemented using Apache Artemis, an embeddable message
+Corda uses AMQP/1.0 over TLS between nodes which is currently implemented using Apache Artemis, an embeddable message
 queue broker. Building on established MQ protocols gives us features like persistence to disk, automatic delivery
 retries with backoff and dead-letter routing, security, large message streaming and so on.
 
@@ -83,6 +83,137 @@ which the node is able to construct the queue the user is listening on and send 
 prevents other users from being able listen in on the responses.
 
 
+
+
+## TLS protocol versions
+
+From Corda 4.15, a node allows TLS 1.3 alongside TLS 1.2. Earlier releases used TLS 1.2 only. This applies to:
+
+* Peer-to-peer connections: the node's P2P acceptor and its outgoing bridges to peers.
+* The node's own connections to its Artemis broker.
+* The RPC port, when RPC TLS is enabled.
+
+The version is negotiated for each connection:
+
+* Two 4.15 nodes use TLS 1.3.
+* A 4.15 node and a node of an earlier release use TLS 1.2, whichever of them opens the connection.
+
+You can therefore upgrade the nodes of a network in any order, and you do not need to change the configuration.
+
+The experimental Raft notary cluster communication and the deprecated test web server are not changed. They still use TLS 1.2.
+
+
+### Cipher suites
+
+* TLS 1.3 uses `TLS_AES_256_GCM_SHA384`, which is preferred, and `TLS_AES_128_GCM_SHA256`.
+* TLS 1.2 uses `TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256` and `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`, as in earlier releases.
+
+
+### Limiting the TLS versions
+
+The node configuration option [`tlsVersions`]({{< relref "node/setup/corda-configuration-fields.md#tlsversions" >}}) sets the TLS versions that the node allows. It is a list of strings. The allowed values are `"TLSv1.3"` and `"TLSv1.2"`, and the default is both:
+
+```
+tlsVersions = ["TLSv1.3", "TLSv1.2"]
+```
+
+The list must not be empty and must not repeat a value. The node rejects any other value when it starts.
+
+The option applies to the node's P2P connections, its connections to its Artemis broker, and its RPC port. RPC clients have no such option. A 4.15 `CordaRPCClient` offers both versions and the node's RPC port decides. An RPC client from an earlier release connects with TLS 1.2.
+
+To restore the behaviour of earlier releases, for example to roll back, set the option to TLS 1.2 only and restart the node:
+
+```
+tlsVersions = ["TLSv1.2"]
+```
+
+{{< warning >}}
+`tlsVersions = ["TLSv1.3"]` cuts the node off from every peer that has not been upgraded to Corda 4.15. Use it only when every peer and every RPC client of the node supports TLS 1.3.
+{{< /warning >}}
+
+When `tlsVersions` is set to something other than the default, the node logs the limit at start-up:
+
+```
+TLS connections of this node are limited to [TLSv1.2] by 'tlsVersions'. The default is [TLSv1.3, TLSv1.2].
+```
+
+
+### Checking the negotiated version
+
+The bridge log line for each P2P connection ends with the protocol and the cipher suite:
+
+```
+Handshake completed with subject: O=Bank B, L=New York, C=US, requested server name: ..., protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384.
+```
+
+The node's embedded Artemis broker logs each inbound handshake. The time and the address in this example vary:
+
+```
+SSL handshake completed in 12ms with /10.0.0.5:51234, protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384
+```
+
+The broker writes this line at TRACE level, or at INFO level when the node is started with the system property `-Dnet.corda.node.services.messaging.nettyLogHandshake=true`.
+
+
+### Rejected client certificates with TLS 1.3
+
+In TLS 1.3, a client's handshake finishes before the server has checked the client's certificate. This changes how a client of the Artemis broker, for example a node or the Corda Firewall that connects to an Artemis broker, fails when the broker rejects its certificate. The client no longer fails immediately with a "not connected" error. It fails after about 30 seconds with an `ActiveMQConnectionTimedOutException`:
+
+```
+Timed out waiting to receive cluster topology
+```
+
+The cause is the same as before: the broker does not trust the client's certificate.
+
+Peer-to-peer bridge connections are not affected. They still report a rejected certificate as a failed handshake and back off as before.
+
+
+### Corda Firewall
+
+The Corda Firewall (bridge and float) has the same option, at the top level of `firewall.conf`: [`tlsVersions`]({{< relref "node/corda-firewall-configuration-fields.md#tlsversions" >}}), with the same values, the same default `["TLSv1.3", "TLSv1.2"]`, and the same validation. It applies to all of the firewall's TLS connections: to and from peers, to the Artemis broker, and the tunnel between the bridge and the float.
+
+The bridge and the float each have their own `firewall.conf`. To limit both, set the option in both files. A 4.15 bridge and a float of an earlier release, or the other way round, negotiate TLS 1.2.
+
+
+### RSA and P-384 TLS keys
+
+On a node that uses the JVM TLS implementation (`useOpenSsl = false`, the default) and on the Corda Firewall, TLS keys sign through Corda's signing service, whether the key is in an HSM or in the key store file. That path cannot make the signatures that TLS 1.3 requires for two kinds of key: RSASSA-PSS for an RSA key, and ECDSA with SHA-384 for an ECDSA key on the P-384 curve.
+
+A node or firewall whose TLS key store contains an RSA key or an ECDSA P-384 key therefore does not offer TLS 1.3 and stays on TLS 1.2. For a node this covers all the connections that `tlsVersions` applies to, including the RPC port. For a firewall it covers the connections that use that key store. The node or firewall logs a warning at start-up that begins `TLSv1.3 is not offered on connections which use` and names the key alias. No action is needed: peers keep connecting with TLS 1.2.
+
+If such a node or firewall is configured with `tlsVersions = ["TLSv1.3"]` only, it refuses to start. The error says to allow `TLSv1.2` as well or to use an ECDSA P-256 TLS key.
+
+ECDSA TLS keys on the P-256 curve, which are the default (`ECDSA_SECP256R1_SHA256`), are not affected. A node with `useOpenSsl = true` is not affected either.
+
+{{< note >}}
+A P-384 TLS key that signs through Corda's signing service cannot connect to a peer that has `useOpenSsl = true`, whichever TLS version is used. Such a key signs TLS handshakes with SHA-1, which that peer does not accept.
+{{< /note >}}
+
+
+### The `useOpenSsl` option
+
+A node with [`useOpenSsl = true`]({{< relref "node/setup/corda-configuration-fields.md#useopenssl" >}}) uses BoringSSL, which chooses the TLS 1.3 cipher suite itself and does not take Corda's list. Between two peers that both use `useOpenSsl = true`, the suite is typically `TLS_AES_128_GCM_SHA256`. When at least one side uses the JVM implementation, the suite is one of Corda's two TLS 1.3 suites, normally `TLS_AES_256_GCM_SHA384`.
+
+
+### External Artemis brokers
+
+For an external Artemis broker, the TLS versions that the broker side allows are those in its `broker.xml`. The node's `tlsVersions` option governs the node's side of that connection only.
+
+From 4.15, the `broker.xml` that [`ha-utilities configure-artemis`]({{< relref "ha-utilities.md#artemis-configuration" >}}) generates has the following in its acceptor:
+
+```
+enabledCipherSuites=TLS_AES_256_GCM_SHA384,TLS_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256;enabledProtocols=TLSv1.3,TLSv1.2
+```
+
+Earlier versions of the tool generated:
+
+```
+enabledCipherSuites=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256;enabledProtocols=TLSv1.2
+```
+
+A `broker.xml` generated by an earlier version of the tool keeps that broker on TLS 1.2 until you edit the acceptor line, or regenerate the file, and restart the broker. Upgraded nodes and firewalls keep working with such a broker over TLS 1.2, so the edit is optional.
+
+To roll an external broker back to TLS 1.2, set `enabledProtocols=TLSv1.2` in the acceptor.
 
 
 ## Security

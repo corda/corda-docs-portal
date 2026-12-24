@@ -591,6 +591,16 @@ telemetry {
 
   *Default:* NULL
 
+## `tlsVersions`
+
+  The TLS versions that the node allows on its P2P connections, its connections to its Artemis broker, and its RPC port. A list of strings; the allowed values are `"TLSv1.3"` and `"TLSv1.2"`. The list must not be empty or repeat a value, and the node rejects any other value when it starts.
+  The version is negotiated for each connection, so with the default the node uses TLS 1.3 with peers that support it and TLS 1.2 with the others.
+
+  Set `tlsVersions = ["TLSv1.2"]` to restore the behaviour of earlier releases. Set `tlsVersions = ["TLSv1.3"]` only when every peer and RPC client supports TLS 1.3, because it cuts the node off from every peer that has not been upgraded to Corda 4.15.
+  See [TLS protocol versions]({{< relref "messaging.md#tls-protocol-versions" >}}).
+
+  *Default:* `["TLSv1.3", "TLSv1.2"]`
+
 ## `trustStorePassword`
 
   The password to unlock the Trust store file (`<workspace>/certificates/truststore.jks`) containing the Corda network root certificate.

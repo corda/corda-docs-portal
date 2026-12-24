@@ -94,6 +94,89 @@ prevents other users from being able listen in on the responses.
 
 
 
+## TLS protocol versions
+
+From Corda 4.15, a node allows TLS 1.3 alongside TLS 1.2. Earlier releases used TLS 1.2 only. This applies to:
+
+* Peer-to-peer connections: the node's P2P acceptor and its outgoing bridges to peers.
+* The node's own connections to its Artemis broker.
+* The RPC port, when RPC TLS is enabled.
+
+The version is negotiated for each connection:
+
+* Two 4.15 nodes use TLS 1.3.
+* A 4.15 node and a node of an earlier release use TLS 1.2, whichever of them opens the connection.
+
+You can therefore upgrade the nodes of a network in any order, and you do not need to change the configuration.
+
+The experimental Raft notary cluster communication and the deprecated test web server are not changed. They still use TLS 1.2.
+
+
+### Cipher suites
+
+* TLS 1.3 uses `TLS_AES_256_GCM_SHA384`, which is preferred, and `TLS_AES_128_GCM_SHA256`.
+* TLS 1.2 uses `TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256` and `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`, as in earlier releases.
+
+
+### Limiting the TLS versions
+
+The node configuration option [`tlsVersions`]({{< relref "corda-configuration-fields.md#tlsversions" >}}) sets the TLS versions that the node allows. It is a list of strings. The allowed values are `"TLSv1.3"` and `"TLSv1.2"`, and the default is both:
+
+```
+tlsVersions = ["TLSv1.3", "TLSv1.2"]
+```
+
+The list must not be empty and must not repeat a value. The node rejects any other value when it starts.
+
+The option applies to the node's P2P connections, its connections to its Artemis broker, and its RPC port. RPC clients have no such option. A 4.15 `CordaRPCClient` offers both versions and the node's RPC port decides. An RPC client from an earlier release connects with TLS 1.2.
+
+To restore the behaviour of earlier releases, for example to roll back, set the option to TLS 1.2 only and restart the node:
+
+```
+tlsVersions = ["TLSv1.2"]
+```
+
+{{< warning >}}
+`tlsVersions = ["TLSv1.3"]` cuts the node off from every peer that has not been upgraded to Corda 4.15. Use it only when every peer and every RPC client of the node supports TLS 1.3.
+{{< /warning >}}
+
+When `tlsVersions` is set to something other than the default, the node logs the limit at start-up:
+
+```
+TLS connections of this node are limited to [TLSv1.2] by 'tlsVersions'. The default is [TLSv1.3, TLSv1.2].
+```
+
+
+### Checking the negotiated version
+
+The bridge log line for each P2P connection ends with the protocol and the cipher suite:
+
+```
+Handshake completed with subject: O=Bank B, L=New York, C=US, requested server name: ..., protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384.
+```
+
+The node's embedded Artemis broker logs each inbound handshake. The time and the address in this example vary:
+
+```
+SSL handshake completed in 12ms with /10.0.0.5:51234, protocol: TLSv1.3, cipher suite: TLS_AES_256_GCM_SHA384
+```
+
+The broker writes this line at TRACE level, or at INFO level when the node is started with the system property `-Dnet.corda.node.services.messaging.nettyLogHandshake=true`.
+
+
+### Rejected client certificates with TLS 1.3
+
+In TLS 1.3, a client's handshake finishes before the server has checked the client's certificate. This changes how a client of the Artemis broker, for example a node that connects to an Artemis broker, fails when the broker rejects its certificate. The client no longer fails immediately with a "not connected" error. It fails after about 30 seconds with an `ActiveMQConnectionTimedOutException`:
+
+```
+Timed out waiting to receive cluster topology
+```
+
+The cause is the same as before: the broker does not trust the client's certificate.
+
+Peer-to-peer bridge connections are not affected. They still report a rejected certificate as a failed handshake and back off as before.
+
+
 ## Security
 
 Clients attempting to connect to the node’s broker fall in one of four groups:
