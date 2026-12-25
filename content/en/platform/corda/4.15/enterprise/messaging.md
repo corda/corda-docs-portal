@@ -187,7 +187,7 @@ On a node that uses the JVM TLS implementation (`useOpenSsl = false`, the defaul
 
 * **RSA key in the key store file.** The node or firewall offers TLS 1.3, and the key signs with RSASSA-PSS. The key also signs with RSASSA-PSS in TLS 1.2 when the peer accepts that signature, and signs as before when it does not.
 * **RSA key in an HSM.** The HSM is not asked for RSASSA-PSS. The node or firewall does not offer TLS 1.3 on the connections that use that key, and stays on TLS 1.2. For a node this covers all the connections that `tlsVersions` applies to, including the RPC port.
-* **Float of a Corda Firewall.** The float gets the signatures for its TLS key from the bridge. With an RSA key, the connections that peers make to the float stay on TLS 1.2, wherever the bridge keeps the key.
+* **Float of a Corda Firewall.** The float gets the signatures for its TLS key from the bridge, so it follows the bridge. With an RSA key in the key store file of the bridge, peers connect to the float with TLS 1.3. With an RSA key in an HSM, the connections that peers make to the float stay on TLS 1.2. They also stay on TLS 1.2 when the bridge is of an earlier release than the float.
 
 A node or firewall that stays on TLS 1.2 for this reason logs a warning at start-up that begins `TLSv1.3 is not offered on connections which use` and names the key alias. No action is needed: peers keep connecting with TLS 1.2. If it is configured with `tlsVersions = ["TLSv1.3"]` only, it refuses to start. The error says to allow `TLSv1.2` as well or to use an ECDSA P-256 TLS key.
 
