@@ -231,6 +231,15 @@ The default value is `bridge/ha` and would not normally need to be changed if th
 ## auditServiceConfiguration
 Both `FloatOuter` and `BridgeInner` components have an audit service which is currently outputting into the process log some traffic statistics. It contains the `loggingIntervalSec` field.
 
+The statistics include the successful connections of the interval by TLS version and by named group, which is the key exchange group of a connection. The named group is `unknown` because the JVM TLS implementation, which the firewall uses, cannot report it:
+
+```
+	TLS versions of successful connections:
+		TLSv1.3 -> in: 2 out: 1
+	Named groups of successful connections:
+		unknown -> in: 2 out: 1
+```
+
 ### loggingIntervalSec
 This is an integer value that controls how frequently, in seconds, statistics will be written into the logs.
 

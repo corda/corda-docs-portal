@@ -158,6 +158,8 @@ The broker writes this line at TRACE level, or at INFO level when the node is st
 
 The node's metrics have the same three values for each peer that the node has made a P2P connection to: `outbound.{legalIdentity}.TlsVersion`, `outbound.{legalIdentity}.TlsCipherSuite` and `outbound.{legalIdentity}.TlsKeyExchangeGroup`. See [P2P metrics]({{< relref "node/operating/monitoring-and-logging/node-metrics.md#p2p" >}}). They cover the connections that the node makes itself, not the connections that peers make to the node, and not the connections of a Corda Firewall.
 
+A Corda Firewall writes the same details into its log, for the connections it makes and for the connections that peers make to it. The log line of each successful connection ends with `protocol: ..., cipher suite: ..., named group: ...`, and the traffic statistics that the firewall logs at regular intervals count the successful connections of the interval by TLS version and by named group. See [auditServiceConfiguration]({{< relref "node/corda-firewall-configuration-fields.md#auditserviceconfiguration" >}}).
+
 
 ### Rejected client certificates with TLS 1.3
 
@@ -279,6 +281,12 @@ java -jar corda.jar check-hybrid-key-exchange
 ```
 
 It prints the line of the start-up check. The exit code is `0` if the JVM offers the hybrid group, and `1` if it does not or if the check failed. The command reads the TLS versions and the JVM arguments (`custom.jvmArgs`) from `node.conf`, so it answers for the node as it is configured. Without a `node.conf` it checks the default TLS versions and says so.
+
+The Corda Firewall has the same subcommand, with the same exit codes. It reads `firewall.conf`, and it can be run next to a running firewall:
+
+```
+java -jar corda-firewall.jar check-hybrid-key-exchange
+```
 
 An RPC client application is a JVM of its own. It logs the same line once, when it first creates a `CordaRPCClient` with SSL options.
 
