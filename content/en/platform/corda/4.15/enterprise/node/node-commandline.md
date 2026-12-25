@@ -76,6 +76,8 @@ Parameters:
 
 `validate-configuration`: Validates the actual configuration without starting the node.
 
+`check-hybrid-key-exchange`: Checks whether the TLS implementation of the JVM offers the hybrid key exchange group `X25519MLKEM768`, without starting the node, and prints the answer. The exit code is `0` if the group is offered and `1` otherwise. See [Checking the JVM TLS implementation]({{< relref "../messaging.md#checking-the-jvm-tls-implementation" >}}).
+
 ## Enabling remote debugging
 
 To enable remote debugging of the node, run the node with the following JVM arguments:

@@ -156,6 +156,8 @@ The named group is the key exchange group of the connection. It is `unknown` on 
 
 The broker writes this line at TRACE level, or at INFO level when the node is started with the system property `-Dnet.corda.node.services.messaging.nettyLogHandshake=true`.
 
+The node's metrics have the same three values for each peer that the node has made a P2P connection to: `outbound.{legalIdentity}.TlsVersion`, `outbound.{legalIdentity}.TlsCipherSuite` and `outbound.{legalIdentity}.TlsKeyExchangeGroup`. See [P2P metrics]({{< relref "node/operating/monitoring-and-logging/node-metrics.md#p2p" >}}). They cover the connections that the node makes itself, not the connections that peers make to the node, and not the connections of a Corda Firewall.
+
 
 ### Rejected client certificates with TLS 1.3
 
@@ -179,16 +181,18 @@ The bridge and the float each have their own `firewall.conf`. To limit both, set
 
 ### RSA and P-384 TLS keys
 
-On a node that uses the JVM TLS implementation (`useOpenSsl = false`, the default) and on the Corda Firewall, TLS keys sign through Corda's signing service, whether the key is in an HSM or in the key store file. That path cannot make the signatures that TLS 1.3 requires for two kinds of key: RSASSA-PSS for an RSA key, and ECDSA with SHA-384 for an ECDSA key on the P-384 curve.
+On a node that uses the JVM TLS implementation (`useOpenSsl = false`, the default) and on the Corda Firewall, TLS keys sign through Corda's signing service, whether the key is in an HSM or in the key store file. TLS 1.3 requires an RSA key to sign with RSASSA-PSS. What happens depends on where the RSA key is:
 
-A node or firewall whose TLS key store contains an RSA key or an ECDSA P-384 key therefore does not offer TLS 1.3 and stays on TLS 1.2. For a node this covers all the connections that `tlsVersions` applies to, including the RPC port. For a firewall it covers the connections that use that key store. The node or firewall logs a warning at start-up that begins `TLSv1.3 is not offered on connections which use` and names the key alias. No action is needed: peers keep connecting with TLS 1.2.
+* **RSA key in the key store file.** The node or firewall offers TLS 1.3, and the key signs with RSASSA-PSS. The key also signs with RSASSA-PSS in TLS 1.2 when the peer accepts that signature, and signs as before when it does not.
+* **RSA key in an HSM.** The HSM is not asked for RSASSA-PSS. The node or firewall does not offer TLS 1.3 on the connections that use that key, and stays on TLS 1.2. For a node this covers all the connections that `tlsVersions` applies to, including the RPC port.
+* **Float of a Corda Firewall.** The float gets the signatures for its TLS key from the bridge. With an RSA key, the connections that peers make to the float stay on TLS 1.2, wherever the bridge keeps the key.
 
-If such a node or firewall is configured with `tlsVersions = ["TLSv1.3"]` only, it refuses to start. The error says to allow `TLSv1.2` as well or to use an ECDSA P-256 TLS key.
+A node or firewall that stays on TLS 1.2 for this reason logs a warning at start-up that begins `TLSv1.3 is not offered on connections which use` and names the key alias. No action is needed: peers keep connecting with TLS 1.2. If it is configured with `tlsVersions = ["TLSv1.3"]` only, it refuses to start. The error says to allow `TLSv1.2` as well or to use an ECDSA P-256 TLS key.
 
 ECDSA TLS keys on the P-256 curve, which are the default (`ECDSA_SECP256R1_SHA256`), are not affected. A node with `useOpenSsl = true` is not affected either.
 
 {{< note >}}
-A P-384 TLS key that signs through Corda's signing service cannot connect to a peer that has `useOpenSsl = true`, whichever TLS version is used. Such a key signs TLS handshakes with SHA-1, which that peer does not accept.
+A TLS key on the P-384 curve cannot be used with the JVM TLS implementation. Corda's signing service does not start with such a key, in the key store file or in an HSM.
 {{< /note >}}
 
 
@@ -225,7 +229,7 @@ A node with [`useOpenSsl = true`]({{< relref "node/setup/corda-configuration-fie
 This protects only the P2P connections that use the group. It does not cover a connection that uses a classical group, and it does not cover the other connections of a node, which do not take their TLS settings from the node: connections to the database, to an HSM or a key vault, to ZooKeeper, to the SSH shell, and the connections inside an external Artemis cluster.
 
 * Two nodes with `useOpenSsl = true` use the hybrid group on every P2P connection between them. The same holds for the node's own connections to its embedded Artemis broker.
-* A connection with any other peer uses a classical group, as before. This covers a peer that uses the JVM TLS implementation (`useOpenSsl = false`, the default), because the TLS implementation of Java 17 does not have the group, and a peer of an earlier release.
+* A connection with a peer that does not offer the group uses a classical group, as before. This covers a peer of an earlier release, and a peer that uses the JVM TLS implementation (`useOpenSsl = false`, the default) of a JDK without the group. At the time of this release, the TLS implementation of Java 17 does not have the hybrid group.
 
 You do not need to configure anything, and nodes can be upgraded in any order.
 
@@ -251,7 +255,7 @@ With a peer that does not offer the hybrid group, the line of a node with `useOp
 
 ### Checking the JVM TLS implementation
 
-Connections that use the JVM TLS implementation offer the key exchange groups of the JDK that runs the node or the firewall. Corda does not choose these groups. The connections are the P2P connections of a node with `useOpenSsl = false`, the RPC port of every node, and the connections of the Corda Firewall. The TLS implementation of Java 17 does not have the hybrid group.
+Connections that use the JVM TLS implementation offer the key exchange groups of the JDK that runs the node or the firewall. Corda does not choose these groups. The connections are the P2P connections of a node with `useOpenSsl = false`, the RPC port of every node, and the connections of the Corda Firewall. At the time of this release, the TLS implementation of Java 17 does not have the hybrid group. A JDK that has the group and enables it by default offers it on these connections without any Corda setting.
 
 A node and a Corda Firewall check at start-up whether the TLS implementation of their JVM offers the hybrid group, and log the answer. The JDK vendor, the JDK version and the list of groups in this example vary:
 
@@ -267,6 +271,16 @@ Read the line as follows:
 * The check changes nothing and refuses nothing. [`requireHybridKeyExchange`](#requiring-the-hybrid-group) applies to connections on the OpenSSL implementation only. For the JVM TLS implementation, see [Requiring the hybrid group on the JVM TLS implementation](#requiring-the-hybrid-group-on-the-jvm-tls-implementation).
 * A node with `useOpenSsl = true` logs the line as well. For that node it describes the RPC port, not the P2P connections.
 * A node or a firewall that is limited to TLS 1.2 logs that its JVM does not offer TLS 1.3, which the group needs.
+
+To make the same check without starting the node, for example for another JDK or before you add a JVM argument, run the node subcommand `check-hybrid-key-exchange` in the node's directory:
+
+```
+java -jar corda.jar check-hybrid-key-exchange
+```
+
+It prints the line of the start-up check. The exit code is `0` if the JVM offers the hybrid group, and `1` if it does not or if the check failed. The command reads the TLS versions and the JVM arguments (`custom.jvmArgs`) from `node.conf`, so it answers for the node as it is configured. Without a `node.conf` it checks the default TLS versions and says so.
+
+An RPC client application is a JVM of its own. It logs the same line once, when it first creates a `CordaRPCClient` with SSL options.
 
 The check takes the JVM system property `jdk.tls.namedGroups` into account, which limits the groups that the JVM offers. If the property names no group that the JDK has, no TLS connection can be made in that JVM at all, and the check logs a warning that begins `Could not check whether the Java TLS engine of this JVM`.
 
@@ -286,7 +300,7 @@ requireHybridKeyExchange = true
 ```
 
 {{< warning >}}
-A node with `requireHybridKeyExchange = true` can only communicate with peers that have `useOpenSsl = true` and allow TLS 1.3. Every other peer is refused, in both directions: peers that use the JVM TLS implementation, peers of an earlier release, peers limited to TLS 1.2, and peers behind a Corda Firewall. This includes the notaries of the network. Set the option only when every peer of the node, and every notary it uses, offers the hybrid group.
+A node with `requireHybridKeyExchange = true` can only communicate with peers that offer the hybrid group. A peer offers it if it allows TLS 1.3 and either has `useOpenSsl = true` or uses the TLS implementation of a JDK that has the group. Every other peer is refused, in both directions: peers of an earlier release, peers limited to TLS 1.2, and peers that use the TLS implementation of a JDK without the group, whether directly or behind a Corda Firewall. At the time of this release, the TLS implementation of Java 17 does not have the hybrid group. This includes the notaries of the network. Set the option only when every peer of the node, and every notary it uses, offers the hybrid group.
 {{< /warning >}}
 
 The option has these conditions, and the node does not start if one of them is not met:
@@ -327,7 +341,7 @@ Set the property as a JVM argument of the node or of the Corda Firewall. See [Se
 {{< warning >}}
 The property is a setting of the JVM, not of Corda, and it is not limited to connections with peers:
 
-* Set it only on a JDK whose TLS implementation has the group: the start-up check must log that the JVM offers the hybrid group. See [Checking the JVM TLS implementation](#checking-the-jvm-tls-implementation). The TLS implementation of Java 17 does not have the group. On a JDK without the group, the property stops every TLS connection of that JVM.
+* Set it only on a JDK whose TLS implementation has the group: the start-up check, or the `check-hybrid-key-exchange` subcommand, must say that the JVM offers the hybrid group. See [Checking the JVM TLS implementation](#checking-the-jvm-tls-implementation). At the time of this release, the TLS implementation of Java 17 does not have the hybrid group. On a JDK without the group, the property stops every TLS connection of that JVM, and the node does not start.
 * It applies to every connection that the JVM TLS implementation makes or accepts in that JVM. Besides the P2P connections, this includes the RPC port and the HTTPS connections to the network map service. Other TLS connections that are made in the JVM are affected in the same way, for example a database connection over TLS or an HTTPS connection to a key vault. Each of them fails unless the other side offers the hybrid group.
 * TLS 1.2 no longer works in that JVM, because the group exists in TLS 1.3 only. Peers of an earlier release and peers limited to TLS 1.2 are refused.
 
@@ -338,7 +352,7 @@ Corda does not report this setting:
 
 * After a restart with the property, the line of the start-up check lists the hybrid group alone: `Named groups offered: [X25519MLKEM768]`.
 * The handshake log lines still end with `named group: unknown`.
-* A refused connection shows as a failed TLS handshake. No log line names the property.
+* No log line names the property when a connection is refused. The side that makes the connection logs a failed TLS handshake, for example `Handshake failure: Received fatal alert: unexpected_message`, and tries again later. The side that refuses an incoming connection can log nothing at the default log level.
 
 The property also applies to the OpenSSL implementation. To require the group on the P2P connections of a node with `useOpenSsl = true`, use [`requireHybridKeyExchange`](#requiring-the-hybrid-group) instead, which applies to those connections only.
 

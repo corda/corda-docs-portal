@@ -1213,7 +1213,7 @@ The version is negotiated for each connection, so with the default the node uses
 
 Set `tlsVersions = ["TLSv1.2"]` to restore the behaviour of earlier releases. Set `tlsVersions = ["TLSv1.3"]` only when every peer and RPC client supports TLS 1.3, because it cuts the node off from every peer that has not been upgraded to Corda 4.15.
 
-A node that uses the JVM TLS implementation (`useOpenSsl = false`) and whose TLS key store contains an RSA key or an ECDSA P-384 key does not offer TLS 1.3 and stays on TLS 1.2, and it refuses to start if only `"TLSv1.3"` is allowed.
+A node that uses the JVM TLS implementation (`useOpenSsl = false`) and keeps an RSA TLS key in an HSM does not offer TLS 1.3 and stays on TLS 1.2, and it refuses to start if only `"TLSv1.3"` is allowed. An RSA TLS key in the key store file is not limited in this way.
 
 See [TLS protocol versions]({{< relref "../../messaging.md#tls-protocol-versions" >}}).
 

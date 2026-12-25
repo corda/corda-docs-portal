@@ -84,7 +84,7 @@ The new node configuration option `tlsVersions` sets the allowed versions. Its d
 
 For more information, see [TLS protocol versions]({{< relref "messaging.md#tls-protocol-versions" >}}).
 
-The handshake log lines of the node now end with the key exchange group of the connection, which is `unknown` because the TLS implementation of Java 17 cannot report it. The node also logs at start-up whether the TLS implementation of its JVM offers the hybrid key exchange group `X25519MLKEM768`. The TLS implementation of Java 17 does not have the group, so the line says that it is not offered. The check changes nothing. For more information, see [Hybrid key exchange]({{< relref "messaging.md#hybrid-key-exchange" >}}).
+The handshake log lines of the node now end with the key exchange group of the connection, which is `unknown` because the TLS implementation of Java 17 cannot report it. The node also logs at start-up whether the TLS implementation of its JVM offers the hybrid key exchange group `X25519MLKEM768`. At the time of this release, the TLS implementation of Java 17 does not have the hybrid group. On such a JDK the line says that the group is not offered. The check changes nothing. The new node subcommand `check-hybrid-key-exchange` makes the same check without starting the node, and an RPC client application logs the line when it first creates a `CordaRPCClient` with SSL options. The node's JMX metrics now have the TLS version, the cipher suite and the key exchange group of the node's P2P connection to each peer. For more information, see [Hybrid key exchange]({{< relref "messaging.md#hybrid-key-exchange" >}}).
 
 #### Docker image hardening
 

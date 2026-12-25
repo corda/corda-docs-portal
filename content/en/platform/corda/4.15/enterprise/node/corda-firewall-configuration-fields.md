@@ -323,6 +323,6 @@ Used to refresh TLS symmetric sessions keys and ensure that CRL revocations are 
 ## tlsVersions
 An optional list of the TLS versions that the firewall allows on all of its TLS connections: to and from peers, to the Artemis broker, and the tunnel between the bridge and the float. The allowed values are `"TLSv1.3"` and `"TLSv1.2"`. The list must not be empty or repeat a value, and the firewall rejects any other value when it starts. The default is `["TLSv1.3", "TLSv1.2"]`.
 
-The bridge and the float each have their own `firewall.conf`, so to limit both, set this option in both files. A firewall whose TLS key store contains an RSA key or an ECDSA P-384 key does not offer TLS 1.3 and stays on TLS 1.2, and it refuses to start if only `"TLSv1.3"` is allowed.
+The bridge and the float each have their own `firewall.conf`, so to limit both, set this option in both files. A firewall that keeps an RSA TLS key in an HSM does not offer TLS 1.3 on the connections that use the key and stays on TLS 1.2, and it refuses to start if only `"TLSv1.3"` is allowed. The same holds for the connections that peers make to a float whose TLS key is an RSA key. See [RSA and P-384 TLS keys]({{< relref "../messaging.md#rsa-and-p-384-tls-keys" >}}).
 
 See [TLS protocol versions]({{< relref "../messaging.md#tls-protocol-versions" >}}).
