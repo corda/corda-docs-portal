@@ -116,7 +116,7 @@ For more information, see [Image security]({{< relref "docker-image.md#image-sec
 * **H2 2.4.240** replaces H2 2.2.224 for development nodes. Existing H2 database files open without conversion. H2 2.5.x is deliberately not used, because it can lose committed data when the JVM exits without closing the database.
 * **Databases and JDBC drivers.** PostgreSQL 14, and CockroachDB 23.2 for the standalone JPA notary, are no longer in the platform support matrix. The matrix lists newer JDBC drivers: Microsoft JDBC Driver 13.6.2, Oracle JDBC 23.26.4 and PostgreSQL JDBC Driver 42.7.14. See the [platform support matrix]({{< relref "platform-support-matrix.md" >}}).
 * **Jetty 12.1.14** replaces Jetty 12.0.38, and **Jackson 2.22.4** replaces Jackson 2.21.7.
-* **Artemis 2.57.0, Netty 4.1.139.Final and Quasar 0.9.3_r3** are used, as in Corda 4.14.4 apart from a Netty patch release.
+* **Artemis 2.57.0, Netty 4.1.142.Final and Quasar 0.9.3_r3** are used. Artemis and Quasar are as in Corda 4.14.4; Netty is a later patch release.
 * **Metrics collector and log tracer.** The metrics collector moves to Drools 7.74.1, and the log tracer moves to Jaeger 1.8.1.
 
 For the full list, see [Third-party components upgrade](#third-party-components-upgrade).
@@ -188,7 +188,7 @@ This table shows the updates in dependency versions for Corda Enterprise Edition
 | de.javakaffee:kryo-serializers | Kryo serializers | 0.43 | 0.45 |
 | org.jetbrains.lets-plot:lets-plot-batik | Lets-Plot Batik | 4.7.0 (transitive) | 4.11.0 |
 | org.apache.logging.log4j:\* | Log4j | 2.25.5 | 2.26.1 |
-| io.netty:netty-\* | Netty | 4.1.138.Final | 4.1.139.Final |
+| io.netty:netty-\* | Netty | 4.1.138.Final | 4.1.142.Final |
 | io.netty:netty-tcnative-boringssl-static | Netty TCNative | 2.0.74.Final | 2.0.84.Final |
 | com.nimbusds:nimbus-jose-jwt | Nimbus JOSE + JWT | 10.0.2 | 10.10 |
 | io.opentelemetry:opentelemetry-\* | OpenTelemetry | 1.63.0 | 1.67.0 |

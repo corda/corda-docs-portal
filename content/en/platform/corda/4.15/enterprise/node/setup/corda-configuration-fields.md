@@ -1062,7 +1062,7 @@ advertised to the network map service instead of the provided `p2pAddress`.
 
 Set this configuration field to `true` to make the node refuse every P2P connection that would not use the hybrid key exchange group `X25519MLKEM768`.
 
-The node then only communicates with peers, notaries included, that have `useOpenSsl = true` and allow TLS 1.3. It refuses every other peer, in both directions.
+The node then only communicates with peers, notaries included, that allow TLS 1.3 and offer the hybrid group: peers with `useOpenSsl = true`, and peers on a JDK whose TLS implementation has the group. It refuses every other peer, in both directions.
 
 The node does not start with this field set to `true` unless `useOpenSsl` is `true`, `tlsVersions` includes `"TLSv1.3"`, and the node uses its embedded Artemis broker and its embedded bridge. The field does not apply to the RPC port.
 
