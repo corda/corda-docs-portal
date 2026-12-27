@@ -31,7 +31,7 @@ This document is intended to provide an overview of the architecture and options
 ## Terminology
 
 The component referred to here as the *bridge* is the library of code responsible for managing outgoing links to peer
-nodes and implements the AMQP 1.0 protocol over TLS 1.2 between peers to provide reliable flow message delivery. This
+nodes and implements the AMQP 1.0 protocol over TLS (TLS 1.3, or TLS 1.2 with peers that do not support it) between peers to provide reliable flow message delivery. This
 component can be run as a simple integrated feature of the node. However, for enhanced security and features in Corda
 Enterprise, the in-node version should be turned off and a standalone and HA version can be run from the
 `corda-firewall.jar`, possibly integrating with a SOCKS proxy.
@@ -81,7 +81,7 @@ Upon connection, the two ends of the TLS link exchange certificate details
 and confirm that the certificate path is anchored at the network root certificate and that the X500 subject matches
 the expected target as specified in the create bridge message using details contained in the network map.
 The links are long lived so as to reduce the setup cost of the P2P messaging.
-* If the outgoing TLS 1.2 link is created successfully, then the bridge opens a consumer on the Artemis out queue.
+* If the outgoing TLS link is created successfully, then the bridge opens a consumer on the Artemis out queue.
 The pending messages will then be transferred to the remote destination using AMQP 1.0, with final removal from the
 out queue only occurring when the remote end fully acknowledges safe message receipt. This ensures at least once
 delivery semantics.
@@ -91,13 +91,13 @@ so that all out queues have an active bridge.
 message to the remote system.
 * On receipt of a message acknowledge from Artemis, the `StateMachine` can continue flow if it is not awaiting a response
 (that is, a `send` operation). Otherwise it remains suspended waiting for the reply.
-* The receiving end of the bridge TLS 1.2 /AMQP 1.0 link might be the Artemis broker of a remote node,
+* The receiving end of the bridge TLS/AMQP 1.0 link might be the Artemis broker of a remote node,
 but for now we assume it is an enterprise deployment that is using a float process running behind a firewall.
 The receiver will already have confirmed the validity of the TLS originator when it accepted the TLS handshake.
 However, the float does some further basic checking of received messages and their associated headers.
 For instance, the message must be targeted at an inbox address and must be below the network parameters defined `maxMessageSize`.
 * Having passed initial checks on the message, the float bundles up the message and originator as a payload to be
-sent across the DMZ internal firewall. This inbound message path uses a separate AMQP 1.0/TLS 1.2 control tunnel.
+sent across the DMZ internal firewall. This inbound message path uses a separate AMQP 1.0/TLS control tunnel.
 (Note that this link is initiated from the local master bridge in the trusted zone to the float in the DMZ. This allows a
 simple firewall rule to be configured which blocks any attempts to probe the internal network from the DMZ.)
 Once the message is forwarded, the float keeps track of the delivery acknowledgements,

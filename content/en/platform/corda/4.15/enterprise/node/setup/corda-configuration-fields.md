@@ -1058,6 +1058,18 @@ advertised to the network map service instead of the provided `p2pAddress`.
 * `sshPort`
   * Port to be used for SSH connection, default `22`.
 
+## requireHybridKeyExchange
+
+Set this configuration field to `true` to make the node refuse every P2P connection that would not use the hybrid key exchange group `X25519MLKEM768`.
+
+The node then only communicates with peers, notaries included, that allow TLS 1.3 and offer the hybrid group: peers with `useOpenSsl = true`, and peers on a JDK whose TLS implementation has the group. It refuses every other peer, in both directions.
+
+The node does not start with this field set to `true` unless `useOpenSsl` is `true`, `tlsVersions` includes `"TLSv1.3"`, and the node uses its embedded Artemis broker and its embedded bridge. The field does not apply to the RPC port.
+
+See [Hybrid key exchange]({{< relref "../../messaging.md#hybrid-key-exchange" >}}).
+
+*Default:* `false`
+
 ## rpcAddress
 
 {{< important >}}
@@ -1194,6 +1206,19 @@ Default value is NULL, which indicates that the issuer of the TLS certificate is
 
 *Default:* NULL
 
+## tlsVersions
+
+The TLS versions that the node allows on its P2P connections, its connections to its Artemis broker, and its RPC port. A list of strings; the allowed values are `"TLSv1.3"` and `"TLSv1.2"`. The list must not be empty or repeat a value, and the node rejects any other value when it starts.
+The version is negotiated for each connection, so with the default the node uses TLS 1.3 with peers that support it and TLS 1.2 with the others.
+
+Set `tlsVersions = ["TLSv1.2"]` to restore the behaviour of earlier releases. Set `tlsVersions = ["TLSv1.3"]` only when every peer and RPC client supports TLS 1.3, because it cuts the node off from every peer that has not been upgraded to Corda 4.15.
+
+A node that uses the JVM TLS implementation (`useOpenSsl = false`) and keeps an RSA TLS key in an HSM does not offer TLS 1.3 and stays on TLS 1.2, and it refuses to start if only `"TLSv1.3"` is allowed. An RSA TLS key in the key store file is not limited in this way.
+
+See [TLS protocol versions]({{< relref "../../messaging.md#tls-protocol-versions" >}}).
+
+*Default:* `["TLSv1.3", "TLSv1.2"]`
+
 ## trustStorePassword
 
 The password to unlock the Trust store file (`<workspace>/certificates/truststore.jks`) containing the Corda network root certificate.
@@ -1205,6 +1230,8 @@ This is the non-secret value for the development certificates automatically gene
 
 If set to true, the node will use a native SSL implementation for TLS rather than the JVM SSL. The native SSL library currently shipped with
 Corda Enterprise is BoringSsl. The default is to use JVM SSL, i.e. the flag being set to `false`. This configuration offers higher performance than the built-in library, but you cannot use it with the Corda Firewall or an HSM—so this configuration is only recommended for private networks where there is a requirement to extract maximum performance.
+
+A node with this field set to `true` offers the hybrid key exchange group `X25519MLKEM768` on its TLS 1.3 connections. See [Hybrid key exchange]({{< relref "../../messaging.md#hybrid-key-exchange" >}}).
 
 ## useTestClock
 

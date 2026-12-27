@@ -246,6 +246,9 @@ Actions are reified IO actions to execute as part of state machine transitions. 
 |net.corda:type=P2P,name=outbound.OldestFirstMessageNodeName | The node to which the oldest message across all P2P outbound queues is intended to be sent.|
 |net.corda:type=P2P,name=outbound.{legalIdentity}.FirstMessageAge | The age, in milliseconds, of the oldest message in the P2P outbound queue destined for the node with {legalIdentity}.|
 |net.corda:type=P2P,name=outbound.{legalIdentity}.QueueLength | The number of messages in the P2P outbound queue waiting to be sent to the node with {legalIdentity}.|
+|net.corda:type=P2P,name=outbound.{legalIdentity}.TlsVersion | The TLS protocol version of the node's P2P connection to the node with {legalIdentity}, for example `TLSv1.3`, or `not connected`. If the node has several connections to that identity and they differ, the three values list what the connections use, for example `TLSv1.2, TLSv1.3`. They are `no TLS` for an identity whose inbox is on the node's own Artemis broker, which the node reaches without a network connection.|
+|net.corda:type=P2P,name=outbound.{legalIdentity}.TlsCipherSuite | The TLS cipher suite of the node's P2P connection to the node with {legalIdentity}, or `not connected`.|
+|net.corda:type=P2P,name=outbound.{legalIdentity}.TlsKeyExchangeGroup | The TLS key exchange group of the node's P2P connection to the node with {legalIdentity}, for example `X25519MLKEM768`, or `not connected`. It is `unknown` on a node that uses the JVM TLS implementation, which cannot report the group.|
 
 {{< /table >}}
 
